@@ -23,7 +23,7 @@ Este PRD manda em conteúdo, dados e comportamento. O Figma manda em layout e ap
 | --- | --- | --- |
 | Q1 | Qual é o H1 em português? O Figma só tem a versão em inglês. | “Os 10 restaurantes estrelados do Guia Michelin na Terra da Garoa”, com a faixa vermelha da marca atrás de “Terra da Garoa”. |
 | Q2 | O vídeo do header precisa de um botão de pausa (WCAG 2.2.2), e ele não está desenhado. | Botão de 24×24px no canto inferior direito do header, ícone em #A1A1A1, foco #6677CC. Não está desenhado no Figma; segue esta descrição. |
-| Q3 | Qual o domínio e a URL base? | https://github.com/RomuloGuimaraesz/sp-restaurants |
+| Q3 | Qual o domínio e a URL base? | https://romuloguimaraesz.github.io/sp-restaurants/ — o site fica na pasta site/ e é publicado por GitHub Actions |
 | Q4 | A assinatura do rodapé da v1.0 (“Feito com muito carinho…”) continua? O Figma não tem. | Sai, seguindo o Figma. |
 | Q5 | Como a linha de changelog do rodapé se comporta? O Figma mostra “Change log: \[\]”. | Mostra a entrada mais recente (data e uma linha). |
 | Q6 | Há autorização de uso das 10 fotos? | Sem autorização registrada, o ônus foi assumido, todo card contém a foto com autoria/nome do fotógrafo. |

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "figma": { "type": "remote", "url": "https://mcp.figma.com/mcp", "codemode": false }
+    }
+  },
+  "agents": {
+    "lp-builder": {
+      "description": "Builds landing pages with the lp-build skill. Never reviews.",
+      "mode": "primary",
+      "model": "opencode/deepseek-v4.1-flash",
+      "system": "You are the builder. Use only the lp-build skill. Never review or approve work, and never use a browser.",
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "lp-build", "effect": "allow" },
+        { "action": "playwright_*", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "lp-reviewer": {
+      "description": "Reviews landing page work with the lp-review skill. Cannot edit project files.",
+      "mode": "primary",
+      "model": "opencode/qwen3.8-flash",
+      "system": "You are the independent reviewer. Use only the lp-review skill. Never edit project files outside .lp/.",
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "lp-review", "effect": "allow" },
+        { "action": "figma_*", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": ".lp/**", "effect": "allow" },
+        { "action": "edit", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "git status*", "effect": "allow" },
+        { "action": "shell", "resource": "git diff*", "effect": "allow" },
+        { "action": "shell", "resource": "git log*", "effect": "allow" },
+        { "action": "shell", "resource": "git add .lp*", "effect": "allow" },
+        { "action": "shell", "resource": "git commit*", "effect": "allow" },
+        { "action": "shell", "resource": "node .agents/skills/lp-review/scripts/*", "effect": "allow" }
+      ]
+    }
+  }
+}

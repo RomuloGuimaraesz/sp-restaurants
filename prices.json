@@ -1,0 +1,5 @@
+{
+  "_note": "US$ per million tokens. Copy this file, check each provider's current prices and the time of day they apply (some charge more at peak hours), then pass it with --prices. A model id matches the longest key it starts with, so 'deepseek-v4.1-flash' also prices 'deepseek-v4.1-flash-free'. Prices below were read in December 2026 and are examples, not a quote.",
+  "deepseek-v4.1-flash": { "input": 0.12, "cacheRead": 0.0024, "cacheWrite": 0, "output": 0.48 },
+  "qwen3.8-flash": { "input": 0.15, "cacheRead": 0.016, "cacheWrite": 0.2, "output": 0.47 }
+}
