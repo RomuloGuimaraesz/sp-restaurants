@@ -102,3 +102,24 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - adapt: added Conflicts 7–9 (pt-BR copy override; pause-button blur exception; video decorative vs labelled) and resolved Conflicts 1–9 in place, removing all pending wording — protocol requires disagreements to stay visible after human resolution.
   - note (round 2 scope): all issues in `.lp/reviews/gate1-round1.md` (top issues 1–5, coverage gaps and "What a round-2 draft must contain" items 1–5) are addressed in the checklist/scenarios; no implementation code was written.
 - files: .lp/checklist.md, .lp/acceptance.feature, .lp/memory.md
+
+### #004 · 2026-12-18T22:30:51Z · lp-review · gate1 · round 2
+- state: CHECKLIST_DRAFTED → ESCALATED
+- task: Gate 1 round 2 coherence review of the redrafted checklist and scenarios against docs/prd.md and the confirmed run-c snapshot
+- started: 2026-12-18T22:30:51Z · finished: 2026-12-18T22:39:46Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: n/a
+- result: REJECTED in round 2 → ESCALATED. All five round-1 issues verified fixed independently: F24 now matches the states.png captions (nav/card/chevron `0 0 8px 4px`; Site link/footer option `0 0 8px` no spread, re-read at native resolution); coverage closed (all 170 R and 31 F and 3 D cited by ≥1 C, all R and C scenario-tagged, no undefined refs, all 170 quotes verbatim); C4 re-methoded `both` with reduced-motion capture; C18's 10 sourceUrls set-equal to the human list (script diff 0/0); C27 approved pt-BR strings; C5 full Q2 spec; C12 two allowed blurs. Remaining violation of gate 1 check 6: C44 marked `code`, matrix `—`, while its criterion contains rendered-only facts (no horizontal overflow 360–1920px; readable without JS) — the §5 overflow example; 360/1920 edges appear in no capture matrix; cross-browser clause is not checkable in-pipeline. Details and pass conditions in .lp/reviews/gate1-round2.md.
+- decisions:
+  - reject: round-2 checklist — C44 method dishonesty (blocking); round limit reached at gate 1, so the state is ESCALATED, not CHECKLIST_REJECTED (protocol §8).
+  - note (reviewer): secondary, non-blocking — C25 carries runtime clauses ("keyboard operable", position "updates") under `code`; C27 vs C30 should cross-reference the copy-deck `·` rows as option lists; PRD §Mudanças "Faixa #B02525 5px" vs the 10px hero band (F8) deserves one clarifying line in C2.
+  - note (reviewer): all Conflict 1–9 and open-question resolutions were checked word-for-word against the human's verbatim answers in #002 before accepting them; snapshot confirmation lives in #002 and the checklist Decisions because design.md is hash-locked.
+- files: .lp/reviews/gate1-round2.md, .lp/memory.md
+
+### Outcome · 2026-12-18T22:39:46Z
+- status: ESCALATED · gate 1 round 2 · see .lp/reviews/gate1-round2.md
+- rounds: gate 1 2 · gate 2 0 · gate 3 0
+- false claims found: 0 (no handoff yet; all five fix claims in #003 verified true)
+- questions answered by the human: 15, in entry #002 (snapshot confirmation; Conflicts 1–6; D1 `#0A0A0A`; production assets; changelog entry; video accessible name; pause-button spec; exact sourceUrls; OG image; pt-BR copy approval). None answered in this run — gate 1 round 2 rejects on a mechanical protocol rule, so it escalates by definition; the human must now name the next state.
+- measured: run scripts/session-stats.mjs on the session exports; report in .lp/runs/
