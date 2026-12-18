@@ -26,7 +26,9 @@ Funcionalidade: Landing page SP Restaurants
   Cenário: Todos os textos de interface seguem o copy deck nos dois idiomas
     Dado que percorro a página em inglês e em português
     Quando leio títulos, abas, cards, botões dos carrosséis, botão de pausa, link de pulo, seletores do rodapé, aviso, changelog e metadados
-    Então cada texto corresponde exatamente à chave do copy deck no idioma da página
+    Então cada texto corresponde exatamente à chave do copy deck no idioma da página, com as alterações aprovadas para o português
+    E em português leio "3 estrelas", "2 estrelas" e "1 estrela", o aviso "Este é um projeto independente, sem afiliação com a Michelin. MICHELIN é uma marca de seus titulares.", "Guia Michelin" no título e "MICHELIN" em maiúsculas nos demais textos
+    E a linha de changelog usa "Change log: {entry}" nos dois idiomas e o nome acessível do vídeo é "Drizzle effect background video" em inglês e "Vídeo de efeito de garoa" em português
     E nenhum botão, aba ou rótulo tem largura fixa ou texto cortado entre 360 e 1920px
     E as fontes Ubuntu e Figtree são exibidas sem buscar arquivos de fontes fora do site
 
@@ -44,17 +46,18 @@ Funcionalidade: Landing page SP Restaurants
     Quando o carregamento termina
     Então vejo uma imagem estática no cabeçalho antes de o vídeo de garoa aparecer
     E o vídeo não tem áudio, repete em loop, ocupa no máximo 1,5 MB em MP4 e não é o maior elemento da primeira dobra
-    E com preferência por menos movimento ou economia de dados, vejo apenas o quadro estático
-    E um leitor de tela identifica o vídeo decorativo conforme o nome acessível aprovado para o efeito de garoa
+    E com preferência por menos movimento ou economia de dados, vejo apenas o quadro estático e o botão de pausa não é exibido
+    E um leitor de tela anuncia o vídeo como "Drizzle effect background video" em inglês ou "Vídeo de efeito de garoa" em português
 
   @R2 @R25 @R109 @R131 @R132 @R157 @C5
   Cenário: Botão de pausa do vídeo
     Dado que estou na página em 1440x900 ou 390x844
-    Quando chego ao botão de pausa no canto inferior direito do cabeçalho
-    Então ele tem 24x24px, ícone cinza-claro e foco visível na cor de foco
-    E ao ativá-lo o vídeo pausa; ao ativá-lo de novo, retoma
-    E o nome acessível muda entre "Pause background video" e "Play background video" (ou "Pausar vídeo de fundo" e "Reproduzir vídeo de fundo")
+    Quando chego ao botão de pausa no canto inferior direito da área do vídeo, acima da navegação de estrelas e sem cobri-la
+    Então no desktop ele fica alinhado à borda direita do conteúdo do cabeçalho a 112px da borda da tela e 16px acima da navegação, e no celular a 32px da borda da tela e 16px acima da navegação
+    E ele mede 24x24px, tem fundo preto a 7% com desfoque de 8px, cantos retos e sem borda, ícone em SVG inline de traço 1,5px na cor #A1A1A1 que fica #EDEDED no hover em 150ms, e foco de 2px em #6677CC com brilho de 25%
+    E ao ativá-lo o vídeo pausa; ao ativá-lo de novo, retoma, e o nome acessível muda entre "Pause background video" e "Play background video" (ou "Pausar vídeo de fundo" e "Reproduzir vídeo de fundo")
     E ele é o segundo ponto da ordem de tabulação, depois do link de pulo
+    E com preferência por menos movimento ou economia de dados ele não é exibido
 
   @R54 @R103 @R110 @R128 @R146 @R147 @R148 @R168 @C6 @C7
   Cenário: Navegação fixa por estrelas e indicação do nível visível
@@ -82,7 +85,7 @@ Funcionalidade: Landing page SP Restaurants
     E textos sobre fotos continuam claros nos dois temas, enquanto rodapé e cards sem foto seguem os tokens do tema claro
     E a grade, as alturas de 328px, os cards, os recuos e os espaçamentos correspondem ao desenho nas duas larguras
     E as fontes Ubuntu e Figtree aparecem apenas nos tamanhos e pesos definidos
-    E não há sombras, brilhos ou desfoques além do foco, da seta e do desfoque da navegação
+    E não há sombras, brilhos ou desfoques além do foco, da seta, do desfoque de 4px da navegação e do desfoque de 8px do botão de pausa
     E o único acento vermelho aparece na expressão destacada do título e na aba selecionada
 
   @R79 @R86 @R115 @R116 @R117 @R118 @R119 @R120 @R121 @R122 @R123 @R124 @R125 @R140 @C13
@@ -144,13 +147,14 @@ Funcionalidade: Landing page SP Restaurants
     Então o restaurante aparece na seção do novo nível, sem editar nenhum componente
     E a versão para agentes em /restaurants.json e os dados estruturados da página refletem a mesma mudança
 
-  @R8 @R10 @R20 @R22 @R34 @R35 @R36 @R37 @R38 @R39 @R40 @R41 @R42 @R43 @R44 @R45 @R46 @R50 @R169 @C18
+  @R8 @R10 @R20 @R22 @R34 @R35 @R36 @R37 @R38 @R39 @R40 @R41 @R42 @R43 @R44 @R45 @R46 @R50 @R169 @C18 @C47
   Cenário: Os 10 restaurantes conferidos aparecem na ordem correta
     Dado que abro a página em inglês e em português
     Quando percorro as três seções de estrelas
-    Então vejo exatamente os 10 restaurantes da tabela do PRD, com nome, estrelas, cozinha traduzida, preço, site, endereço e crédito corretos
+    Então vejo exatamente os 10 restaurantes selecionados da tabela do PRD, com nome, estrelas, cozinha traduzida, preço, site, endereço e crédito corretos, apresentados como uma seleção pessoal e não como ranking ou guia completo
     E a ordem é Evvai e Tuju em 3 estrelas; D.O.M. em 2 estrelas; Fame Osteria, Jun Sakamoto, Kan Suke, Kuro, Maní, Murakami e Picchi em 1 estrela
     E "D.O.M." aparece com ponto final e o arquivo registra a edição 2026, a data 13/04/2026 e a conferência em 18/12/2026
+    E cada restaurante traz a URL de origem exata conferida em 18/12/2026 e cada foto consta como não licenciada no arquivo de dados
     E nenhum dos restaurantes excluídos aparece na página
 
   @R48 @R130 @R142 @R151 @R153 @R119 @C19
@@ -246,8 +250,8 @@ Funcionalidade: Landing page SP Restaurants
   Cenário: Aviso de não afiliação e changelog com a entrada mais recente
     Dado que leio o rodapé em inglês e em português
     Quando chego ao aviso e à linha de changelog
-    Então o aviso de não afiliação corresponde ao texto do copy deck e quebra em duas linhas no desktop e três no mobile
-    E o changelog mostra a data e uma linha da entrada mais recente de content/changelog.json, não o espaço vazio do Figma
+    Então o aviso de não afiliação corresponde ao texto aprovado nos dois idiomas, com "MICHELIN" em maiúsculas, e quebra em duas linhas no desktop e três no mobile
+    E o changelog mostra a data 2026-12-18 e a linha "v1.1 launch: curated Top 10 São Paulo Michelin-starred restaurants." em inglês ou "lançamento v1.1: curadoria dos 10 restaurantes estrelados de SP." em português, não o espaço vazio do Figma
     E a assinatura antiga da versão 1.0 não aparece
 
   @R108 @R109 @R110 @R111 @R112 @R113 @R127 @R129 @R158 @R168 @C32 @C33
@@ -334,9 +338,10 @@ Funcionalidade: Landing page SP Restaurants
     Então as transições de estado duram entre 150 e 300ms e não há animações de entrada, paralaxe, letreiros nem avanço automático
     E com menos movimento as transições somem, mas todas as mudanças de estado continuam acontecendo
 
-  @R19 @R20 @R21 @R33 @R78 @R165 @R166 @R167 @R168 @R169 @R170 @C46
+  @R19 @R20 @R21 @R33 @R78 @R165 @R166 @R167 @R168 @R169 @R170 @C46 @C47 @C48
   Cenário: Critérios de lançamento e decisões registradas
     Dado que reviso a página antes do lançamento
     Quando confiro os requisitos Must, as metas de desempenho e acessibilidade, as quatro combinações de tema e idioma em 1440x900 e 390x844 e os dez restaurantes conferidos
     Então todos os itens estão atendidos e as combinações renderizam cópia e tema corretos, sem corte ou regressão de contraste fora da exceção aceita
-    E as decisões Q1 a Q7 estão aplicadas: título em português com a faixa em "Terra da Garoa", botão de pausa no cabeçalho, site em site/ no endereço definido, sem assinatura antiga, changelog com a entrada mais recente, créditos em todos os cards e medidas de RD-07
+    E a página se apresenta como uma galeria high-end com os 10 restaurantes escolhidos organizados em três níveis de estrela, como seleção pessoal e não como ranking ou guia completo
+    E as decisões Q1 a Q7 estão registradas e aplicadas: título em português com a faixa em "Terra da Garoa", botão de pausa no cabeçalho com sua exceção de desfoque, site em site/ no endereço definido, sem assinatura antiga, changelog com a entrada única aprovada, créditos em todos os cards e medidas de RD-07
