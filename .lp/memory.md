@@ -123,3 +123,16 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
 - false claims found: 0 (no handoff yet; all five fix claims in #003 verified true)
 - questions answered by the human: 15, in entry #002 (snapshot confirmation; Conflicts 1–6; D1 `#0A0A0A`; production assets; changelog entry; video accessible name; pause-button spec; exact sourceUrls; OG image; pt-BR copy approval). None answered in this run — gate 1 round 2 rejects on a mechanical protocol rule, so it escalates by definition; the human must now name the next state.
 - measured: run scripts/session-stats.mjs on the session exports; report in .lp/runs/
+
+### #005 · 2026-12-18T22:41:46Z · lp-review · checklist · round 2
+- state: ESCALATED → CHECKLIST_APPROVED
+- task: Apply the human's escalation decision for gate 1 round 2 (SP Restaurants checklist, PRD v1.1, run-c snapshot)
+- started: 2026-12-18T22:41:46Z · finished: 2026-12-18T22:42:22Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: n/a
+- result: Checklist approved by human decision after the round-2 escalation; build may proceed to Stage B (implementation).
+- decisions:
+  - accept (human, escalation resolution, verbatim): "Approve the checklist as-is" — in answer to the gate 1 round 2 escalation ("lp-build amends C44, then gate re-checks" / "Approve the checklist as-is" / "Reopen at INTAKE / other"). The human accepts C44's cross-browser, 360/1920-overflow and no-JS-readability clauses as out-of-pipeline: gate 2 verifies only the code-readable part of C44 (vanilla, no framework), and those clauses must appear as not-verified items in the final delivery status line.
+  - accept: the two non-blocking notes in .lp/reviews/gate1-round2.md (C25 runtime clauses; C27↔C30 and the F8 5px/10px clarifications) are carried as guidance for Stage B and gate 2, not as required checklist edits.
+- files: .lp/memory.md
