@@ -1,11 +1,11 @@
 # Handoff
 
-- built by: lp-build · round 1 (first implementation)
+- built by: lp-build · round 2 (fix round for gate 2 round 1 `CODE_REJECTED`)
 - checklist approved in: `.lp/memory.md` #005 (human: "Approve the checklist as-is", after gate 1 round 2 escalation; review history in `.lp/reviews/gate1-round2.md`)
 - base commit: cba44c30632102d52006ba96e9550c10cca7a212
 - prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
 - design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
-- fixing: first implementation
+- fixing: gate 2 round 1 issues (C29 failing relative CSS asset path, missing CSS `url()` validation, false C29 claim)
 
 ## Items
 
@@ -39,7 +39,7 @@
 | C26 | DONE | scripts/build.mjs:11–30, 312–315; site/index.html:2, 9–11; site/pt/index.html:2, 9–11; content/en.json; content/pt-BR.json | Inspect `/` and `/pt/` outputs, `lang`, canonical/hreflang, and that templates read translations (no UI copy in components). | `data-root`/prefixes make `../assets` work from `/pt/`; dynamic JS strings are embedded from the locale JSON. |
 | C27 | DONE | content/en.json:1–25; content/pt-BR.json:1–25; site/index.html:107; site/pt/index.html:107; scripts/validate.mjs translations check | Run `npm test` copy assertions; visually check pt-BR wrapping at 1440/390; inspect CSS for fixed widths on labels/buttons/tabs. | Selector rows are arrays of option labels, no visible middle dots; extra singular key `card.stars.sr.one` added for grammar. |
 | C28 | DONE | scripts/build.mjs:245–247; site/assets/js/main.js:27–75; site/assets/css/styles.css:44–106; scripts/build.mjs:253–267 | Inspect early inline script before CSS; test first visit/system/light/dark + reload in gate 3; inspect persistence key only `sp-restaurants-theme`. | Early script applies saved theme before paint and resolves `system`; buttons update after JS init. |
-| C29 | DONE | scripts/build.mjs:365–374; site/assets/css/styles.css:909–996; site/assets/images/pavement.png | Inspect footer DOM order, 328px height, backdrop image, 48/16 inset, Ubuntu 16 current bold underline; search for v1.0 signature (absent). | Footer uses existing pavement PNG unscaled on desktop and stretched to 100%×100% on mobile. |
+| C29 | DONE | scripts/build.mjs:365–374; site/assets/css/styles.css:909–996 (line 921 `url("../images/pavement.png")`); site/assets/images/pavement.png; scripts/validate.mjs:276, 462 | Run `npm test` (CSS `url()` resolution check + local HTTP 200 check for CSS `url()` targets); inspect footer DOM order, 328px height, backdrop image, 48/16 inset, Ubuntu 16 current bold underline; search for v1.0 signature (absent). | Fix round 2: line 921 corrected from `../assets/images/pavement.png` (resolved to `/assets/assets/images/pavement.png` → 404) to `../images/pavement.png`; `npm test` now fetches resolved targets over local HTTP (200) and `/assets/images/pavement.png` returns 200. Footer uses existing pavement PNG unscaled on desktop and stretched to 100%×100% on mobile. |
 | C30 | DONE | scripts/build.mjs:253–267, 366–371; site/assets/css/styles.css:927–975; site/assets/js/main.js:77–85 | Inspect two button groups, language before theme, current `aria-pressed`, inactive hover/active styles, 24×24 hit area, no flags/dots; `npm test` checks label arrays. | Buttons use negative vertical margin to keep 24px target inside the 18px text row rhythm. |
 | C31 | DONE | content/changelog.json:1–9; scripts/build.mjs:270–273, 280–284, 372–373; site/assets/css/styles.css:976–996; site/index.html:103–104 | Inspect disclaimer max-width 443px desktop / 100% mobile and latest-entry selection; run `npm test` changelog assertions. | Renders `Change log: 2026-12-18 — …` (date + approved line). |
 | C32 | DONE | scripts/build.mjs:38, 338–339; site/assets/css/styles.css:158–181; site/assets/js/main.js:87–102 | Inspect skip link first in body, translated copy, off-screen transform, focus reset, `#main-content` and JS focus move. | Skip link target `main` has `tabindex="-1"`; focus-visible ring uses focus token + allowed glow. |
@@ -62,7 +62,13 @@
 
 ## Fixes for the last review
 
-- First implementation; not a fix round. Gate 1 round 2 escalated on C44's method label and the human approved the checklist as-is in memory #005; C44's cross-browser/360–1920 overflow/no-JS clauses are recorded as out-of-pipeline for gate 2, with the code-readable vanilla/no-framework and no-JS fallback parts implemented.
+Fixing `.lp/reviews/gate2-round1.md` (gate 2 round 1 `CODE_REJECTED`):
+
+- **Issue 1 · C29 FAILED (footer pavement backdrop 404):** fixed `site/assets/css/styles.css:921` from `url("../assets/images/pavement.png")` to `url("../images/pavement.png")`, resolving from `site/assets/css/` to `site/assets/images/pavement.png`. Rebuilt with `npm run build`; local HTTP checks return 200 for the backdrop and all five font targets.
+- **Issue 2 · False C29 DONE claim:** recorded honestly — the round-1 handoff cited the PNG's existence but the stylesheet's relative path was broken, so the backdrop did not load. Evidence for the fixed state now includes both the file-resolution check and HTTP 200 checks, not just file existence.
+- **Issue 3 · Validator blind spot:** added `scripts/validate.mjs:276` ("CSS: every url() resolves to an existing file from site/assets/css/") that resolves every `url()` against the CSS directory, asserts the target is an existing file inside `site/`, and added `scripts/validate.mjs:462` ("HTTP: pages and every CSS url() target respond 200 over local HTTP") that serves `site/` locally and fetches every resolved CSS target with a 200 assertion. `npm test` is now 18/18 checks.
+- **Issue 4 · Gate 3 watch items:** no code change required by this review; the declared live-wordmark adaptation and poster/LCP behavior remain as reported for gate 3.
+- No other checklist items were touched; no approved checklist edits were made.
 
 ## Commands run
 
@@ -70,8 +76,8 @@
 | --- | --- |
 | `node scripts/build-images.mjs` | passed — 44 responsive AVIF/WebP files for 10 photos; max width equals each source (500 or 1000), no upscaling |
 | `npm run build` (`node scripts/build.mjs`) | passed — built `en` and `pt-BR`, 10 restaurants, deterministic output |
-| `npm test` (`node scripts/validate.mjs`) | passed — 16/16 checks (dataset, sourceUrls, copy, contrast, responsive images, video, CSS token/source scan, JS checks, HTML semantics/metadata/JSON-LD, agent files, mutation/fallback build tests) |
-| `python3 -m http.server` + `curl` | passed — 200 for `/`, `/pt/`, CSS, JS, responsive AVIF/WebP, video, poster, chevron, font, `/restaurants.json`, `/llms.txt` |
+| `npm test` (`node scripts/validate.mjs`) | passed (fix round 2 re-run) — 18/18 checks, including new CSS `url()` file-resolution check and local HTTP 200 fetch check for every CSS `url()` target |
+| `python3 -m http.server` + `curl` | passed (fix round 2 re-run) — 200 for `/assets/css/styles.css`, `/assets/images/pavement.png`, and all five font files referenced by CSS; round-1 asset sweep also covered `/`, `/pt/`, JS, responsive AVIF/WebP, video, poster, chevron, `/restaurants.json`, `/llms.txt` |
 | `ffprobe` (via validation) | passed — H.264 video, no audio stream, 1,432,498 bytes (`drizzle.mp4`) |
 | `fc-scan` on local WOFF2 files | passed — Portuguese accent glyphs present in Ubuntu/Figtree subsets |
 
@@ -85,7 +91,7 @@
 | `content/pt-BR.json` | Approved Portuguese UI copy / translation file | yes — C26, C27 |
 | `scripts/build.mjs` | Zero-dependency static generator for `/`, `/pt/`, `/restaurants.json`, `/llms.txt`, `.nojekyll`, JSON-LD and metadata | yes — C17, C18, C39–C41 |
 | `scripts/build-images.mjs` | Generates AVIF/WebP `srcset` derivatives without upscaling | yes — C16, C43 |
-| `scripts/validate.mjs` | Local validation/mutation/fallback checks and contrast/token checks | yes — cross-cutting evidence |
+| `scripts/validate.mjs` | Local validation/mutation/fallback checks, contrast/token checks, plus fix-round-2 CSS `url()` resolution and local HTTP 200 checks | yes — cross-cutting evidence, C29 |
 | `package.json` | Local build/test scripts only; no runtime dependencies | yes — C41, C44 |
 | `site/assets/css/styles.css` | Tokens, themes, layout, typography, states, responsive rules, reduced-motion/no-JS fallbacks | yes — C1–C16, C21–C48 |
 | `site/assets/js/main.js` | Theme, language, skip link, video, scroll-spy, touch disclosure, carousels, keyboard/swipe | yes — C4–C7, C15, C21–C36 |
@@ -99,3 +105,12 @@
 | `.github/workflows/pages.yml` | GitHub Actions workflow building and publishing `site/` to Pages | yes — C41 |
 | `.lp/handoff.md` | This handoff | process |
 | `.lp/memory.md` | Append-only run entry #006 | process |
+
+### Files changed in fix round 2
+
+| File | Why | In checklist scope? |
+| --- | --- | --- |
+| `site/assets/css/styles.css` | Line 921 fixed to `url("../images/pavement.png")` so the footer backdrop resolves to `site/assets/images/pavement.png` | yes — C29, F22, R61 |
+| `scripts/validate.mjs` | Added CSS `url()` resolution check and local HTTP 200 check (fixes validator blind spot) | yes — C29 durable evidence |
+| `.lp/handoff.md` | Updated C29 evidence, fixes section, commands and file list | process |
+| `.lp/memory.md` | Appended round-2 state entry | process |

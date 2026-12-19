@@ -174,3 +174,23 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - accept (honest partials): C37 (no browser scan run) and C43 (no runtime LCP/CLS/INP measured) correctly PARTIAL in the handoff; their code-side evidence verified, runtime/scan deferred to gate 3. C44's cross-browser/360–1920 clauses remain out-of-pipeline per human #005 and stay unverified in the final status.
   - note (gate 3 watch): supplied `logomark.svg` unused (live Ubuntu wordmark + hexagon) — declared adaptation, frame-compare in dark/light desktop; `hero__poster` is the first-paint/LCP candidate — confirm crop vs RNF-01a at mobile capture.
 - files: .lp/reviews/gate2-round1.md, .lp/memory.md
+
+### #008 · 2026-12-19T03:50:01Z · lp-build · implement · round 2
+- state: CODE_REJECTED → IMPLEMENTED
+- task: Fix gate 2 round 1 review issue 1 (C29 footer pavement backdrop 404), record the C29 false-claim delta, and close the CSS url() validator blind spot
+- started: 2026-12-19T03:50:01Z · finished: 2026-12-19T03:51:02Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: gate 2 round 1 issues addressed; C29 corrected, validator extended, 18/18 checks pass; exit state IMPLEMENTED
+- decisions:
+  - fix (review top issue 1 — C29): `site/assets/css/styles.css:921` changed from `url("../assets/images/pavement.png")` to `url("../images/pavement.png")`; from `site/assets/css/` this resolves to `site/assets/images/pavement.png` (HTTP 200 via local server).
+  - accept (review top issue 2 — false claim): handoff records the round-1 DONE→FAILED delta for C29; the earlier claim was based on file existence without resolving the CSS relative reference.
+  - fix (review top issue 3 — validator blind spot): added `scripts/validate.mjs:276` check resolving every CSS `url()` against `site/assets/css/` and asserting an existing file inside `site/`, plus `scripts/validate.mjs:462` async check that serves `site/` over local HTTP and asserts 200 for `/`, `/pt/`, stylesheet and every resolved CSS `url()` target; `npm test` now 18/18.
+  - note (review top issue 4 — gate 3 watch): no code change requested; declared wordmark adaptation and poster/LCP remain for gate 3.
+  - note (scope): only the rejected C29 fix and its validator evidence were touched; all other checklist items unchanged; no checklist edits.
+- commands:
+  - `npm run build` — passed (built en, pt-BR · 10 restaurants → site)
+  - `npm test` — passed 18/18 checks
+  - `python3 -m http.server --directory site` + `curl` — 200 for `/assets/css/styles.css`, `/assets/images/pavement.png`, and all five CSS-referenced font files
+- files: site/assets/css/styles.css, scripts/validate.mjs, .lp/handoff.md, .lp/memory.md

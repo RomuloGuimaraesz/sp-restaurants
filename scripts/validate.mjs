@@ -2,7 +2,8 @@
 // Local sanity checks for the SP Restaurants static build. No third-party packages.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +19,17 @@ function check(name, fn) {
   checks += 1;
   try {
     fn();
+    console.log(`ok   ${name}`);
+  } catch (error) {
+    failures.push(`${name}: ${error.message}`);
+    console.log(`FAIL ${name}: ${error.message}`);
+  }
+}
+
+async function checkAsync(name, fn) {
+  checks += 1;
+  try {
+    await fn();
     console.log(`ok   ${name}`);
   } catch (error) {
     failures.push(`${name}: ${error.message}`);
@@ -261,6 +273,21 @@ check("CSS: raw colours only in token blocks, only allowed blurs/shadows, no res
   }
 });
 
+check("CSS: every url() resolves to an existing file from site/assets/css/", () => {
+  const cssDir = path.join(SITE, "assets/css");
+  const css = readText(path.join(cssDir, "styles.css"));
+  const urls = [...css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)]
+    .map((m) => m[1].trim())
+    .filter((u) => !/^(?:data:|https?:|\/\/)/.test(u));
+  assert.ok(urls.length > 0, "expected CSS url() references");
+  for (const url of urls) {
+    const clean = url.split(/[?#]/)[0];
+    const target = path.resolve(cssDir, clean);
+    assert.ok(!path.relative(SITE, target).startsWith(".."), `CSS url("${url}") escapes site/`);
+    assert.ok(existsSync(target) && statSync(target).isFile(), `CSS url("${url}") resolves to missing ${target}`);
+  }
+});
+
 check("JS: no cookies, analytics, third-party fetches or frameworks; syntax valid", () => {
   const jsFiles = [path.join(SITE, "assets/js/main.js"), path.join(ROOT, "scripts/build.mjs"), path.join(ROOT, "scripts/validate.mjs"), path.join(ROOT, "scripts/build-images.mjs")];
   for (const file of jsFiles) {
@@ -429,6 +456,45 @@ check("fallback: missing photo and null fields do not break the build or leave e
     assert.ok(card[0].includes("Kuro"));
   } finally {
     rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+await checkAsync("HTTP: pages and every CSS url() target respond 200 over local HTTP", async () => {
+  const server = http.createServer((req, res) => {
+    const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+    const rel = urlPath === "/" ? "index.html" : urlPath.endsWith("/") ? `${urlPath.slice(1)}index.html` : urlPath.slice(1);
+    const target = path.resolve(SITE, rel);
+    if (!target.startsWith(SITE + path.sep) || !existsSync(target) || !statSync(target).isFile()) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200);
+    res.end(readFileSync(target));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const { port } = server.address();
+    const base = `http://127.0.0.1:${port}`;
+    for (const page of ["/", "/pt/"]) {
+      const response = await fetch(`${base}${page}`);
+      assert.equal(response.status, 200, `${page} status`);
+    }
+    const cssUrl = `${base}/assets/css/styles.css`;
+    const cssResponse = await fetch(cssUrl);
+    assert.equal(cssResponse.status, 200, "styles.css status");
+    const css = await cssResponse.text();
+    const urls = [...css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)]
+      .map((m) => m[1].trim())
+      .filter((u) => !/^(?:data:|https?:|\/\/)/.test(u));
+    assert.ok(urls.length > 0, "expected CSS url() references");
+    for (const url of urls) {
+      const target = new URL(url, cssUrl).toString();
+      const response = await fetch(target);
+      assert.equal(response.status, 200, `CSS url("${url}") -> ${target} status`);
+    }
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
   }
 });
 
