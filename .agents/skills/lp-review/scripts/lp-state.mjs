@@ -38,11 +38,14 @@ export const STATES = [
   "CODE_VERIFIED", "CODE_REJECTED", "VISUAL_REQUESTED", "VISUAL_REJECTED", "DELIVERED", "ESCALATED",
 ];
 const REJECTION_GATE = { CHECKLIST_REJECTED: 1, CODE_REJECTED: 2, VISUAL_REJECTED: 3 };
-const STATUS_LINES = [
-  /^DELIVERED · verified in code and visually$/,
-  /^DELIVERED · verified in code · \d+ visual items? not verified \(visual review declined\)$/,
+const HUMAN_EXCEPTIONS = " · \\d+ items? not verified \\(human decision #\\d{3}(?:, #\\d{3})*\\)";
+export const STATUS_LINES = [
+  new RegExp(`^DELIVERED · verified in code and visually(?:${HUMAN_EXCEPTIONS})?$`),
+  new RegExp(`^DELIVERED · verified in code · \\d+ visual items? not verified \\(visual review declined\\)(?:${HUMAN_EXCEPTIONS})?$`),
   /^ESCALATED · .+$/,
 ];
+// A human decision that leaves part of an item unverified (protocol section 9).
+const LEAVES_UNVERIFIED = /not[- ]verified|out[- ]of[- ]pipeline/i;
 const NONE = new Set(["—", "-", "none", "no entries", "(none)"]);
 
 // ---------- parsing ----------
@@ -72,6 +75,7 @@ export function parseMemory(text) {
       skill: parts[2] ?? "",
       stage: parts[3] ?? "",
       round: Number(parts[4]?.match(/round\s+(\d+)/)?.[1] ?? NaN),
+      recheck: /re-?check/i.test(parts[4] ?? ""),
       from: st ? normState(st[1]) : null,
       to: st ? normState(st[2]) : null,
       started,
@@ -149,7 +153,12 @@ export function validate({ entries, outcomes }) {
     if (e.to === "VISUAL_REJECTED") sawVisualRejected = true;
     if (e.to === "INTAKE") { rejections[1] = 0; rejections[2] = 0; rejections[3] = 0; }
     if (e.from === "ESCALATED") { rejections[1] = 0; rejections[2] = 0; rejections[3] = 0; }
-    if (/^gate\s*\d/.test(e.stage) && Number.isFinite(e.round)) {
+    // The gate 2 check of a VISUAL_REJECTED fix is a re-check, not a new round (protocol section 8).
+    const isGate2 = /^gate\s*2/.test(e.stage) && e.from === "IMPLEMENTED";
+    const afterVisualFix = isGate2 && entries.slice(0, i).map((x) => x.to).filter((t) => ["VISUAL_REJECTED", "CODE_REJECTED", "CODE_VERIFIED", "VISUAL_REQUESTED"].includes(t)).at(-1) === "VISUAL_REJECTED";
+    if (afterVisualFix && !e.recheck) warnings.push(`${e.id}: checks a VISUAL_REJECTED fix; label it "gate2 · re-check", not a round`);
+    if (e.recheck && !afterVisualFix) warnings.push(`${e.id}: says re-check, but there is no VISUAL_REJECTED fix to re-check`);
+    if (/^gate\s*\d/.test(e.stage) && Number.isFinite(e.round) && !e.recheck) {
       const g = Number(e.stage.match(/\d/)[0]);
       const expected = rejections[g] - (gate === g ? 1 : 0) + 1;
       if (e.round !== expected && !(g === 2 && sawVisualRejected)) {
@@ -170,8 +179,10 @@ export function validate({ entries, outcomes }) {
     if (idx.length === 1) continue;
     const [a, b] = idx.map((i) => entries[i]);
     const gate2Pair = idx.length === 2 && a.to === "CODE_VERIFIED" && b.from === "CODE_VERIFIED" && b.to === "VISUAL_REQUESTED";
-    if (!gate2Pair) {
-      err(idx[1], `${idx.map((i) => entries[i].id).join(", ")} share one run (same start time): one gate or stage per run, and two entries only for CODE_VERIFIED then VISUAL_REQUESTED`);
+    const decisionPair = idx.length === 2 && a.to === "ESCALATED" && b.from === "ESCALATED";
+    const intakePair = idx.length === 2 && a.skill === "lp-build" && a.to === "INTAKE" && b.from === "INTAKE" && b.to === "CHECKLIST_DRAFTED";
+    if (!gate2Pair && !decisionPair && !intakePair) {
+      err(idx[1], `${idx.map((i) => entries[i].id).join(", ")} share one run (same start time): one gate or stage per run; two entries only for CODE_VERIFIED then VISUAL_REQUESTED, ESCALATED then the state the human names, or INTAKE then CHECKLIST_DRAFTED`);
     }
   }
 
@@ -183,6 +194,9 @@ export function validate({ entries, outcomes }) {
     if (o.kind === "Totals") { warnings.push(`a Totals entry (protocol 0.1) is present; since 0.2 the final entry is Outcome`); continue; }
     if (!o.status || !STATUS_LINES.some((r) => r.test(o.status))) {
       errors.push({ i: entries.length, msg: `Outcome ${o.at ?? ""}: status line "${o.status ?? ""}" is not one of the protocol's status lines` });
+    } else if (o.status.startsWith("DELIVERED") && !o.status.includes("human decision")) {
+      const decided = entries.filter((e) => e.raw.split("\n").some((l) => /accept \(human/.test(l) && LEAVES_UNVERIFIED.test(l)));
+      if (decided.length) warnings.push(`Outcome ${o.at ?? ""}: ${decided.map((e) => e.id).join(", ")} left items not verified by human decision, but the status line doesn't say so (protocol section 9)`);
     }
   }
 
@@ -206,7 +220,7 @@ export function nextSteps(state, entries) {
     if (state === "IMPLEMENTED" && !entries.some((e) => e.to === "VISUAL_REJECTED")) to = to.filter((s) => s !== "VISUAL_REQUESTED");
     out.push(`${t.by}: ${to.join(", ")}`);
   }
-  if (state === "DELIVERED") out.push("none: the run is finished");
+  if (state === "DELIVERED") out.push("none: the run is finished (a new PRD version starts the next one at INTAKE)");
   return out;
 }
 

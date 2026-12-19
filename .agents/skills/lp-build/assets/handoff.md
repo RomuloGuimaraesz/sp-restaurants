@@ -22,6 +22,14 @@ An honest NOT_DONE costs one round. A false DONE costs trust in the whole proces
 
 <!-- Only in fix rounds. One line per issue in the review: what you changed, or why you didn't. -->
 
+## Decisions to absorb in the next PRD version
+
+<!-- Every human answer that changed or added to what the PRD says (copy, data, specs the design didn't draw, accepted limits), with its memory entry. The next PRD version starts from this list. "None" if there were none. -->
+
+| Decision | Memory entry | PRD section it changes |
+| --- | --- | --- |
+| Portuguese tier labels in lowercase | #002 | Copy deck |
+
 ## Commands run
 
 | Command | Result |

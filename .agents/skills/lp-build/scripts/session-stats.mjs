@@ -60,7 +60,15 @@ const end = (m) => m.time?.completed ?? m.time?.created ?? 0;
 // ---------- load sessions ----------
 
 const byId = new Map();
-const writers = new Map(); // memory entry number -> { model, at }
+const writeHits = []; // { n, model, at }: a tool call that wrote memory entry #n
+// A tool call writes the memory only if it edits or writes .lp/memory.md, or if a shell
+// command redirects into it. Reading it (cat, sed, grep) never counts.
+function writesMemory(name, inp) {
+  const path = String(inp.path ?? inp.filePath ?? inp.file_path ?? "");
+  if (path) return /(^|\/)\.lp\/memory\.md$/.test(path);
+  const cmd = String(inp.command ?? "");
+  return /(>>?|\btee\b(\s+-a)?)\s*["']?[^\s"'|;&]*\.lp\/memory\.md/.test(cmd);
+}
 for (const file of files) {
   let data;
   try {
@@ -99,6 +107,8 @@ for (const { file, data } of byId.values()) {
     tools: {},
     events: [],
     blockedMs: 0,
+    reported: 0,
+    hasReported: false,
   };
 
   let pendingError = null;
@@ -124,30 +134,34 @@ for (const { file, data } of byId.values()) {
         s.tools[c.name] = (s.tools[c.name] ?? 0) + 1;
         if (c.name === "skill" && !s.skill) s.skill = c.state?.input?.id ?? c.state?.input?.name ?? null;
         if (c.name === "question") qMs += Math.max(0, (c.time?.completed ?? 0) - (c.time?.created ?? 0));
-        // Which model wrote which memory entry: look for new "### #nnn" headings in what the tool wrote.
+        // Which model wrote which memory entry: new "### #nnn" headings in a call that writes the memory.
         const inp = c.state?.input ?? {};
-        const written = String(inp.content ?? inp.newString ?? inp.command ?? "");
-        const before = String(inp.oldString ?? "");
-        for (const hit of written.matchAll(/### #(\d{3,})/g)) {
-          if (!before.includes(hit[0]) && !writers.has(hit[1])) writers.set(hit[1], { model, at: c.time?.created ?? m.time.created });
+        if (writesMemory(c.name, inp)) {
+          const written = String(inp.content ?? inp.newString ?? inp.command ?? "");
+          const before = String(inp.oldString ?? "");
+          for (const hit of written.matchAll(/### #(\d{3,})/g)) {
+            if (!before.includes(hit[0])) writeHits.push({ n: hit[1], model, at: c.time?.created ?? m.time.created });
+          }
         }
       }
       s.steps++;
       s.workMs += dur - qMs;
       s.questionMs += qMs;
       addTok(s.tok, m.tokens);
-      const pm = s.perModel.get(model) ?? { steps: 0, workMs: 0, tok: emptyTok(), first: m.time.created, last: end(m) };
+      const pm = s.perModel.get(model) ?? { steps: 0, workMs: 0, tok: emptyTok(), first: m.time.created, last: end(m), reported: 0 };
       pm.steps++;
       pm.workMs += dur - qMs;
       pm.last = end(m);
       addTok(pm.tok, m.tokens);
+      if (typeof m.cost === "number") { s.reported += m.cost; pm.reported += m.cost; s.hasReported = true; }
       s.perModel.set(model, pm);
       if (m.finish === "error" && !pendingError) pendingError = end(m);
     } else if (m.type === "compaction") {
       const model = modelId(m.model);
       addTok(s.tok, m.tokens);
-      const pm = s.perModel.get(model) ?? { steps: 0, workMs: 0, tok: emptyTok(), first: m.time.created, last: m.time.created };
+      const pm = s.perModel.get(model) ?? { steps: 0, workMs: 0, tok: emptyTok(), first: m.time.created, last: m.time.created, reported: 0 };
       addTok(pm.tok, m.tokens);
+      if (typeof m.cost === "number") { s.reported += m.cost; pm.reported += m.cost; s.hasReported = true; }
       s.perModel.set(model, pm);
       s.events.push({ at: m.time.created, kind: "compaction", detail: `context compacted (${m.reason ?? "?"})` });
     } else if (m.type === "model-switched") {
@@ -169,6 +183,10 @@ for (const { file, data } of byId.values()) {
   sessions.push(s);
 }
 sessions.sort((a, b) => a.start - b.start);
+// The first write wins, by time, whatever order the export files were given in.
+const writers = new Map(); // memory entry number -> { model, at }
+for (const h of writeHits.sort((a, b) => a.at - b.at)) if (!writers.has(h.n)) writers.set(h.n, h);
+const anyReported = sessions.some((s) => s.hasReported);
 if (sessions.length === 0) {
   console.error("no session exports could be read");
   process.exit(1);
@@ -265,11 +283,11 @@ out.push(`- Working time: agent steps, tools included, minus the time spent wait
 out.push("");
 
 out.push("## Sessions", "");
-out.push("| # | Start | End | Skill | Agent | Models | Steps | Working time | Human answers | Input | Output | Reasoning | Cache read | Compactions | Model switches | Errors | Prompts |");
-out.push("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+out.push(`| # | Start | End | Skill | Agent | Models | Steps | Working time | Human answers | Input | Output | Reasoning | Cache read | Cache write | Compactions | Model switches | Errors | Prompts |${anyReported ? " Reported cost (US$) |" : ""}`);
+out.push(`| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |${anyReported ? " --- |" : ""}`);
 sessions.forEach((s, i) => {
   const models = [...s.perModel.entries()].filter(([, pm]) => pm.steps > 0).map(([m]) => m).join(", ");
-  out.push(`| ${i + 1} | ${iso(s.start)} | ${iso(s.end)} | ${s.skill} | ${[...s.agents].join(", ")} | ${models} | ${s.steps} | ${fmtMin(s.workMs)} | ${fmtMin(s.questionMs)} | ${fmtN(s.tok.input)} | ${fmtN(s.tok.output)} | ${fmtN(s.tok.reasoning)} | ${fmtN(s.tok.cacheRead)} | ${s.compactions} | ${s.switches} | ${s.errors} | ${s.prompts} |`);
+  out.push(`| ${i + 1} | ${iso(s.start)} | ${iso(s.end)} | ${s.skill} | ${[...s.agents].join(", ")} | ${models} | ${s.steps} | ${fmtMin(s.workMs)} | ${fmtMin(s.questionMs)} | ${fmtN(s.tok.input)} | ${fmtN(s.tok.output)} | ${fmtN(s.tok.reasoning)} | ${fmtN(s.tok.cacheRead)} | ${fmtN(s.tok.cacheWrite)} | ${s.compactions} | ${s.switches} | ${s.errors} | ${s.prompts} |${anyReported ? ` ${s.hasReported ? s.reported.toFixed(3) : "—"} |` : ""}`);
 });
 out.push("");
 
@@ -285,11 +303,11 @@ out.push("");
 function totalsTable(title, groups) {
   out.push(`## ${title}`, "");
   const withCost = prices !== null;
-  out.push(`| ${title === "Totals by skill" ? "Skill" : "Model"} | Steps | Working time | Input | Output | Reasoning | Cache read |${withCost ? " Est. cost (US$) |" : ""}`);
-  out.push(`| --- | --- | --- | --- | --- | --- | --- |${withCost ? " --- |" : ""}`);
+  out.push(`| ${title === "Totals by skill" ? "Skill" : "Model"} | Steps | Working time | Input | Output | Reasoning | Cache read | Cache write |${withCost ? " Est. cost (US$) |" : ""}${anyReported ? " Reported cost (US$) |" : ""}`);
+  out.push(`| --- | --- | --- | --- | --- | --- | --- | --- |${withCost ? " --- |" : ""}${anyReported ? " --- |" : ""}`);
   for (const [k, g] of groups) {
     const c = g.cost;
-    out.push(`| ${k} | ${g.steps} | ${fmtMin(g.workMs)} | ${fmtN(g.tok.input)} | ${fmtN(g.tok.output)} | ${fmtN(g.tok.reasoning)} | ${fmtN(g.tok.cacheRead)} |${withCost ? ` ${c === null ? "no price" : c.toFixed(3)} |` : ""}`);
+    out.push(`| ${k} | ${g.steps} | ${fmtMin(g.workMs)} | ${fmtN(g.tok.input)} | ${fmtN(g.tok.output)} | ${fmtN(g.tok.reasoning)} | ${fmtN(g.tok.cacheRead)} | ${fmtN(g.tok.cacheWrite)} |${withCost ? ` ${c === null ? "no price" : c.toFixed(3)} |` : ""}${anyReported ? ` ${g.reported.toFixed(3)} |` : ""}`);
   }
   out.push("");
 }
@@ -299,13 +317,15 @@ const byModel = new Map();
 const bySkill = new Map();
 for (const s of sessions) {
   for (const [model, pm] of s.perModel) {
-    const g = byModel.get(model) ?? { steps: 0, workMs: 0, tok: emptyTok(), cost: 0 };
+    const g = byModel.get(model) ?? { steps: 0, workMs: 0, tok: emptyTok(), cost: 0, reported: 0 };
     g.steps += pm.steps;
+    g.reported += pm.reported;
     g.workMs += pm.workMs;
     for (const k of Object.keys(g.tok)) g.tok[k] += pm.tok[k];
     byModel.set(model, g);
-    const sk = bySkill.get(s.skill) ?? { steps: 0, workMs: 0, tok: emptyTok(), cost: 0 };
+    const sk = bySkill.get(s.skill) ?? { steps: 0, workMs: 0, tok: emptyTok(), cost: 0, reported: 0 };
     sk.steps += pm.steps;
+    sk.reported += pm.reported;
     sk.workMs += pm.workMs;
     for (const k of Object.keys(sk.tok)) sk.tok[k] += pm.tok[k];
     const c = cost(pm.tok, priceFor(model));
@@ -314,9 +334,10 @@ for (const s of sessions) {
   }
 }
 for (const [model, g] of byModel) g.cost = cost(g.tok, priceFor(model));
-const all = { steps: 0, workMs: 0, tok: emptyTok(), cost: 0 };
+const all = { steps: 0, workMs: 0, tok: emptyTok(), cost: 0, reported: 0 };
 for (const g of bySkill.values()) {
   all.steps += g.steps;
+  all.reported += g.reported;
   all.workMs += g.workMs;
   for (const k of Object.keys(all.tok)) all.tok[k] += g.tok[k];
   all.cost = all.cost === null || g.cost === null ? null : all.cost + g.cost;
@@ -326,6 +347,15 @@ totalsTable("Totals by model", [...byModel.entries()]);
 
 if (prices) {
   out.push(`Cost is an estimate: each model's tokens at the list prices in ${basename(pricesPath)}, reasoning billed as output. It says what the run would cost at those prices, not what was charged.`, "");
+}
+if (anyReported) {
+  out.push(`Reported cost is the sum of the \`cost\` the platform recorded on each step of the exports.`, "");
+  const covered = sessions.filter((s) => s.hasReported).length;
+  if (covered < sessions.length) out.push(`The reported cost covers ${covered} of ${sessions.length} sessions: the others carry no cost in their export.`, "");
+  else if (prices && all.cost !== null && all.reported > 0) {
+    const gap = (all.cost - all.reported) / all.reported;
+    if (Math.abs(gap) > 0.1) out.push(`! The estimate differs from the reported cost by ${Math.round(gap * 100)}%: check the prices in ${basename(pricesPath)}.`, "");
+  }
 }
 const ratio = all.tok.input ? (all.tok.cacheRead / all.tok.input).toFixed(1) : "n/a";
 out.push(`Cache reads are ${ratio}× the fresh input: most tokens are the model re-reading its own context at every step.`, "");

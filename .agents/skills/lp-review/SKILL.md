@@ -34,7 +34,7 @@ Follow protocol section 7, in order: start time, git check, lock, then, from the
 | `VISUAL_REQUESTED` | Gate 3 |
 | Anything else | Release the lock and stop. Tell the user what state you found. |
 
-Each review goes in `.lp/reviews/gateN-roundM.md`, from `assets/review.md`. **Round limit: 2 per gate.** If you reject in round 2, the new state is `ESCALATED` instead of the rejected state: summarize for the user and stop.
+Each review goes in `.lp/reviews/gateN-roundM.md`, from `assets/review.md`; the gate 2 check of a `VISUAL_REJECTED` fix is a re-check, `gate2-recheck-after-gate3-roundM.md`, and its memory entry says `gate2 · re-check` (protocol section 8). **Round limit: 2 per gate.** If you reject in round 2, the new state is `ESCALATED` instead of the rejected state: summarize for the user and ask what to do. If they decide now, append a second entry `ESCALATED → <the state they name>`, quoting the decision, with the same `started` time; otherwise stop at `ESCALATED`.
 
 If your context gets compacted during a gate, the state is in the files: re-read the checklist, your review file so far and the memory before you continue.
 
@@ -55,7 +55,8 @@ If your context gets compacted during a gate, the state is in the files: re-read
 5. **Criteria are checkable.** Someone else could verify each criterion without asking the builder. Flag vague ones ("modern", "clean", "premium").
 6. **Verification methods are honest.** Anything that depends on rendering (contrast over images, overflow, text expansion, theme appearance) must be `visual` or `both`, with a capture matrix.
 7. **Scenarios are observable,** in the PRD's language and regional variety. Given/When/Then describe what a visitor sees or does, not implementation.
-8. **Open questions and conflicts.** If there are any, including the ones the PRD lists itself and the snapshot confirmation, ask the user before deciding. Present options neutrally (protocol section 12). Record the answers, word for word, in your memory entry.
+8. **Open questions and conflicts.** If there are any, including the ones the PRD lists itself and the snapshot confirmation, ask the user before deciding. Present options neutrally (protocol section 13). Record the answers, word for word, in your memory entry.
+9. **Assets.** If the page needs production files, `.lp/assets.md` lists every one, including the Open Graph image, with a minimum size worked out from the layout in both axes and who supplies it. Missing rows and sizes taken from a frame instead of the layout are findings. Record the human's answers in the manifest's notes and in your memory entry.
 
 List **every** coverage gap. For everything else, rank the issues and report the top 3 to 5.
 
@@ -69,12 +70,14 @@ The checklist is the authority. The handoff only tells you where to look.
 2. **Check every checklist item, not just the ones the handoff claims.** For each one, find the evidence in the source yourself: read the files, search, compare token values against the criterion and the snapshot.
 3. **Run what the project has:** build, lint, type check, tests. Failures are findings.
 4. **Look for undeclared changes.** Compare `git diff --stat <base>..HEAD` with the handoff's file list.
-5. **Give each item a status** from protocol section 9: `VERIFIED` (with `file:line` evidence), `FAILED`, `NOT_VERIFIED` or `PENDING_VISUAL`.
-6. **Flag false claims.** A `DONE` that you find `FAILED` or `NOT_VERIFIED` is a finding of its own. Record it, because it matters when comparing models.
+5. **Check the assets and the references to them.** Run `lp-assets.mjs check` if there is a `.lp/assets.md`. Then serve the site and fetch what the pages and stylesheets reference: a file on disk proves nothing if the path that points to it is wrong.
+6. **Check that the browser keeps the CSS.** With a browser tool, run `scripts/css-check.js` in the page: every declaration in `dropped` is `FAILED`, even when the checklist or the human pinned that value. Without a browser tool, say so: gate 3 runs it first.
+7. **Give each item a status** from protocol section 9: `VERIFIED` (with `file:line` evidence), `FAILED`, `NOT_VERIFIED` or `PENDING_VISUAL`.
+8. **Flag false claims.** A `DONE` that you find `FAILED` or `NOT_VERIFIED` is a finding of its own. Record it, because it matters when comparing models.
 
 Verdict:
 
-- Any `FAILED` or `NOT_VERIFIED` item with method `code`: `REJECTED` (to `CODE_REJECTED`, or `ESCALATED` in round 2). Report the top 3 to 5 issues.
+- Any `FAILED` item, whatever its method, or any `NOT_VERIFIED` item with method `code`: `REJECTED` (to `CODE_REJECTED`, or `ESCALATED` in round 2). Report the top 3 to 5 issues.
 - Otherwise, if this is a re-check after a `VISUAL_REJECTED` fix: the user already agreed to the visual review. Go to `VISUAL_REQUESTED` and stop: gate 3 runs in a fresh session.
 - Otherwise: go to `CODE_VERIFIED` and **ask the user** whether to run the visual review. Tell them:
   - which items are `PENDING_VISUAL`;
@@ -88,21 +91,22 @@ If the user answers yes, append a second entry `CODE_VERIFIED → VISUAL_REQUEST
 You need a browser tool (for example a browser MCP). If none is available, say so: the visual items stay `NOT_VERIFIED` and you go to Delivery.
 
 1. **Run the page** locally with the project's own command, or use the URL the user gives you.
-2. **Capture only the declared matrices.** Save captures as `.lp/screenshots/gate3-roundM/<item>-<viewport>-<theme>-<lang>.png`.
-3. **Measure, don't eyeball.** Run `scripts/measure-styles.js` in the page for each capture's viewport, theme and language, and compare colors, type sizes, tracking, borders, radii and CTA sizes with the criteria. Its `contrast` result is your contrast evidence; don't recompute the ratios by hand:
+2. **Run `scripts/css-check.js` first** if gate 2 had no browser. Dropped declarations are `FAILED`.
+3. **Capture only the declared matrices.** Save captures as `.lp/screenshots/gate3-roundM/<item>-<viewport>-<theme>-<lang>.png`.
+4. **Measure, don't eyeball.** Run `scripts/measure-styles.js` in the page for each capture's viewport, theme and language, and compare colors, type sizes, tracking, borders, radii and CTA sizes with the criteria. Its `contrast` result is your contrast evidence; don't recompute the ratios by hand:
    - every pair in `contrast.failing` is a finding, against the threshold it shows or the PRD's, if the PRD's is stricter;
    - `contrast.lowestPassing` shows the closest passes: check them against any stricter PRD threshold;
    - texts in `contrast.overImage` sit on an image or gradient and can't be computed: judge them from the screenshot and say so in the review;
    - the script measures the page as it is when you run it. For a criterion about a state (hover, focus, the active tab), put the page in that state and run it again;
    - if it reports `capped: true`, it read only part of the page: say which items that leaves without a measurement.
-4. **Compare against the source of truth.** With a snapshot, compare each capture with the matching frame in `.lp/figma/frames/` and the values in `design.md`. A combination with no frame is compared against the tokens only, and you say so: "verified against tokens, no frame". Without a snapshot, use the PRD, the checklist criteria and the Gherkin scenarios. Walk through each interactive scenario.
-5. **Give each visual item a status** with its evidence: a screenshot path and/or a measured value.
+5. **Compare against the source of truth.** With a snapshot, compare each capture with the matching frame in `.lp/figma/frames/` and the values in `design.md`. A combination with no frame is compared against the tokens only, and you say so: "verified against tokens, no frame". Without a snapshot, use the PRD, the checklist criteria and the Gherkin scenarios. Walk through each interactive scenario.
+6. **Give each visual item a status** with its evidence: a screenshot path and/or a measured value.
 
 Verdict: everything `VERIFIED` goes to Delivery. Otherwise `REJECTED`: to `VISUAL_REJECTED` (or `ESCALATED` in round 2), with the top 3 to 5 issues. The fix goes back through gate 2 before returning here.
 
 ## Delivery
 
-1. Write the final status line exactly as protocol section 9 defines it. Never write a bare "approved".
+1. Write the final status line exactly as protocol section 9 defines it. Never write a bare "approved". If the human decided that some items stay out of the review, the line ends with them (`· 3 items not verified (human decision #005)`), and the Outcome lists which.
 2. The new state is `DELIVERED`.
 3. Finish with the end-of-run steps, including the Outcome entry: the final status line, rounds per gate, false claims found, and the questions the human answered.
 4. Remind the user to export the sessions and run `scripts/session-stats.mjs` (protocol section 11): time, tokens, cost and models come from there.
