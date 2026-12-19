@@ -390,3 +390,21 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - add: open question for round-2 human approval of the 19 drafted keys and their pt-BR proposals, with two frame-text edge notes flagged for confirmation: pdf.panel.hint literal "One A4 page" vs multi-page long itineraries, and pdf.standfirst literal "Three restaurants" vs variable count.
   - accept: snapshot confirmation answered "Yes, they match run-d" recorded in Open questions; design.md line 8 left unchanged because the snapshot hash is locked.
 - files: .lp/checklist.md, .lp/acceptance.feature, .lp/assets.md, .lp/memory.md
+
+### #019 · 2026-12-19T11:35:29Z · lp-review · gate1 · round 2
+- state: CHECKLIST_DRAFTED → CHECKLIST_APPROVED
+- task: Gate 1 round 2 of the v2.0 cycle — re-verify the round-2 draft against the PRD and snapshot, confirm the assets manifest with the human, decide
+- started: 2026-12-19T11:35:29Z · finished: 2026-12-19T11:48:25Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: n/a
+- result: APPROVED · script-verified all 296 R verbatim (0 misses, cites ±1), 296 R + 66 C + 54 F + 2 D fully cross-cited, 32 scenarios all tags resolve, no pending wording, matrices complete (45 both / 19 code / 2 visual) · round-1 fix requirements 1–7 all confirmed in the rows · F spot-checks ≥5 against design.md (hash-locked) · lp-assets.mjs check: 31 files, 18 pass / 13 fail, the 13 = the pre-implementation supply list from #017, not new · reviewer file writes limited to recording human answers (assets rows + drafted-keys encoding, see review file "Reviewer edits disclosed")
+- decisions:
+  - accept (human, verbatim, opening instruction): "Add two rows to .lp/assets.md: site/assets/vendor/fontkit.umd.min.js (text, human, MIT, @pdf-lib/fontkit 1.1.1, required by pdf-lib to embed the TTF fonts) and site/assets/vendor/fontkit.LICENSE.txt. pdf-lib is 1.17.1." — all claims verified first: fontkit.umd.min.js byte-identical with npm @pdf-lib/fontkit@1.1.1 dist (sha256 d8df561b…, MIT), pdf-lib.min.js byte-identical with npm pdf-lib@1.17.1 dist (sha256 0f9a5cad…), pdf-lib bundle proves the fontkit dependency (registerFontkit, FontkitNotRegisteredError). Rows added; the two stale "Not yet present" pdf-lib notes corrected to present-untracked with the 1.17.1 pin.
+  - accept (human, drafted copy keys, verbatim): "Approve all as drafted"
+  - accept (human, pdf.panel.hint, verbatim): "Rephrase without the count" — encoded as "Ready to print or share." / "Pronta para imprimir ou compartilhar."; A4 stays in pdf.file.meta
+  - accept (human, pdf.standfirst, verbatim): "Parameterize the count" — encoded as "{n} restaurants in São Paulo, from the MICHELIN Guide 2026 selection." / "{n} restaurantes em São Paulo, da seleção do Guia MICHELIN 2026.", singular handled
+  - note (reviewer): snapshot confirmation not re-asked — answered in round 1 ("Yes, they match run-d") and the design hash is unchanged; the two non-blocking v1.1 state-check warnings remain un-editable.
+  - note (reviewer): plain .lp/reviews/gate1-round2.md held the v1.1 file, verified byte-identical to .lp/reviews/v1.1/gate1-round2.md before replacing (same archive pattern as #017); plain v1.1 gate2/gate3 files remain and will be taken the same way each round.
+  - carry: vendor files (pdf-lib, fontkit + licences) untracked in git — the human commits them, plus 10 photos, pavement, poster and figtree-500.ttf, before the implementation session; gate 2 must check fontkit under C59's lazy-load rule.
+- files: .lp/assets.md, .lp/checklist.md (human answers encoded only), .lp/reviews/gate1-round2.md, .lp/memory.md

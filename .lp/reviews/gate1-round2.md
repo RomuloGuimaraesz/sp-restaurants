@@ -1,57 +1,71 @@
 # Review · gate 1 · round 2
 
-- reviewer: lp-review · fresh session: yes
-- inputs: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7, .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36 (verified by state check; hash read from header), .lp/checklist.md (round 2 draft), .lp/acceptance.feature (41 scenarios)
-- start checks: lock taken · memory chain consistent (3 entries, state CHECKLIST_DRAFTED) · PRD and design hashes unchanged since the last entry
-- verdict: REJECTED — round 2, so the new state is ESCALATED per protocol §8
-- new state: ESCALATED
+- reviewer: lp-review · fresh session: yes (no access to the lp-build round-2 drafting session)
+- inputs: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a; .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813 (11 frames); .lp/checklist.md (round-2 draft, commit 37de830); .lp/acceptance.feature; .lp/assets.md
+- start checks: lock taken (lp-review · 2026-12-19T11:35:29Z) · `lp-state.mjs check` exit 0, state CHECKLIST_DRAFTED (#018), chain consistent, PRD and design hashes unchanged · the two non-blocking v1.1 checker warnings (#013 re-check label, v1.1 Outcome status line) remain un-editable under append-only memory, as noted in #017 · this run overwrites the plain `.lp/reviews/gate1-round2.md`, which held the v1.1 round-2 file; verified byte-identical to `.lp/reviews/v1.1/gate1-round2.md` (also preserved at commit 7713e93) before replacing, same pattern the round-1 run used for gate1-round1.md
+- verdict: **APPROVED**
+- new state: **CHECKLIST_APPROVED**
 
-## Round-1 issues — re-verified status
+## Context
 
-All five round-1 top issues were independently re-checked against the sources, not against memory #003's claims:
+This run opened with the human instructing two `.lp/assets.md` rows (fontkit) and recording "pdf-lib is 1.17.1". All four claims were verified independently before anything was written, then the run continued as gate 1 round 2 for the v2.0 cycle (the round-1 review's seven "round-2 draft must contain" requirements plus the standard gate checks).
 
-1. **F24 · FIXED.** The corrected per-element values match `states.png` captions read at native resolution this session: tier-nav focus-visible "outline: 4px #6677CC, glow: 0 0 8px 4px #6677CC at 25%"; card focus-visible "outline: 4px …, glow: 0 0 8px 4px …"; chevron "outline: 4px …, glow: 0 0 8px 4px …"; Site link "outline on the link: 2px …, glow: 0 0 8px #6677CC at 25%" (no spread); footer option "outline on the option: 2px …, glow: 0 0 8px …" (no spread). Corroborated by the round-1 crops in `.lp/screenshots/gate1-round1/`. C36 pins the human-approved uniform glow `drop-shadow(0 0 8px 4px #6677CC40)`, keeps per-element outline widths, cites F31, and no longer says "pending". C6 (4px), C14 (exact gradients), C30 (no dots), C16 (verbatim address) pin their resolutions; no "pending / as drafted / TBD" wording remains in the checklist or feature (grep clean).
-2. **Coverage gaps · CLOSED.** Script check: all 170 R ids cited by ≥1 C (R64→C4, R8/R10/R22→C18+C47, R9/R21→C47, R170→C48), F31→C36, all 31 F and 3 D cited; every C cites ≥1 R/F/D (no scope creep); all 170 R and all 48 C appear in ≥1 scenario tag; no tag references an undefined id.
-3. **C4 method · FIXED.** Now `both` with a matrix including a `prefers-reduced-motion`/`Save-Data` static-frame capture; the human Q2 static-frame + no-button rule is folded in; R64 cited.
-4. **C27/C18 data/copy · FIXED.** C18's 10 `sourceUrl` values are set-equal to the human list in memory #002 (script diff: 0 extra, 0 missing; "do not derive" recorded); `image.licensed: false` asserted (C18/C48/dataset scenario). C27 pins the approved pt-BR strings ("3 estrelas", "2 estrelas", "1 estrela", new disclaimer wording, Guia-Michelin-vs-MICHELIN rule, `footer.changelog` both locales, new `video.label`). C31 pins the approved single changelog entry verbatim. Asset-delivery agreement recorded in Decisions.
-5. **C5/C12 vs RD-10 · FIXED.** C5 carries the full human Q2 spec (placement 112px/32px, 24×24 size+hit target, `#000000` 7% + 8px blur, SVG icon geometry, hover/focus, second tab stop, not rendered under RM/Save-Data). The 8px blur is recorded as the explicit second blur exception to R98 (Conflict 8) in C12 and C5.
+## Human answers recorded this run (verbatim)
+
+- Instruction, unsolicited, opening message: "Add two rows to .lp/assets.md: site/assets/vendor/fontkit.umd.min.js (text, human, MIT, @pdf-lib/fontkit 1.1.1, required by pdf-lib to embed the TTF fonts) and site/assets/vendor/fontkit.LICENSE.txt. pdf-lib is 1.17.1."
+- `pdf.panel.hint` edge note → **"Rephrase without the count"** (string reworded to "Ready to print or share." / "Pronta para imprimir ou compartilhar."; A4 stays in `pdf.file.meta`).
+- `pdf.standfirst` edge note → **"Parameterize the count"** (`{n} restaurants in São Paulo, from the MICHELIN Guide 2026 selection.`, singular handled).
+- Drafted copy keys (19) → **"Approve all as drafted"**.
+
+## Verified before recording (asset claims)
+
+1. `site/assets/vendor/pdf-lib.min.js` is byte-identical with npm `pdf-lib@1.17.1` `dist/pdf-lib.min.js` (both sha256 `0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f`) — the 1.17.1 claim holds.
+2. `site/assets/vendor/fontkit.umd.min.js` is byte-identical with npm `@pdf-lib/fontkit@1.1.1` `dist/fontkit.umd.min.js` (both sha256 `d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6`); package.json: version 1.1.1, license MIT — the version and licence claims hold.
+3. "Required by pdf-lib to embed the TTF fonts" holds in the bundle itself: `pdf-lib.min.js` contains `registerFontkit`, `FontkitNotRegisteredError` and the message "…Fontkit(...)` before embedding custom fonts." — and the PDF roster (PRD D10, C57/C58) embeds custom TTFs, so a standard-fonts-only path does not exist.
+4. `fontkit.LICENSE.txt` contains the full MIT text with the fork attribution (@pdf-lib/fontkit 1.1.1, fork of foliojs/fontkit, © 2014 Devon Govett) — consistent with the npm package metadata; `pdf-lib.LICENSE.txt` is the MIT text (© 2019 Andrew Dillon); the pdf-lib bundle carries an embedded tslib banner (Microsoft, Apache-2.0), licence-compatible — noted in the row.
+5. Kind `text` for the `.js` bundle matches `lp-assets.mjs sniff` (no null bytes) and passes the check; both new rows were checked live (below).
+
+Manifest updated: the two fontkit rows added as instructed; the two existing pdf-lib rows amended only where now false or incomplete (version 1.17.1 with the verified hash; "Not yet present" → present-but-untracked, since all four vendor files are on disk).
+
+## What passed (checked personally, with evidence)
+
+1. **Requirements faithful.** Script (`/tmp/opencode/g1r2b.mjs`, unescape-aware): all 296 R quotes are exact (whitespace-normalized) matches of a `docs/prd.md` line — 0 misses; all cited line numbers match the found line ±1; R1–R296, C1–C66, F1–F54 contiguous. Reverse coverage: every PRD content line is quoted except table header/label rows, document metadata rows, and four process/lead lines (79, 445, 477, 479 — 445 is the lead into the launch-criteria list whose items are quoted as R280–R293; 79/477/479 were already listed as non-build process lines in #018). Spot diffs: R27 vs PRD line 66 and R38 vs line 84 are verbatim after `\|`/`\"` unescaping.
+2. **Round-1 fix requirements 1–7, each checked in the rows:**
+   1. Pending wording: grep for "gate 1 must decide"/"conflict listed"/"subject to the human decision" → zero hits; Conflicts 1–14 all show "Encoded in C…" and the named C rows pin the answers (e.g. C28 dark default, C49 top-left, C51 compact 89px + 32px h1, C56 visible Print action, C57/C58 20mm margins, C63 14px buttons, C64 mobile/light).
+   2. Method carve-outs present verbatim in C25/C44/C59/C61 (lines 402/421/436/438): "Gate 2 verifies only this code-readable part… out-of-pipeline per the human decision carrying #005 to v2.0 (memory #017), listed as not-verified items in the final delivery status line".
+   3. Origin fixes confirmed in the rows: C2 → R22/R110/R185 (R35 gone); C4 → R33/R49/R91/R136/R194 (R193/R281 gone); C5 → R33/R82/R139/R195/R244/R283 (R36/R282 gone); C7 → R118/R138/R142 (R106 gone); C38 → R1/R183/F28/F43/F53 with the design.md-line-12 note (R294 gone). Script: no undefined or orphan refs anywhere; scenario tags re-synced (all tags resolve).
+   4. Drafted copy keys table: 19 rows, en verbatim from the frames, pt-BR proposals; C27 criterion reads "plus every key in the extended deck"; C38 cites "the keys in the Drafted copy keys table (extended deck)"; conflict 13 says "the 19 new keys are drafted… for human approval at the round-2 review". Approved this round (answers above).
+   5. Assets follow-through: all 10 photo rows at 2624×656 citing conflict 14 / #017, `figtree-500.ttf` row, pdf-lib rows, OG location noted — plus this run's fontkit rows. C65 asserts the manifest, the minima, the library rows and no accepted exceptions.
+   6. F honesty: F8, F35, F37, F49, F50 all carry "(… measured from frame/node)" wording (checklist lines 319/346/348/360/361).
+   7. C31 (line 408) and C66 (line 443) pin the 2026-12-19 final date and retained v1.1 changelog entry, citing #017.
+3. **Coverage, both ways.** Script: every R has ≥1 C origin and ≥1 scenario; every C cites ≥1 R/F/D and appears in ≥1 scenario tag; every F and D is cited by ≥1 C; 32 scenarios (matches #018); statuses 20 kept / 28 changed / 18 new (grep tally matches the claim).
+4. **Design facts.** design.md hash unchanged; "Not drawn" section lists the no-frame combinations with their sources (light/mobile/tablet from tokens, 361–1439px from RD-07, pause button from RD-14) ✓. Own spot-checks (5+): F1 vs design.md background/margins/gap/1736px lines; F2 light `#FAFAFA` vs background line; F22 footer rows y=48/98/148/216/234 vs the footer line; F44 PDF frame 794×1123, paddings 64/56/48, running head 35px+pb16 vs the PDF page line; F35 89px compact header vs design.md line 152 and conflict note line 49. F24 glow values were re-read pixel-by-pixel by the round-1 run from states.png; design.md is hash-locked since, so those checks stand.
+5. **Defaults legitimate.** Only D1 and D2; D1 cites design-reference §7 (line 132 "Accessibility baseline": landmarks, no meaning by colour alone ✓); D2 cites §5 (line 111: each language named in itself, no flags ✓). Neither contradicts PRD or frames.
+6. **Criteria checkable; methods honest.** Values, tokens, strings and dimensions are pinned per item; no vague adjectives found in C criteria; 45 `both` + 2 `visual` all carry capture matrices; the four runtime-heavy items (`code`) carry the explicit out-of-pipeline carve-out the human chose, so what will be checked matches what the text claims.
+7. **Scenarios observable.** Portuguese Gherkin, `# language: pt`, visitor-visible steps; regional variety en/pt-BR; the sampled scenarios (form errors, PDF content, local library loading) encode the round-1 decisions verbatim (20mm margins, figtree-500 for Medium, `pdf.by` eyebrow, locale-long dates, whole-entry pagination, literal-phrase highlight, click-time loading).
+8. **Assets check run:** `lp-assets.mjs check` → 31 files, 18 pass / 13 fail; both new fontkit rows and the amended pdf-lib rows pass; no unlisted-file warnings in `site/assets/vendor/`. The 13 failures are exactly the pre-implementation supply list the human committed to in #017 (10 photos + pavement + poster below the 2624×656 minima, `figtree-500.ttf` missing) — not new findings; the vendor files themselves are still untracked in git (expected: the human commits them before the implementation session).
+
+## Reviewer edits disclosed
+
+Per gate 1's mandate to record the human's asset and open-question answers, this run wrote only what the human decided, with each edit citing memory #019: `.lp/assets.md` (2 new rows + correction of the two now-stale pdf-lib notes) and `.lp/checklist.md` (drafted-keys heading and intro, the two amended key rows, the answered open-question bullet, one C65 traceability clause naming the fontkit companion and the 1.17.1 pin). No checklist item was added, removed, reworded beyond recording those answers, or re-scoped.
 
 ## Top issues
 
-1. **C44 · FAILED (verification method dishonest — the blocking finding).** `.lp/checklist.md:293`. Origin R138/R139/R101; method `code`, matrix `—`. The criterion states "layout and features work in the last two versions of Chrome, Edge, Firefox, Safari and iOS Safari 17+, from 360 to 1920px **without horizontal overflow** or broken controls; progressive enhancement **keeps content readable if JS fails**". Protocol §5 lists overflow as a rendered-only fact — the skill's gate 1 check 6 names it verbatim ("Anything that depends on rendering (contrast over images, overflow, text expansion, theme appearance) must be visual or both, with a capture matrix"). This is the same defect class round 1 rejected C4 for (issue 3). Consequence: as `code`, gate 2 can only "pass" C44 by reading the source, which can never produce evidence for overflow or no-JS readability — either a pass without evidence or a NOT_VERIFIED that should never have been a code item. Worse, the edge widths 360px and 1920px (RNF-03, RD-13) appear in no other item's capture matrix — C27 covers "360 to 1920px" text clipping as `both` but its matrix only captures 1440 and 390 — so under the current labeling nobody ever measures those edges. The cross-browser clause is also not checkable by any gate of this pipeline (check 5): the visual review has one browser. Passes when: C44 splits — the `code` part keeps "vanilla HTML/CSS/JS, no framework, files under site/"; the overflow / broken-controls / readable-without-JS clauses move to a `both` item with a matrix that includes at least 360x844 · dark · pt-BR and 1920x1080 · dark · en (longest-expansion locale at the narrow edge, widest edge check), or those clauses are added to C27's criterion and matrix; and the multi-browser clause is recorded as delegated/out-of-pipeline with the reason in memory, so the delivery says it was not verified rather than pretending it was.
-2. **C25 · MINOR (rendered-dependent clauses under a `code` label).** `.lp/checklist.md:274`. "keyboard operable" and "position … updates when the page/card changes" are runtime behaviors, not static source facts; the accessible names/`aria-live` markup is genuinely `code`. Not independently blocking because C33 (`both`) exercises the same behaviors, but the round-2 fix for issue 1 should either move the dynamic clauses into C33's criterion or state in C25 that the update behavior is verified via C33.
-3. **C27/C30 reconciliation · NOTE.** `footer.language` = "English · Português" and `footer.theme` = "System · Dark · Light" must "match the copy deck exactly" (C27) while Conflict 4 forbids rendering the middle dots (C30). Both are resolvable from the Decisions line, but an independent verifier could read C27 as requiring the literal dotted strings in translation files and C30 as forbidding them in the DOM. A half-sentence in C27 ("the selector rows are lists of option labels, not rendered strings — see Conflict 4") removes the ambiguity.
-4. **PRD change-table wording vs F8 · NOTE.** PRD §Mudanças line 353 says "Faixa #B02525 5px" while the hero band is 10px (F8, RD-02 context, `design.md:100`) and 5px is the tab indicator. The R rows correctly quote the normative sections instead, but one line in C2 ("10px hero band per F8; 5px belongs to the selected-tab indicator per F10") prevents a gate-2 misread.
+None blocking. Carried to later gates as notes:
 
-## Coverage gaps (gate 1 only, list all)
+1. **Vendor files uncommitted.** All four `site/assets/vendor/` files and the future photo/pavement/poster/`figtree-500.ttf` replacements must be committed by the human before the implementation session (protocol §3; #017 commitment). Gate 2 re-runs `lp-assets.mjs check`.
+2. **Gate 2 scope for the fontkit file.** C59's code part now reaches `fontkit.umd.min.js` too (hosted under `site/`, licence next to it, loaded only on the first Generate PDF click); check it together with pdf-lib in the entry-network review.
+3. **Stale v1.1 review files remain at plain paths** (`gate2-round1..3`, `gate3-round1..2`): byte-identical archives exist in `.lp/reviews/v1.1/`; each v2.0 round will take its plain file as it goes, as #017 established for gate1-round1/2.
 
-- none. Round-1 gaps (R8/R9/R10/R22/R64/R170, F31, `image.licensed`) are all closed — verified by script, not by memory. C22 and C43 matrices now use viewport·theme·lang tuples as agreed.
+## Coverage gaps (gate 1, all)
 
-## Checks that pass (with evidence)
+- Unchanged from round 1 (and annotated in the draft): PRD lines 79, 477, 479 are process lines quoted by no R; line 445 is a lead-in whose quoted items are R280–R293. None is a build requirement.
+- Favicon: none listed — PRD requires none (accepted precedent #003/#018).
 
-- **R faithfulness:** all 170 R quotes found verbatim in `docs/prd.md` by script (whitespace/markdown-escape normalization; R4's parenthetical and R58's escaped quote inspected line-by-line). Nothing merged or reinterpreted; PRD sections map 1:1 onto R ranges Q1–Q7 (R1–R7), resumo/metas (R8–R20), escopo (R21–R32), fontes/conteúdo/dados (R33–R51), RF (R52–R67), RD-01/02/07/08–13 (R68–R101), estados/tabulação (R102–R114), a11y (R115–R134), RNF (R135–R142), copy deck (R143–R164), critérios de lançamento (R165–R170).
-- **F faithfulness:** F24 verified (above). Spot-checks beyond it, against `design.md` lines and the four frame PNGs: F1/F2/F3 (PNG sizes 1440×1736, 1440×1736, 390×1736; backgrounds `#000000`/`#FAFAFA`; 64/16px insets and 16px gaps; mobile nav 3-tab row at header bottom), F4/F5 (desktop 328px header, 49px nav; mobile stacked brand-hero), F6–F8 (wordmark gradient, 20px H1, `#B02525` band behind the whole phrase), F9/F10 (nav scrim/dividers; selected rule + 5px indicator "halfway sitted", states caption), F12 (card widths 1312/358/426.6/310; 426.6×3+16×2=1311.8), F18 (next-card peek x=1392 @1440 and x=342 @390), F19 (chevron 64px flush right, hover 4px/200ms, Next hidden last card), F22 (footer rows language→theme→disclaimer→changelog; y=216/234), F26 (light frame: header/card copy stays `#EDEDED`/`#A1A1A1` over dark media; footer light tokens), F30 (disclaimer 2-line desktop / 3-line mobile), F31 (2px ring radii). `design.md` "Not drawn" lists every theme/viewport/lang combination with no frame and its fallback source. ✓
-- **Defaults:** D1 (§2/§4, human-confirmed `#0A0A0A`), D2 (§7), D3 (§5) — citations valid, no contradiction with PRD or snapshot.
-- **Conflicts and questions:** Conflicts 1–9 each record a human resolution; all wordings match the verbatim answers in memory #002 (checked line by line); PRD's own Q1–Q7 answered in-PRD and applied; snapshot confirmed ("Yes, they match run-c"); Open questions: none. `design.md` still says "confirmed by the human: pending" internally, which is correct — the file is hash-locked; the confirmation lives in #002 and the Decisions section.
-- **Criteria checkable:** vague-word scan (modern/clean/premium/…) found none in C criteria; C47's "high-end gallery" is backed by enumerable specifics (328px photo cards, single accent scope, progressive disclosure, 10 restaurants, personal-selection framing).
-- **Methods:** every `both`/`visual` item has a viewport·theme·lang matrix with frame/no-frame annotations (107 declared combos); C46 carries the PRD's 4-combination × 2-viewport matrix (8 captures). All other `code` items (C8, C11, C13, C17–C20, C25*, C26, C38–C42, C44✗) hold source-readable claims except as flagged in issues 1–2.
-- **Scenarios:** 41, in the PRD's language (pt), observable Given/When/Then for a visitor or AT user; no implementation vocabulary; all tagged with defined ids.
+## Questions asked this round (all answered)
 
-## Item status
-
-| ID | Method | Status | Evidence | Note |
-| --- | --- | --- | --- | --- |
-| R1–R170 | — | VERIFIED | verbatim-diff script vs `docs/prd.md` (170/170 after escape/whitespace normalization) | — |
-| F1–F31 | — | VERIFIED | F24 + 14 values re-read this session against `design.md` and the four PNGs | — |
-| D1–D3 | — | VERIFIED | design-reference §2/§4, §7, §5 | — |
-| C1–C3, C5–C43, C45–C48 | — | VERIFIED | origins, criteria, methods, matrices coherent; round-1 fixes confirmed in text | C25 dynamic clauses — see issue 2 |
-| C44 | code | FAILED | `.lp/checklist.md:293` — rendered-only clauses (overflow 360–1920px; readable without JS) under a `code` label, matrix `—` | issue 1 — blocking |
-| C46 | visual | VERIFIED | 8-capture matrix matches PRD release criterion 3 | — |
-
-## False claims (gate 2 and 3)
-
-- none in gate 1 scope; #003's five fix claims all verified true. C44 was not a round-1 issue, so its miss is not a false claim.
-
-## Questions for the user
-
-- The gate 1 round limit is reached with one blocking defect (C44 method labeling) in an otherwise coherent draft. Per protocol §6 the next state is whatever the human names, quoting their decision — see the run summary for the options.
+- Drafted copy keys (19) → "Approve all as drafted".
+- `pdf.panel.hint` multi-page conflict → "Rephrase without the count".
+- `pdf.standfirst` variable-count conflict → "Parameterize the count".
+- Assets/fontkit → answered proactively by the human in the run's opening instruction (verbatim above).
+- Snapshot confirmation was answered in round 1 ("Yes, they match run-d", memory #017) and the design hash is unchanged, so it was not re-asked.
