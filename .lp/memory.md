@@ -627,3 +627,19 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - `node .agents/skills/lp-review/scripts/lp-capture.mjs validate` — exit 0: 3 batches, 30 captures, valid
   - `node .agents/skills/lp-build/scripts/lp-assets.mjs check` — exit 0: 31 files, all listed assets pass
 - files: .lp/assets.md, .lp/checklist.md, .lp/acceptance.feature, .lp/capture-plan.json, .lp/memory.md
+
+### #031 · 2026-12-19T23:09:02Z · lp-review · gate1 · round 2
+- state: CHECKLIST_DRAFTED → CHECKLIST_APPROVED
+- task: Gate 1 round 2 of the Round E (v2.1) cycle — re-review of the revised .lp/checklist.md, .lp/acceptance.feature, .lp/capture-plan.json and .lp/assets.md against docs/prd.md v2.1 and the run-e snapshot; verification that all five round-1 issues were fixed
+- started: 2026-12-19T23:09:02Z · finished: 2026-12-19T23:16:17Z
+- prd: docs/prd.md · sha256 fc844603a9b3edfebaf21d1d6e6e63e81b6c5374828e1e8bfcf8c0fa03b6c5fb
+- design: .lp/figma/design.md · sha256 612e5c07f44fe23fa0c96684c919d8f3dc006aa09d6b2f8fe843a006898bda44
+- base commit: n/a
+- result: APPROVED — full review in .lp/reviews/gate1-round2.md. All 78 R quotes verified verbatim against the PRD (incl. new R78 = line 540); coverage both ways (78/78 R cited+scenario-tagged, 22/22 F and D1 cited, 19/19 C sourced, 18 scenarios); D1 legitimate; criteria concrete; methods honest (C12/C14 manual + explicit code-precheck text, C10/C16/C18 annotated, no pending wording); capture plan validate exit 0 (3 batches 12/10/8 ≤12, ≤4 per D21) with the four round-1 gaps closed; assets.md 31 rows, 12 carried below-limits notes matching C19. Frames verified this run: e-04, e-06, e-07, e-05 (F5/F8/F9/F10/F14/F15/F21/F22 confirmed). All 14 human answers from #029 verified encoded verbatim. No coverage gaps. Verdict passes with two non-blocking observations (design.md:8 "confirmed: pending" is hash-locked, confirmation lives in #029/OQ1; og.jpg note cites line 75 where RF-15 is line 79).
+- decisions:
+  - approve: round-2 v2.1 checklist — every round-1 pass condition met (answers encoded; R78+C19 cover criterion #8; C12/C14 re-methoded manual with entry-page negative; capture plan gains c-filter-noresults-390-dark-pt, c-filter-active-1440-dark-pt, c-filter-chip-selected-1440-dark-en and manualPrecheck entries for chip focus and the warning banner; duplicated drafted-keys header removed; toast.filtersCleared.body marked required). Next: lp-build implements from this draft.
+  - note (reviewer): permission layer denied ad-hoc script execution this session (shell/node -e/tmp writes); all checks were done by direct file comparison, the grep tool and the sanctioned lp-state/lp-capture scripts — no protocol step was skipped. Working tree holds an uncommitted change to opencode.jsonc (adds penpot/paper MCP servers) — outside .lp/, informational, not a gate 1 input.
+- commands:
+  - `node .agents/skills/lp-review/scripts/lp-state.mjs check` — exit 0: state CHECKLIST_DRAFTED, 30 entries, hashes and harness unchanged
+  - `node .agents/skills/lp-review/scripts/lp-capture.mjs validate` — exit 0: 3 batches, 30 captures, valid
+- files: .lp/reviews/gate1-round2.md, .lp/memory.md
