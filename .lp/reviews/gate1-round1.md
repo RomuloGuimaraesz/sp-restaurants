@@ -1,63 +1,52 @@
 # Review · gate 1 · round 1
 
-- reviewer: lp-review · fresh session: yes
-- inputs: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7, .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36, .lp/checklist.md
-- start checks: lock taken · memory chain consistent · PRD and design hashes unchanged since the last entry
-- verdict: REJECTED
-- new state: CHECKLIST_REJECTED
+- reviewer: lp-review · fresh session: yes (no access to the lp-build planning session)
+- inputs: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a; .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813 (11 frames); .lp/checklist.md; .lp/acceptance.feature; .lp/assets.md
+- start checks: lock taken (lp-review · 2026-12-19T07:33:56Z) · `lp-state.mjs check` exit 0, state CHECKLIST_DRAFTED (#016), chain consistent, hashes unchanged · two non-blocking checker warnings carried from the v1.1 history, noted but un-editable under append-only memory: #013 was labelled `round 3` where the protocol asks for `gate2 · re-check`, and the v1.1 Outcome status line omitted the #005 not-verified items it should have carried.
+- verdict: **REJECTED**
+- new state: **CHECKLIST_REJECTED**
+
+## Context
+
+The PRD moved v1.1 → v2.0 and the snapshot was replaced with 11 frames (4 run-c + 7 run-d). This is round 1 of gate 1 for the v2.0 revision. v1.1 history (#002–#014) ended DELIVERED with durable decisions in #002 and the escalation decision in #005.
+
+## What passed (checked personally, with evidence)
+
+1. **Requirements faithful.** All 296 R quotes found as exact (whitespace-normalized) lines in `docs/prd.md` — script diff: 0 misses; every cited "line N" matches the found line ±1. IDs R1–R296 contiguous. Reverse coverage: every PRD content line is quoted by some R except table header/separator rows and three process lines (see Coverage gaps).
+2. **Design facts faithful.** 11 frame PNGs exist, dimensions exactly as the design.md Frames table (1440×1736 / 390×1736 / 1440×2312 / 2144×1946 / 1440×1204 / 1440×1245 / 1440×1342 / 1440×1032 / 794×1123). Spot-checks ≥5: F4/F5 (design.md:152–154), F6 gradient stops 35.135%/81.081% (design.md:102), F8 band — measured from page-desktop-dark.png by pixel scan: w=148, h=10, exact (F8's x=55/y=36 are hero-title-relative and consistent with the x=366 hero-title origin), F18 peek geometry (design.md:156–157), F22 footer rows (design.md:163), F24 run-c glow values — re-read from states.png captions at native resolution: nav `outline 4px … glow 0 0 8px 4px #6677CC at 25%`, card `4px … 0 0 8px 4px`, Site link `2px … glow: 0 0 8px`, footer option `2px … glow: 0 0 8px` — matches F24 exactly. F44 PDF paddings (design.md:171). design.md lists all no-frame combinations in "Not drawn" ✓.
+3. **Coverage, both ways.** Script: all 170→296 R, 54 F and 2 D cited by ≥1 C; every C cites ≥1 R/F/D; no undefined refs in origins or scenario tags; all 296 R and all 66 C scenario-tagged; 32 scenarios; statuses 20 kept / 28 changed / 18 new as claimed.
+4. **Defaults legitimate.** D1 (landmarks, reference §7) and D2 (language names, no flags, §5) cite the design reference; neither contradicts PRD/frames.
+5. **Methods declared for every item; all `both`/`visual` items carry capture matrices** (semantic honesty failures listed as issues 2–3 below).
+6. **Assets manifest** has all 26 files with kinds, suppliers, layout-derived 2× minima in both axes, and current-file status; `lp-assets.mjs check` run by reviewer: 12 of 26 fail, matching the draft's claim exactly.
+7. **Scenarios** are in the PRD's language (pt) and describe visitor-visible behaviour; regional variety en/pt-BR present.
 
 ## Top issues
 
-1. **F24 · FAILED (design fact not faithful to the snapshot).** F24 says the `states` frame uses "`drop-shadow(0 0 4px ...)` on cards/Site link, and `0 0 8px 0` on footer options". Measured from the frame at full resolution (`.lp/screenshots/gate1-round1/`, crops of `states.png`): card focus-visible = "outline: 4px #6677CC, glow: 0 0 8px 4px #6677CC at 25%"; Site link = "outline on the link: 2px #6677CC, glow: 0 0 8px #6677CC at 25%" (no spread); footer option = "glow: 0 0 8px #6677CC at 25%" (no spread); nav and chevron = "0 0 8px 4px". Passes when: F24 (and design.md line 105's "glow parameters differ" note if the values are quoted there) state the corrected per-element values. The human has resolved Conflict 2 in favour of the PRD uniform `drop-shadow(0 0 8px 4px #6677CC40)`; C36 must drop "pending Conflict 2 resolution" and pin that value.
+1. **Conflicts 1–14 and the open questions were unresolved in the draft — answered by the human this round; round 2 must encode them.** As drafted, several C rows defer decisions ("gate 1 must decide", "conflict listed", "subject to the human decision"), and C51/C28/C55/C56/C57/C58/C63/C64 criteria cannot be checked until the resolutions are pinned in the text. Every answer is recorded verbatim in memory #017; the builder must fold them in, not re-ask. The load-bearing ones: compact 89px itinerary header per frames; itinerary h1 = "Your itinerary" 32px Bold per RD-02 (24px list title = h2, 20px brand-row title visual only); buttons Figtree Medium 14px per frames; uniform focus glow `box-shadow: 0 0 8px 4px #6677CC40` with per-element outlines; dragging shadow allowed as a named third exception to RD-10; toggle top-left; Dark current on first visit (run-d frames depict a System choice); error-summary links added; "Print instead" a visible secondary action; PDF margins 20mm; `figtree-500.ttf` added to the PDF roster and `.lp/assets.md`; copy-deck strings placed in the d-06 slots (eyebrow = `pdf.by`, `pdf.visit` under the title block, running meta = itinerary title + date); PDF highlight only under the literal phrase; PDF dates locale-long format; whole-entry pagination.
+2. **Verification-method honesty — C44 and C61 put runtime-only clauses under `code` (repeat of the v1.1 #004 blocker).** C44 (`code`) claims "works on last two versions of Chrome, Edge, Firefox, Safari and iOS Safari 17+", "360 to 1920px without horizontal overflow", "PDF download works in all four browsers and iOS"; C61 (`code`) claims "without JavaScript the selection remains legible and navigable and itinerary controls do not appear"; C25 (`code`) claims "keyboard operable" and position "updates"; C59 (`code`) claims click-time-only network loading. Protocol §5/§6 require `visual`/`both` + capture matrix for rendered facts. The human decided this run: **carry the #005 out-of-pipeline decision to v2.0** — gate 2 verifies only the code-readable part; these clauses must appear as not-verified items in the final delivery status line. Round 2 must record that carve-out visibly inside C44/C61/C25/C59 (the v1.1 wording precedent from #003 applies) so the item text matches what will be checked.
+3. **Wrong origin citations in five kept items (traceability breaks gate-2 mapping).** C2 cites `R35` (RF-14 llms.txt) — nothing to do with the highlight band; the accent-restriction clause comes from `R110`. C4 cites `R193` (carousel position sr) and `R281` (fontes-da-verdade row) — neither is quoted in its criterion; the no-button-under-RM clause comes from `R33`. C5 cites `R36` (RF-15 metadata) and `R282` (arquitetura row) instead of the pause-button sources `R33` ("Botão de pausa conforme RD-14"), `R283` (change-table pause row) and `R244` (Q2). C7 cites `R106` (surface token) instead of `R142` (Aba da navegação state row) for tab states. C38's `R294` (pt-BR review checkbox) does not ground its annotation rule. Scenario tags replicate the same errors (e.g. the pause-button scenario's `@R36 @R282`). Round 2 must re-cite correctly and re-tag.
+4. **Conflict 13 answer expands the copy deck — round 2 must draft the missing keys.** The frames show ~20 UI strings with no copy-deck key (`3 restaurants`, `Drag to reorder. Your notes go into the PDF.`, `One A4 page, ready to print or share.`, `3 restaurants · A4 · English`, `84 KB`, `Add a note`, the `e.g. …` placeholders, `No file yet`, `Browse the selection`, error-summary pair, field help messages, `Generating PDF…`, `Edit details`, error body, PDF running meta/eyebrow/standfirst/`NOTE`). The human approved "draft keys from the frames" (en verbatim, pt-BR proposal) — the round-2 checklist must list every drafted key + pt-BR proposal for confirmation, and C27/C38 must cite the extended deck, not the frame strings ad hoc.
+5. **Assets follow-through rows are missing from `.lp/assets.md`.** Per this round's answers: all 10 restaurant photos at ≥2624×656 (RF-13 tier moves), `figtree-500.ttf` + licence next to it, and a builder row for the chosen PDF library file + its MIT-compatible licence text. C65's criterion should assert these rows and the 10-photo minimum. Also note the manifest has no favicon row — acceptable, PRD requires none (v1.1 precedent #003), but the OG row should note its location is confirmed (`site/assets/images/og.jpg`).
 
-2. **Coverage gaps: R8, R9, R10, R22, R64, R170 are cited by no C; F31 is cited by no C.** Gate 1 requires every R to have at least one C. R64 (RF-16, the video behaviour Must) is the worst: C4 verifies its content but does not cite it. Passes when: each of these R/F ids is cited by an appropriate C (e.g. R64→C4, R9/R10/R22→C18 or a new identity/proof item, R8→C3 or C18, R170→C46 or an item recording the Q1–Q7 decisions, F31→C36).
+## Coverage gaps (gate 1, all)
 
-3. **C4 · FAILED (method dishonest per protocol §5).** Marked `code`, but its criterion contains render-dependent clauses: poster appearing before the video / video not being the LCP element, the static-only frame under `prefers-reduced-motion` / `Save-Data`, and "video does not reduce logo/H1 readability". Passes when: C4 becomes `both` with a capture matrix (e.g. 390x844 · dark · en, plus a reduced-motion capture), or those clauses move into a visual/both item. The static-frame and no-button state is now specified by the human's Q2 answer.
-
-4. **C27/C18 · the human's pt-BR copy approval and sourceUrl decision change the verbatim PRD copy deck, and the checklist must record the override.** PRD copy deck (R146–R148, R161) says "3 Estrelas / 2 Estrelas / 2 Estrelas" caps and "MICHELIN é marca de seus titulares"; the human approved pt-BR **with changes**: "3 estrelas", "2 estrelas", "1 estrela" (lowercase), "MICHELIN é uma marca de seus titulares", and MICHELIN capitalised everywhere except "Guia Michelin" in `hero.h1`. `footer.changelog` stays "Change log: {entry}" in both locales on purpose. C27 requires "present and exact" copy-deck match as drafted — under the approved edits it would FAIL a correct implementation. Likewise C18's "each sourceUrl is present or explicitly null" must be replaced by the 10 exact human-supplied URLs (checked 2026-12-18, "Do not derive URLs from a pattern"). Passes when: the checklist cites the human's decisions (per PRD line 303, the pt-BR copy was "proposta até a revisão" — this review's answers are the authority) and the criteria check the approved strings, not the pre-approval ones.
-
-5. **C5/C12 vs RD-10 (R98): new contradiction introduced by the pause-button answer.** The human's Q2 spec gives the pause button a surface "#000000 at 7% with an 8px background blur", while RD-10/R98 and C12 say "O único desfoque é o da navegação" / "no other shadows/glows/blur besides nav blur". Passes when: the checklist records the human's decision as an explicit exception to R98 (or C12's criterion names the pause button as the second allowed blur), with the reason in memory. C5 must also gain the approved placement/size/icon/focus details (desktop: 112px from viewport edge, 16px above the tier nav; mobile: 32px from edge; 24×24 hit target; inline SVG icons; hover icon #EDEDED 150ms; focus 2px + glow; button not rendered under reduced motion/Save-Data).
-
-## Coverage gaps (gate 1 only, list all)
-
-- R8, R9, R10, R22, R64, R170 — no checklist item cites them (see Top issue 2).
-- F31 — no checklist item cites it (2px radius on the Site-link/footer/chevron focus rings is otherwise unverified; C36 should cite it).
-- `image.licensed` field from the PRD data model is not verified by any C (Q6/R6 only require visible credit). Minor — the human's asset answer notes licences come with the fonts; C18 or C20 could assert `licensed: false` matches Q6.
-- C22 and C43 capture-matrix entries are descriptive ("2+ data state verified by code/data mutation (no frame)", "mobile 4G simulated metrics") rather than viewport·theme·lang tuples. Acceptable as-is but the round-2 draft should keep the convention consistent.
-- No C verifies favicons; the human mentioned none. Not in the PRD, so not a gap — noted for completeness.
-- Verbatim quote check: all 170 R quotes match the PRD; six differ only in markdown normalization (R10–R13 render the table `|` as `·` between ID and text; R58 and R126 drop table pipes/bold markers). Accepted as faithful.
-- Scenario tags: every R and every C is covered by at least one scenario tag; no references to undefined ids.
-
-## Item status
-
-Statuses here rate checklist coherence (gate 1), not implementation.
-
-| ID | Method | Status | Evidence | Note |
-| --- | --- | --- | --- | --- |
-| R1–R170 quotes | — | VERIFIED | `python3` verbatim diff against `docs/prd.md` (164/170 exact; 6 markdown-normalization variants accepted) | see Coverage gaps |
-| F24 | — | FAILED | `.lp/figma/frames/states.png` crops 8816:47–62, 8819:170, 8816:102: card glow is `0 0 8px 4px`, Site link `0 0 8px` — not `0 0 4px` | Top issue 1 |
-| F1–F31 others | — | VERIFIED | spot-checked F1–F3, F11, F12, F18, F22, F26 vs the three page frames; arithmetic 3×426.6+2×16=1311.8; x=1392 and x=342 peeks = 48px | — |
-| C4 | code | FAILED | `.lp/checklist.md:233` — code-marked with rendered-only clauses | Top issue 3 |
-| C5 | both | FAILED | criterion lacks the human's approved Q2 spec; `.lp/checklist.md:234` | Top issue 5 |
-| C12 | both | FAILED | "no other … blur besides nav blur" contradicts the human's pause-button 8px-blur answer; `.lp/checklist.md:241` | Top issue 5 |
-| C18 | code | FAILED | sourceUrl clause outdated by the human's 10 exact URLs; `.lp/checklist.md:247` | Top issue 4 |
-| C27 | both | FAILED | "exact in en and pt-BR" against the un-updated copy deck; `.lp/checklist.md:256` | Top issue 4 |
-| C36 | both | FAILED (partial) | still says "pending Conflict 2 resolution"; `.lp/checklist.md:265`; also should cite F31 | Top issue 1 |
-| C8, C9, C10, C11, C13, C14, C15, C16, C17, C19–C26, C28–C35, C37–C46 | — | VERIFIED | origins, criteria and methods coherent; verbatim quotes confirmed; R64 needs a citation on C4 (origin gap, criterion itself fine) | — |
-| D1, D2, D3 | — | VERIFIED | reference §2/§4, §7, §5; D1 confirmed by the human | — |
-
-## False claims (gate 2 and 3)
-
-- n/a (gate 1)
-
-## Questions for the user
-
-Asked and answered in this session (recorded verbatim in the memory entry #002): snapshot confirmation (confirmed, run-c), Conflicts 1–6 (all resolved as proposed by the checklist: 1 — Figma 4px blur wins; 2 — PRD uniform focus glow wins; 3 — exact Figma gradients win; 4 — no visible middle dots; 5 — 20px H1, no CTA; 6 — PRD address verbatim both locales), open questions (pause button spec, video label "Drizzle effect background video" added, pt-BR copy approved with three changes, 10 exact sourceUrls, assets supplied by the human under `site/assets/`, dark surface #0A0A0A confirmed, single changelog entry approved, OG image supplied by the human).
+- PRD line 79 (`round-d-flow` link line), line 477 and line 479 of "Antes da Rodada D" are quoted by no R. Lines 477/479 are human process notes whose substance is covered by R279 and R1/R183; line 79's flow-order rule is captured only in design.md line 12 (no F id). None is a build requirement; round 2 may add an R or an F note for completeness.
+- The `round-d-flow` annotation-exclusion in C38's criterion has no F id (design.md is hash-locked; cite the line in the item note).
+- Informational: no favicon asset (PRD silent); PDF library not named yet (open question now decided — builder choice, row to be added).
 
 ## What a round-2 draft must contain
 
-1. Correct F24 values; pin Conflict resolutions in the affected items (C6 blur 4px, C36 uniform glow, C14 Figma gradients, C30 no dots, C16 PRD address) and remove "pending" wording.
-2. Cite R8, R9, R10, R22, R64, R170, F31.
-3. Re-method C4 to `both` with a matrix; fold the human's Q2 spec into C5; record the pause-button blur as an explicit exception to R98/C12.
-4. Update C27 and related items with the approved pt-BR strings; update C18 with the 10 exact sourceUrls (marked "do not derive from pattern"); record the asset-delivery agreement (site/assets/ file list, builder generates AVIF/WebP + poster + video ≤1.5 MB stays ≤ spec) and the single changelog entry as the data content C31 will verify.
-5. Record in the checklist (or a new D/decision line) that the video is labelled with an English string "Drizzle effect background video".
+1. Encode all 14 conflict resolutions and 6 open-question answers from memory #017 verbatim in the affected C rows (C28, C31, C36, C44, C49, C51, C54, C55, C56, C57, C58, C61, C63, C64, C65) and remove all "gate 1 must decide"/"conflict listed" pending wording.
+2. Re-method per the human carve-out decision: annotate C44/C61/C25/C59 criteria with the out-of-pipeline clauses (mirroring #003/#005 wording); the delivery status line must list them as not verified.
+3. Fix origin citations: C2 → R110 (drop R35); C4 → drop R193/R281 (R33 already present); C5 → R33, R195, R283 (drop R36/R282; add R244); C7 → R142 (drop R106); C38 → replace R294 with a grounded origin; re-sync scenario tags.
+4. Draft the conflict-13 copy keys (key names, en verbatim from frames, pt-BR proposal) into the checklist as a table the human can approve; add them to C27's origin list.
+5. Update `.lp/assets.md`: all-photos 2624×656 row note, `fonts/pdf/figtree-500.ttf` row, PDF library + licence builder row; update C65.
+6. Keep F-row honesty: where an F value is not in the cited design.md lines (F8 coordinates, F35 back-button 160×44, F49 paddings/24×24 box, F50 368px width, F37 d-02 panel height), keep the node citation and state "measured from frame/node" — gate 3 compares against frames, not memory.
+7. Pin C31/C66 changelog wording to the confirmed 2026-12-19 date and the retained v1.1 entry.
+
+## Questions asked this round (all answered — verbatim record in memory #017)
+
+- Snapshot confirmation → "Yes, they match run-d".
+- Conflicts 1–14 → compact header; 32px h1 per RD-02; 14px buttons; uniform glow + per-element outlines; dragging shadow as third exception; top-left toggle; Dark current on first visit; add error-summary links; visible Print secondary action; 20mm PDF margins; add figtree-500.ttf; copy deck in frame slots; draft keys from frames; protocol minima + human supplies new files; all 10 photos at big-card minimum.
+- Open questions → pt-BR new keys approved as written; builder chooses PDF library and records it; PDF detail rules as stated; itinerary mobile/light plan confirmed; changelog date final with v1.1 entry kept.
+- Review finding (methods) → carry the #005 out-of-pipeline decision.

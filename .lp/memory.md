@@ -330,3 +330,37 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - accept: drafted .lp/assets.md from protocol 2x layout minima; no assets taken from Figma; current 12 of 26 files fail lp-assets check (photos, pavement, poster below minimum) and are flagged for the human.
   - note: Stage A only; no implementation code written.
 - files: .lp/checklist.md, .lp/acceptance.feature, .lp/assets.md, .lp/figma/design.md, .lp/figma/frames/*.png, .lp/memory.md
+
+### #017 · 2026-12-19T07:33:56Z · lp-review · gate1 · round 1
+- state: CHECKLIST_DRAFTED → CHECKLIST_REJECTED
+- task: Gate 1 round 1 coherence review of the v2.0 checklist and scenarios against docs/prd.md v2.0 and the run-c + run-d snapshot
+- started: 2026-12-19T07:33:56Z · finished: 2026-12-19T07:53:41Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: n/a
+- result: REJECTED (round 1) — full review in .lp/reviews/gate1-round1.md. Verified clean: all 296 R quotes verbatim in the PRD (script, 0 misses) with correct line cites; all 11 frames present at design.md dimensions; coverage both ways complete (all R/F/D cited, all C sourced, all R/C scenario-tagged, no phantom refs, 32 scenarios, 20 kept/28 changed/18 new); D1–D2 legitimate reference defaults; every both/visual item has a capture matrix; F-spot-checks ≥6 pass against design.md and frames (F8 band measured w=148 h=10 by pixel scan; F24 run-c glow values re-read from states.png captions: nav/card 4px + 0 0 8px 4px, Site link/footer 2px + 0 0 8px); assets.md 26 rows and lp-assets check fails exactly the claimed 12 of 26. Findings: (1) conflicts 1–14 and all open questions now answered by the human but not yet encoded — many C rows still say "gate 1 must decide" / "conflict listed"; (2) method dishonesty — C44/C61 (and C25/C59 clauses) keep runtime/rendered-only facts under `code`, repeating the v1.1 #004 blocker, resolved this run by extending human decision #005; (3) wrong origin cites — C2→R35, C4→R193/R281, C5→R36/R282 (missing R33/R283/R244), C7→R106 (should be R142), C38→R294, replicated in scenario tags; (4) conflict-13 keys and conflict-11 asset rows not yet drafted; (5) minor traceability — F35/F49/F50/F37 values not in the cited design.md lines (node-measured).
+- decisions:
+  - accept (human, snapshot confirmation, verbatim): "Yes, they match run-d" — design.md and the 11 frames represent the approved version run-d (2434518392237385096).
+  - accept (human, Conflict 1, verbatim): "Compact header, per Figma" — the itinerary screens use the compact 89px brand-only header (back + counter, no video/tier nav) as drawn in d-02/d-03/d-04; RF-20's "mesmo header" reads as the same brand system, footer, language and theme.
+  - accept (human, Conflict 2, verbatim): "32px h1 per RD-02" — the itinerary h1 is "Your itinerary"/"Seu roteiro" at Ubuntu Bold 32px; the drawn 24px list title is the h2; the 20px brand-row title is visual, not the h1.
+  - accept (human, Conflict 3, verbatim): "14px Medium, per frames" — new-component button labels are Figtree Medium 14px; RD-02's 16px row is stale for run-d controls.
+  - accept (human, Conflict 4, verbatim): "Uniform glow, per-element outlines" — all controls keep box-shadow 0 0 8px 4px #6677CC40 per RD-01/C-2; outline widths follow each frame's element.
+  - accept (human, Conflict 5, verbatim): "Allow it as a third exception" — the itinerary-row dragging shadow drop-shadow(0 16px 16px #00000099) is a named exception to RD-10's no-shadow rule.
+  - accept (human, Conflict 6, verbatim): "Top-left, per RF-18/D6 (Recommended)" — the add toggle sits top-left aligned to card text; the d-components "top right" label is annotation only.
+  - accept (human, Conflict 7, verbatim): "Dark current on first visit (Recommended)" — RF-10's dark default governs; the run-d frames showing System current depict a visitor's choice.
+  - accept (human, Conflict 8, verbatim): "Add the links (Recommended)" — the error summary includes a link to each invalid field inside the d-04 banner style.
+  - accept (human, Conflict 9, verbatim): "Visible secondary action (Recommended)" — "Print instead"/generate.print renders as a visible secondary action in the generation-error state.
+  - accept (human, Conflict 10, verbatim): "20mm per RD-15 (Recommended)" — generated PDF page margins are 20mm; the frame's 64/56/48px paddings inform internal spacing proportions only.
+  - accept (human, Conflict 11, verbatim): "Add figtree-500.ttf" — the PDF roster and .lp/assets.md gain fonts/pdf/figtree-500.ttf (with licence) for d-06's Medium labels.
+  - accept (human, Conflict 12, verbatim): "Copy deck in the frame's slots (Recommended)" — pdf.by in the eyebrow slot, pdf.visit under the title block, running meta = itinerary title + visit date; standfirst string needs a key (see Conflict 13).
+  - accept (human, Conflict 13, verbatim): "Draft keys from the frames (Recommended)" — lp-build drafts the missing copy keys in round 2 (en verbatim from frames, pt-BR proposal) for human approval at the round-2 review.
+  - accept (human, Conflict 14, verbatim): "Protocol minima; supply new files (Recommended)" — .lp/assets.md keeps the 2× protocol minima; the human commits new originals before implementation; follow-up verbatim: "All 10 at big-card size (Recommended)" — every photo meets 2624×656.
+  - accept (human, pt-BR new keys, verbatim): "Approve as written" — the deck's new itinerary.*/form.*/generate.*/pdf.* pt-BR strings become authoritative as printed in PRD v2.0.
+  - accept (human, PDF library, verbatim): "Builder chooses, records it (Recommended)" — an MIT-compatible library hosted under site/, loaded on first click, recorded with a builder-supplied assets row; gate 2 verifies the network split.
+  - accept (human, PDF detail rules, verbatim): "As stated (Recommended)" — title highlight band only under the literal phrase; PDF dates use the copy-deck locale long format everywhere; pages hold whole entries.
+  - accept (human, itinerary mobile/light, verbatim): "Confirm as described (Recommended)" — compact brand header on mobile, panel full width below 1024px list-first, RD-01 light tokens incl. danger #B02525.
+  - accept (human, changelog, verbatim): "Date final, v1.1 stays (Recommended)" — 2026-12-19 is the v2.0 entry date and the v1.1 entry remains in content/changelog.json.
+  - accept (human, methods finding, verbatim): "Carry the #005 out-of-pipeline decision (Recommended)" — gate 2 verifies only the code-readable part of C44/C61/C25/C59; those clauses are listed as not-verified items in the final delivery status line.
+  - reject: round-1 v2.0 checklist — encoded-decision gaps, C44/C61 method honesty, wrong origin cites and missing drafted keys/asset rows; a round-2 draft is required (see review file "What a round-2 draft must contain").
+  - note (reviewer): archived the seven v1.1 review files under .lp/reviews/v1.1/ (recovered byte-identical from git HEAD) before this run's gate1-round1.md took the plain path, because the v2.0 cycle restarts round numbering; also noted two non-blocking state-check warnings on v1.1 history (#013 re-check labelling, v1.1 Outcome status-line wording) — uneditable under append-only memory.
+- files: .lp/reviews/gate1-round1.md, .lp/reviews/v1.1/ (7 archived files), .lp/memory.md
