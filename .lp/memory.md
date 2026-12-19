@@ -450,3 +450,15 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - note (reviewer): brand-title hardcoded <br> (build.mjs:150–157) flagged for the gate-3 pt-BR wrap check; stale "untracked" wording in .lp/assets.md vendor notes recorded as cosmetic.
   - note (reviewer): the plain .lp/reviews/gate2-round1.md held the v1.1 file, verified byte-identical to .lp/reviews/v1.1/gate2-round1.md (cmp) before replacing (archive pattern #017/#019).
 - files: .lp/reviews/gate2-round1.md, .lp/memory.md
+
+### #022 · 2026-12-19T12:49:14Z · lp-review · gate2 · round 1
+- state: CODE_VERIFIED → VISUAL_REQUESTED
+- task: record the human decision on the gate 3 visual review
+- started: 2026-12-19T12:49:14Z · finished: 2026-12-19T13:01:53Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: 68eb0cc878ba3587075203df8dd8f17a6aa93e2a
+- result: visual review approved; gate 3 runs in a fresh session.
+- decisions:
+  - accept (human, verbatim): "Yes, run gate 3 (Recommended)" — in answer to "Run the gate 3 visual review of the rendered page (≈25 captures across themes, languages, viewports, states and the PDF)?" 47 items are PENDING_VISUAL; matrices total 188 item×combination slots (≈25 distinct captures incl. reduced-motion, no-JS, hover/focus and PDF raster).
+- files: .lp/memory.md
