@@ -435,3 +435,18 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - `npm run build` — passed — built en, pt-BR · entry, itinerary · 10 restaurants → site
   - `npm test` — passed — 22/22 checks
 - files: .lp/assets.md, .lp/handoff.md, .lp/memory.md, content/restaurants.json, content/changelog.json, content/en.json, content/pt-BR.json, scripts/build.mjs, scripts/validate.mjs, site/assets/css/styles.css, site/assets/js/main.js, site/assets/js/i18n.js, site/assets/js/itinerary-store.js, site/assets/js/components.js, site/assets/js/router.js, site/assets/js/pdf-generator.js, site/assets/fonts/pdf/figtree-500.ttf, site/index.html, site/pt/index.html, site/restaurants.json, site/llms.txt, site/itinerary/index.html, site/pt/itinerary/index.html
+
+### #021 · 2026-12-19T12:49:14Z · lp-review · gate2 · round 1
+- state: IMPLEMENTED → CODE_VERIFIED
+- task: Gate 2 round 1 of the v2.0 cycle — check the handoff and all 66 checklist items against the source from base commit 68eb0cc to HEAD 4cbc5ac
+- started: 2026-12-19T12:49:14Z · finished: 2026-12-19T13:01:07Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: 68eb0cc878ba3587075203df8dd8f17a6aa93e2a
+- result: CODE_VERIFIED (round 1) — full review in .lp/reviews/gate2-round1.md. 19 code items VERIFIED with file:line evidence; 45 both items code-part VERIFIED → PENDING_VISUAL; C46/C64 visual → PENDING_VISUAL; 0 FAILED, 0 NOT_VERIFIED-code, no false claims. Reviewer-ran: lp-state check exit 0; lp-assets 31/31; npm run build (rebuild byte-identical, tree clean); npm test 22/22 with assertions read and confirmed non-vacuous; git diff --stat 68eb0cc..4cbc5ac = 23 files, exact match to the handoff list (no undeclared changes; checklist/acceptance/figma untouched); own MP4 parse (moov@28 < mdat@1982, 1,432,498 B, ffprobe h264 1312×328 video-only) and own contrast math (PRD table values match at the PRD's 1-decimal precision; WCAG limits pass with margin); own HTTP sweep of 79 HTML/CSS references: 0 failures; browser css-check (Chromium 152) on / and /itinerary/: 940 declarations checked, 0 dropped, 0 console errors, sp- elements defined. Method carve-out honored: C25/C44/C59/C61 verified in code-readable scope only, out-of-pipeline clauses listed for the final status line.
+- decisions:
+  - accept (reviewer): C46/C64 handoff DONE on method-visual items re-statused PENDING_VISUAL; not a false claim because lp-build disclosed no browser use and no rendered results.
+  - accept (reviewer): C65 passes on human decision #020 state — 10 photos, pavement and poster accepted below original 2× minima with manifest notes; delivery status line must list these 12 rows as human-decision accepted items.
+  - note (reviewer): brand-title hardcoded <br> (build.mjs:150–157) flagged for the gate-3 pt-BR wrap check; stale "untracked" wording in .lp/assets.md vendor notes recorded as cosmetic.
+  - note (reviewer): the plain .lp/reviews/gate2-round1.md held the v1.1 file, verified byte-identical to .lp/reviews/v1.1/gate2-round1.md (cmp) before replacing (archive pattern #017/#019).
+- files: .lp/reviews/gate2-round1.md, .lp/memory.md
