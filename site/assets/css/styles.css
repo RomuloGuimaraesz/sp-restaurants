@@ -177,7 +177,7 @@ button {
   transform: translateY(0);
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
 }
 
 main:focus {
@@ -356,7 +356,7 @@ main {
 .video-toggle:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
 }
 
 .video-toggle__icon {
@@ -428,7 +428,7 @@ html[data-video="off"] .video-toggle {
 .tier-tab:focus-visible {
   outline: 4px solid var(--color-focus);
   outline-offset: -4px;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
   z-index: 1;
 }
 
@@ -562,7 +562,7 @@ html[data-video="off"] .video-toggle {
   outline: 4px solid var(--color-focus);
   outline-offset: -4px;
   border-radius: 2px;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
 }
 
 .carousel__arrow-icon {
@@ -774,7 +774,7 @@ html[data-video="off"] .video-toggle {
 .card__link:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
 }
 
 .card__address,
@@ -800,7 +800,7 @@ html[data-video="off"] .video-toggle {
   z-index: 4;
   outline: 4px solid var(--color-focus);
   outline-offset: 0;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
 }
 
 .card:focus-visible,
@@ -964,7 +964,7 @@ html[data-video="off"] .video-toggle {
 .footer-option:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  filter: drop-shadow(0 0 8px 4px var(--color-focus-glow));
+  box-shadow: 0 0 8px 4px var(--color-focus-glow);
 }
 
 @media (hover: hover) {
@@ -1002,6 +1002,12 @@ html[data-video="off"] .video-toggle {
     gap: 32px;
     min-height: 200px;
     padding: 16px;
+  }
+
+  .brand-mark {
+    flex: 0 0 auto;
+    width: 188px;
+    height: 56px;
   }
 
   .brand-divider {

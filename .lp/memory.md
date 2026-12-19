@@ -238,3 +238,22 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - note (method): headless Chrome 151 reports hover:none/pointer:none; desktop hover/focus states were re-verified on a second instance with --blink-settings pinning hover=hover/pointer=fine; mobile states via touch emulation; C22 mutation built in a /tmp copy, never in the project tree; Save-Data verified by emulating navigator.connection.saveData.
   - note (carried): C44 cross-browser/360–1920 edges and no-JS clauses remain out-of-pipeline per human #005; overflow sweep passed 360–1920 in Chrome only; C41 live Pages URL still a CI-time check; minor non-blocking: 1440-with-scrollbar margins 56.5/peek ≈55 vs frame 64/48 (scrollbar artifact; mobile exact), axe moderate landmark-unique ×2.
 - files: .lp/reviews/gate3-round1.md, .lp/screenshots/gate3-round1/ (45 files), .lp/memory.md
+
+### #012 · 2026-12-19T04:47:48Z · lp-build · implement · round 3
+- state: VISUAL_REJECTED → IMPLEMENTED
+- task: Fix gate 3 round 1 review issues (C3 mobile brand-mark flex-basis height, C36 invalid filter drop-shadow focus glow, C27/C46 re-check after C3) and record the fix round
+- started: 2026-12-19T04:47:48Z · finished: 2026-12-19T04:49:31Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212 (implementation baseline; fix round 3 started at HEAD fa67115949057901404ed377a09b1896347673f0)
+- result: gate 3 round 1 issues addressed; C3 mobile mark 188×56 reset, C36 focus glow box-shadow spread-capable, validator regression checks added, 19/19 checks pass; exit state IMPLEMENTED
+- decisions:
+  - fix (review top issue 1 — C3): added `.brand-mark { flex: 0 0 auto; width: 188px; height: 56px; }` inside `@media (max-width: 767.98px)` (`site/assets/css/styles.css:1007–1011`) so the column layout no longer turns `flex-basis: 188px` into height; restores F5 188×56 mark and 200px column.
+  - fix (review top issue 2 — C36): replaced all 7 invalid `filter: drop-shadow(0 0 8px 4px var(--color-focus-glow))` focus rules with `box-shadow: 0 0 8px 4px var(--color-focus-glow)` at `site/assets/css/styles.css:180/359/431/565/777/803/967`; CSS filter drop-shadow has no spread, box-shadow is spread-capable and renders the pinned `#6677CC40` glow; per-element outline widths and radii unchanged.
+  - accept (review issues 3–4 — C46/C27): both were consequences of C3 with no separate source defect; the single C3 fix covers the mobile overlap; rendered re-capture and 360–1920 sweep remain for gate 3 round 2.
+  - note (review issue 5 — non-blocking): scrollbar 1440 margin/peek artifact left unchanged; axe moderate `landmark-unique` ×2 left as optional polish because no failed item requires it and passed items are not touched; declared wordmark adaptation unchanged.
+  - add (durable evidence): `scripts/validate.mjs:250–256` asserts 7 focus-only box-shadow rules with exact `0 0 8px 4px var(--color-focus-glow)` and zero `filter: drop-shadow()`; `scripts/validate.mjs:282–294` asserts mobile `.brand-mark` 188×56 override; no checklist or content edits.
+- commands:
+  - `npm run build` — passed — built en, pt-BR · 10 restaurants → site
+  - `npm test` — passed 19/19 checks
+- files: site/assets/css/styles.css, scripts/validate.mjs, .lp/handoff.md, .lp/memory.md

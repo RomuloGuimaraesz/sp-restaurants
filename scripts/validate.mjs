@@ -247,7 +247,13 @@ check("CSS: raw colours only in token blocks, only allowed blurs/shadows, no res
     .replace(/\[data-theme="light"\]\s*\{[^}]*\}/s, "");
   const rawColours = withoutTokens.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g) || [];
   assert.deepEqual(rawColours, [], `raw colour values outside token blocks: ${rawColours.join(", ")}`);
-  assert.equal((css.match(/box-shadow/g) || []).length, 0);
+  const glowRules = [...css.matchAll(/([^{}]+)\{([^{}]*box-shadow:\s*([^;]+);[^{}]*)\}/g)];
+  assert.equal(glowRules.length, 7, "expected 7 focus glow box-shadow rules");
+  for (const [, selector, , glow] of glowRules) {
+    assert.match(selector.trim(), /(?::focus-visible|\.skip-link:focus)$/, `box-shadow outside a focus rule: ${selector.trim()}`);
+    assert.equal(glow.trim(), "0 0 8px 4px var(--color-focus-glow)", `unexpected box-shadow: ${glow.trim()}`);
+  }
+  assert.equal((css.match(/filter:\s*drop-shadow\(/g) || []).length, 0, "filter: drop-shadow() has no spread; focus glow must use box-shadow");
   const blurs = [...css.matchAll(/backdrop-filter:\s*blur\(([^)]+)\)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(blurs)].sort(), ["4px", "8px"]);
   const tokenBlock = css.match(/:root\s*\{[^}]*\}/s)[0];
@@ -271,6 +277,20 @@ check("CSS: raw colours only in token blocks, only allowed blurs/shadows, no res
   for (const r of data.restaurants) {
     assert.ok(!codeWithoutData.includes(r.name), `restaurant literal "${r.name}" found in CSS/JS/build script`);
   }
+});
+
+check("CSS: mobile brand mark keeps 188×56 and resets its flex basis", () => {
+  const css = readText(path.join(SITE, "assets/css/styles.css"));
+  const mobile = css.match(/@media\s*\(max-width:\s*767\.98px\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(mobile, "mobile media query missing");
+  const mark = mobile[1].match(/\.brand-mark\s*\{([^}]*)\}/);
+  assert.ok(mark, "mobile .brand-mark override missing");
+  assert.match(mark[1], /flex:\s*0 0 auto\s*;/);
+  assert.match(mark[1], /width:\s*188px\s*;/);
+  assert.match(mark[1], /height:\s*56px\s*;/);
+  const base = css.match(/\.brand-mark\s*\{([^}]*)\}/);
+  assert.ok(base, "base .brand-mark rule missing");
+  assert.match(base[1], /flex:\s*0 0 188px\s*;/);
 });
 
 check("CSS: every url() resolves to an existing file from site/assets/css/", () => {
