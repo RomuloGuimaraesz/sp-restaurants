@@ -1,0 +1,52 @@
+# SP Restaurants
+
+> A personal selection of 10 São Paulo restaurants with MICHELIN stars in the 2026 Guide. This is a personal Top 10 selection, not a ranking and not the complete MICHELIN Guide.
+
+Independent project with no affiliation to Michelin. MICHELIN is a trademark of its owners.
+
+## Pages and data
+
+- English page: https://romuloguimaraesz.github.io/sp-restaurants/
+- Página em português: https://romuloguimaraesz.github.io/sp-restaurants/pt/
+- Machine-readable data: https://romuloguimaraesz.github.io/sp-restaurants/restaurants.json (site path under base: /restaurants.json)
+- Open Graph image: https://romuloguimaraesz.github.io/sp-restaurants/assets/images/og.jpg
+
+## Edition and verification
+
+- Edition: Guia MICHELIN São Paulo 2026
+- Edition date: 2026-04-13
+- Data verified: 2026-12-18
+- Restaurants: 10
+
+## Restaurants
+
+### 3 MICHELIN stars
+
+- Evvai — Modern; $$$$; website: https://www.evvai.com.br/; address: Rua Joaquim Antunes 108, São Paulo, 05415-000, Brasil; photo: Tadeu Brunelli; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/evvai
+- Tuju — Creative; $$$$; website: https://www.tuju.com.br/; address: Rua Frei Galvão, 135, São Paulo, 01454-060, Brasil; photo: Rubens Kato; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/tuju
+
+### 2 MICHELIN stars
+
+- D.O.M. — Creative; $$$$; website: https://domrestaurante.com.br/; address: Rua Barão de Capanema 549, São Paulo, 01411-011, Brasil; photo: Sergio Coimbra; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/d-o-m
+
+### 1 MICHELIN star
+
+- Fame Osteria — Italian; $$$$; website: https://www.instagram.com/fame_osteria/; address: Rua Oscar Freire 216, São Paulo, 01426-001, Brasil; photo: Tadeu Brunelli; source: https://guide.michelin.com/br/pt_BR/sao-paulo-region/sao-paulo/restaurant/fame-osteria
+- Jun Sakamoto — Japanese; $$$$; website: https://www.junsakamoto.com.br/; address: Rua Lisboa 55, São Paulo, 05413-000, Brasil; photo: Rodrigo Sacramento; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/jun-sakamoto
+- Kan Suke — Japanese; $$$; website: n/a; address: Rua Manoel da Nóbrega 76 - Loja 12, São Paulo, 01401-000, Brasil; photo: Guia MICHELIN; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kan-suke
+- Kuro — Japanese; $$$; website: https://kuroeshiro.com.br/; address: Rua Padre João Manuel 712, São Paulo, 01411-000, Brasil; photo: Nani Rodrigues; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kuro
+- Maní — Creative; $$$; website: https://www.restaurantemani.com.br/; address: Rua Joaquim Antunes 210, São Paulo, 05415-000, Brasil; photo: Juliana Primon; source: https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/mani
+- Murakami — Japanese; $$$$; website: https://www.murakamimu.com/; address: Alameda Lorena 1186, São Paulo, 01424-004, Brasil; photo: Estúdio Mió; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/murakami
+- Picchi — Italian; $$$$; website: https://restaurantepicchi.com.br/; address: Rua Oscar Freire 533, São Paulo, 01426-001, Brasil; photo: Erica Mayumi; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/picchi
+
+## Data model
+
+restaurants.json contains edition, editionDate, verifiedAt and restaurants[]. Required restaurant fields are id, name, stars and order; the other fields may be null. Localized fields are objects with en and pt-BR values; image.alt is also localized. All image.licensed values are false: photo authorization is not registered.
+
+## Notes
+
+- This is an independent project, with no affiliation to Michelin. MICHELIN is a trademark of its owners.
+- Stars are stored as the number of MICHELIN stars (1, 2 or 3); the page groups restaurants by stars and then by their order field.
+- Changing a restaurant's stars in content/restaurants.json and rebuilding moves it to that tier and updates this file, restaurants.json, the page and its JSON-LD.
+- Interface copy lives in content/en.json and content/pt-BR.json.
+- Photo credits and the non-affiliation notice are required.

@@ -1,0 +1,207 @@
+{
+  "edition": "Guia MICHELIN São Paulo 2026",
+  "editionDate": "2026-04-13",
+  "verifiedAt": "2026-12-18",
+  "restaurants": [
+    {
+      "id": "evvai",
+      "name": "Evvai",
+      "stars": 3,
+      "order": 1,
+      "cuisine": { "en": "Modern", "pt-BR": "Moderna" },
+      "priceLevel": 4,
+      "website": "https://www.evvai.com.br/",
+      "address": "Rua Joaquim Antunes 108, São Paulo, 05415-000, Brasil",
+      "image": {
+        "src": "images/evvai.jpg",
+        "alt": {
+          "en": "A white bowl of pale foam with a crisp wafer and a delicate tuile",
+          "pt-BR": "Tigela branca com espuma clara, wafer crocante e uma tuile delicada"
+        },
+        "credit": "Tadeu Brunelli",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/evvai"
+    },
+    {
+      "id": "tuju",
+      "name": "Tuju",
+      "stars": 3,
+      "order": 2,
+      "cuisine": { "en": "Creative", "pt-BR": "Criativa" },
+      "priceLevel": 4,
+      "website": "https://www.tuju.com.br/",
+      "address": "Rua Frei Galvão, 135, São Paulo, 01454-060, Brasil",
+      "image": {
+        "src": "images/tuju.jpg",
+        "alt": {
+          "en": "A glazed fillet with glossy orange sauce on a green base, served on a wavy silver dish",
+          "pt-BR": "Filé glaçado com molho alaranjado brilhante sobre base verde, servido em prato prateado ondulado"
+        },
+        "credit": "Rubens Kato",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/tuju"
+    },
+    {
+      "id": "dom",
+      "name": "D.O.M.",
+      "stars": 2,
+      "order": 1,
+      "cuisine": { "en": "Creative", "pt-BR": "Criativa" },
+      "priceLevel": 4,
+      "website": "https://domrestaurante.com.br/",
+      "address": "Rua Barão de Capanema 549, São Paulo, 01411-011, Brasil",
+      "image": {
+        "src": "images/dom.jpg",
+        "alt": {
+          "en": "A dark plate with a yellow egg yolk and mushrooms, set on moss against a black background",
+          "pt-BR": "Prato escuro com gema de ovo amarela e cogumelos, sobre musgo em fundo preto"
+        },
+        "credit": "Sergio Coimbra",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/d-o-m"
+    },
+    {
+      "id": "fame-osteria",
+      "name": "Fame Osteria",
+      "stars": 1,
+      "order": 1,
+      "cuisine": { "en": "Italian", "pt-BR": "Italiana" },
+      "priceLevel": 4,
+      "website": "https://www.instagram.com/fame_osteria/",
+      "address": "Rua Oscar Freire 216, São Paulo, 01426-001, Brasil",
+      "image": {
+        "src": "images/fame-osteria.jpg",
+        "alt": {
+          "en": "A creamy white dish topped with bright orange salmon roe in a dark ceramic bowl",
+          "pt-BR": "Prato cremoso branco coberto com ovas de salmão alaranjadas em tigela de cerâmica escura"
+        },
+        "credit": "Tadeu Brunelli",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/br/pt_BR/sao-paulo-region/sao-paulo/restaurant/fame-osteria"
+    },
+    {
+      "id": "jun-sakamoto",
+      "name": "Jun Sakamoto",
+      "stars": 1,
+      "order": 2,
+      "cuisine": { "en": "Japanese", "pt-BR": "Japonesa" },
+      "priceLevel": 4,
+      "website": "https://www.junsakamoto.com.br/",
+      "address": "Rua Lisboa 55, São Paulo, 05413-000, Brasil",
+      "image": {
+        "src": "images/jun-sakamoto.jpg",
+        "alt": {
+          "en": "Seared white fish with scored skin and a dab of red condiment on a dark plate",
+          "pt-BR": "Peixe branco selado com pele marcada e uma porção de condimento vermelho em prato escuro"
+        },
+        "credit": "Rodrigo Sacramento",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/jun-sakamoto"
+    },
+    {
+      "id": "kan-suke",
+      "name": "Kan Suke",
+      "stars": 1,
+      "order": 3,
+      "cuisine": { "en": "Japanese", "pt-BR": "Japonesa" },
+      "priceLevel": 3,
+      "website": null,
+      "address": "Rua Manoel da Nóbrega 76 - Loja 12, São Paulo, 01401-000, Brasil",
+      "image": {
+        "src": "images/kan-suke.jpg",
+        "alt": {
+          "en": "Slices of pink fish in a golden broth with greens in a ceramic bowl",
+          "pt-BR": "Fatias de peixe rosado em caldo dourado com folhas verdes em tigela de cerâmica"
+        },
+        "credit": "Guia MICHELIN",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kan-suke"
+    },
+    {
+      "id": "kuro",
+      "name": "Kuro",
+      "stars": 1,
+      "order": 4,
+      "cuisine": { "en": "Japanese", "pt-BR": "Japonesa" },
+      "priceLevel": 3,
+      "website": "https://kuroeshiro.com.br/",
+      "address": "Rua Padre João Manuel 712, São Paulo, 01411-000, Brasil",
+      "image": {
+        "src": "images/kuro.jpg",
+        "alt": {
+          "en": "A single sushi roll with a pink fish center and rice on the outside, against a black background",
+          "pt-BR": "Um único rolinho de sushi com centro de peixe rosado e arroz por fora, sobre fundo preto"
+        },
+        "credit": "Nani Rodrigues",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kuro"
+    },
+    {
+      "id": "mani",
+      "name": "Maní",
+      "stars": 1,
+      "order": 5,
+      "cuisine": { "en": "Creative", "pt-BR": "Criativa" },
+      "priceLevel": 3,
+      "website": "https://www.restaurantemani.com.br/",
+      "address": "Rua Joaquim Antunes 210, São Paulo, 05415-000, Brasil",
+      "image": {
+        "src": "images/mani.jpg",
+        "alt": {
+          "en": "An assortment of sushi rolls and sashimi with edible flowers on a pale blue plate",
+          "pt-BR": "Seleção de rolinhos de sushi e sashimi com flores comestíveis em prato azul-claro"
+        },
+        "credit": "Juliana Primon",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/mani"
+    },
+    {
+      "id": "murakami",
+      "name": "Murakami",
+      "stars": 1,
+      "order": 6,
+      "cuisine": { "en": "Japanese", "pt-BR": "Japonesa" },
+      "priceLevel": 4,
+      "website": "https://www.murakamimu.com/",
+      "address": "Alameda Lorena 1186, São Paulo, 01424-004, Brasil",
+      "image": {
+        "src": "images/murakami.jpg",
+        "alt": {
+          "en": "A dark glazed dish topped with crisp shreds on a pale plate",
+          "pt-BR": "Prato escuro glaçado coberto com fios crocantes em prato claro"
+        },
+        "credit": "Estúdio Mió",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/murakami"
+    },
+    {
+      "id": "picchi",
+      "name": "Picchi",
+      "stars": 1,
+      "order": 7,
+      "cuisine": { "en": "Italian", "pt-BR": "Italiana" },
+      "priceLevel": 4,
+      "website": "https://restaurantepicchi.com.br/",
+      "address": "Rua Oscar Freire 533, São Paulo, 01426-001, Brasil",
+      "image": {
+        "src": "images/picchi.jpg",
+        "alt": {
+          "en": "A plated dish with orange sauce and a red-veined leaf on a white plate",
+          "pt-BR": "Prato com molho alaranjado e folha de nervuras vermelhas em prato branco"
+        },
+        "credit": "Erica Mayumi",
+        "licensed": false
+      },
+      "sourceUrl": "https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/picchi"
+    }
+  ]
+}

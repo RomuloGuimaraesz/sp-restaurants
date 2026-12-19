@@ -136,3 +136,23 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - accept (human, escalation resolution, verbatim): "Approve the checklist as-is" — in answer to the gate 1 round 2 escalation ("lp-build amends C44, then gate re-checks" / "Approve the checklist as-is" / "Reopen at INTAKE / other"). The human accepts C44's cross-browser, 360/1920-overflow and no-JS-readability clauses as out-of-pipeline: gate 2 verifies only the code-readable part of C44 (vanilla, no framework), and those clauses must appear as not-verified items in the final delivery status line.
   - accept: the two non-blocking notes in .lp/reviews/gate1-round2.md (C25 runtime clauses; C27↔C30 and the F8 5px/10px clarifications) are carried as guidance for Stage B and gate 2, not as required checklist edits.
 - files: .lp/memory.md
+
+### #006 · 2026-12-19T03:03:24Z · lp-build · implement · round 1
+- state: CHECKLIST_APPROVED → IMPLEMENTED
+- task: Implement the approved SP Restaurants checklist as a vanilla static site under site/ with content-driven build and handoff
+- started: 2026-12-19T03:03:24Z · finished: 2026-12-19T03:29:28Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: 48/48 items implemented; handoff claims 46 DONE, 2 PARTIAL (C37 automated scan not run, C43 runtime perf metrics not measured); C44 is DONE for the code-readable part and its cross-browser/360–1920 clauses remain out-of-pipeline per human #005
+- decisions:
+  - accept: approval path — state checker reports CHECKLIST_APPROVED from memory #005 (human "Approve the checklist as-is" after gate 1 round 2 escalation); proceeded to Stage B and cited #005 in handoff rather than treating the round-2 review verdict line as current state.
+  - adapt: static generator scripts/build.mjs (Node built-ins, no dependencies) reads content/restaurants.json, content/changelog.json, content/en.json and content/pt-BR.json; emits site/index.html, site/pt/index.html, site/restaurants.json, site/llms.txt, .nojekyll; keeps all production output under site/ for GitHub Pages.
+  - accept: user asset notes — uses site/assets/images/og.jpg as og:image; responsive AVIF/WebP derivatives only at widths <= source (500px originals: 320/500; tuju 1000px: 320/500/640/1000), never upscaled.
+  - adapt: wordmark — rendered as live Ubuntu Bold 32px with CSS gradient (F6/C10) plus a subtle decorative hexagon; supplied logomark.svg is not referenced because the checklist pins live font metrics and gradient stops.
+  - adapt: card reveal — cuisine stays in the persistent row and price/Site expand inline beside it on reveal (F20/states), while address/credit collapse via grid rows; Site link remains focusable while clipped so card → Site tab order still works.
+  - adapt: video — poster <img> loads first and the <video> stays opacity 0 until its `playing` event, keeping the video element out of LCP; under prefers-reduced-motion or Save-Data the video and pause button are hidden/removed. Added an empty WebVTT captions track for automated video-caption checks (no audio stream).
+  - adapt: scroll-spy — tab clicks lock the selected tier during smooth scroll; at document bottom the last tier is selected so the 1-star tab stays selected when the page cannot align its top.
+  - note: C37, C43 are PARTIAL because lp-build does not run browser scans or measure LCP/CLS/INP; C44 code-readable part is DONE and its cross-browser/edge-overflow clauses remain out-of-pipeline per human #005.
+  - note: validation script also runs temp mutations (star move, null fields/missing photo) and token/contrast/raw-colour checks; all 16/16 pass.
+- files: .github/workflows/pages.yml, content/restaurants.json, content/changelog.json, content/en.json, content/pt-BR.json, package.json, scripts/build.mjs, scripts/build-images.mjs, scripts/validate.mjs, site/index.html, site/pt/index.html, site/restaurants.json, site/llms.txt, site/.nojekyll, site/assets/css/styles.css, site/assets/js/main.js, site/assets/images/responsive/ (44 files), site/assets/video/drizzle-captions.vtt, .lp/handoff.md, .lp/memory.md

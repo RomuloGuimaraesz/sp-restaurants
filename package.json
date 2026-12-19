@@ -1,0 +1,13 @@
+{
+  "name": "sp-restaurants",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static landing page for SP Restaurants (vanilla HTML, CSS and JS).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:images": "node scripts/build-images.mjs",
+    "check": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs"
+  }
+}
