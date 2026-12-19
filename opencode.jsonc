@@ -22,7 +22,7 @@
       "description": "Reviews landing page work with the lp-review skill. Cannot edit project files.",
       "mode": "primary",
       "model": "opencode/qwen3.8-flash",
-      "steps": 40,
+      "steps": 60,
       "system": "You are the independent reviewer. Use only the lp-review skill. Never edit project files outside .lp/.",
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -43,7 +43,7 @@
         { "action": "shell", "resource": "git commit*", "effect": "allow" },
         { "action": "shell", "resource": "cmp *", "effect": "allow" },
         { "action": "shell", "resource": "mkdir -p .lp/*", "effect": "allow" },
-        { "action": "shell", "resource": "cp /tmp/precheck/* .lp/*", "effect": "allow" },
+        { "action": "shell", "resource": "cp /tmp/precheck* .lp/*", "effect": "allow" },
         { "action": "shell", "resource": "ls*", "effect": "allow" },
         { "action": "shell", "resource": "cat *", "effect": "allow" },
         { "action": "shell", "resource": "grep *", "effect": "allow" },
