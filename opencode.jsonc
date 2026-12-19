@@ -5,6 +5,9 @@
       "figma": { "type": "remote", "url": "https://mcp.figma.com/mcp", "codemode": false }
     }
   },
+  "permissions": [
+    { "action": "skill", "resource": "lp-*", "effect": "deny" }
+  ],
   "agents": {
     "lp-builder": {
       "description": "Builds landing pages with the lp-build skill. Never reviews.",
@@ -27,6 +30,7 @@
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "lp-review", "effect": "allow" },
+        { "action": "figma_*", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": ".lp/**", "effect": "allow" },
         { "action": "shell", "resource": "*", "effect": "deny" },
