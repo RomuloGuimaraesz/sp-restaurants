@@ -10,6 +10,7 @@
       "description": "Builds landing pages with the lp-build skill. Never reviews.",
       "mode": "primary",
       "model": "opencode/deepseek-v4.1-flash",
+      "steps": 90,
       "system": "You are the builder. Use only the lp-build skill. Never review or approve work, and never use a browser.",
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -21,6 +22,7 @@
       "description": "Reviews landing page work with the lp-review skill. Cannot edit project files.",
       "mode": "primary",
       "model": "opencode/qwen3.8-flash",
+      "steps": 60,
       "system": "You are the independent reviewer. Use only the lp-review skill. Never edit project files outside .lp/.",
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
