@@ -194,3 +194,31 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - `npm test` — passed 18/18 checks
   - `python3 -m http.server --directory site` + `curl` — 200 for `/assets/css/styles.css`, `/assets/images/pavement.png`, and all five CSS-referenced font files
 - files: site/assets/css/styles.css, scripts/validate.mjs, .lp/handoff.md, .lp/memory.md
+
+### #009 · 2026-12-19T03:51:46Z · lp-review · gate2 · round 2
+- state: IMPLEMENTED → CODE_VERIFIED
+- task: Gate 2 round 2 code review of the C29 fix round against source at base cba44c3 (HEAD 5770695); PRD v1.1, run-c snapshot
+- started: 2026-12-19T03:51:46Z · finished: 2026-12-19T03:57:59Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: gate 2 round 2 PASSED → CODE_VERIFIED. 15 `code` items VERIFIED with reviewer-found evidence; 32 `both` + 1 `visual` items PENDING_VISUAL with the code side verified; 0 FAILED, 0 NOT_VERIFIED; no new false claims (cumulative 1, from round 1, honestly recorded). Full table in .lp/reviews/gate2-round2.md.
+- checks run by reviewer: `git status` clean; `git diff --name-only 3260758..HEAD` = exactly the 4 declared files (no undeclared changes); styles.css diff = the single line-921 fix; `npm run build` byte-identical; `npm test` 18/18 incl. the two new checks; own HTTP server — 200 for `/`, `/pt/`, styles.css and all six CSS url() targets resolved against the stylesheet directory, incl. `/assets/images/pavement.png`; sabotage test in a /tmp copy (re-broke the url) — the two new validate.mjs checks FAIL with exit 1 (non-vacuous); own WCAG math on the 8 PRD pairs (1-decimal match); own reads/greps: dataset 10 rows/order/10 exact sourceUrls/licensed false ×10/PRD-verbatim edition fields, hero.h1 verbatim = PRD 308 both locales, JSON-LD ItemList 1–10 localized, OG/hreflang/canonical, 1 h1+3 h2+10 h3, lang attrs, 9× target=_blank + 9× rel=noopener, kan-suke no link, uniform focus glow 7×, blurs only 4px nav + 8px pause, 0 box-shadow, accent 2×, tokens = design.md/RD-01, early theme script before CSS, language-before-theme + aria-pressed, approved changelog line rendered both locales, noscript present, no deps, no fetch/cookies, single localStorage key.
+- decisions:
+  - accept (evidence): round-1 issue 1 (C29) fixed — styles.css:921 now `url("../images/pavement.png")`, file resolves and serves 200 by reviewer's own HTTP check.
+  - accept (evidence): round-1 issue 3 (validator blind spot) closed — scripts/validate.mjs:276 (CSS url() file resolution) and :462 (local HTTP 200 per url() target), proven non-vacuous by sabotage.
+  - accept (evidence): round-1 issue 2 (false C29 claim) recorded honestly in handoff "Fixes for the last review" and #008; no new false claims this round.
+  - note (gate 3): all 33 PENDING_VISUAL items, the C37 scan, C43 runtime metrics, plus carried watch items (unused logomark.svg frame-compare; hero__poster LCP crop; C44 out-of-pipeline clauses per human #005 remain unverified in the final status).
+- files: .lp/reviews/gate2-round2.md, .lp/memory.md
+
+### #010 · 2026-12-19T03:51:46Z · lp-review · gate2 · round 2
+- state: CODE_VERIFIED → VISUAL_REQUESTED
+- task: Record the human's agreement to the gate 3 visual review after gate 2 round 2 passed
+- started: 2026-12-19T03:51:46Z · finished: 2026-12-19T03:57:59Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: human agreed to the visual review; gate 3 runs in a fresh session (protocol §8, one gate per run).
+- decisions:
+  - accept (human, visual review, verbatim): "Yes, run gate 3 (Recommended)" — 33 PENDING_VISUAL items; 107 declared capture checks across the 8 unique viewport×theme×language combinations, plus state shots (hover/focus/open/reduced-motion/touch), an accessibility scan (C37) and runtime LCP/CLS/INP (C43).
+- files: .lp/memory.md
