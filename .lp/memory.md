@@ -156,3 +156,21 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - note: C37, C43 are PARTIAL because lp-build does not run browser scans or measure LCP/CLS/INP; C44 code-readable part is DONE and its cross-browser/edge-overflow clauses remain out-of-pipeline per human #005.
   - note: validation script also runs temp mutations (star move, null fields/missing photo) and token/contrast/raw-colour checks; all 16/16 pass.
 - files: .github/workflows/pages.yml, content/restaurants.json, content/changelog.json, content/en.json, content/pt-BR.json, package.json, scripts/build.mjs, scripts/build-images.mjs, scripts/validate.mjs, site/index.html, site/pt/index.html, site/restaurants.json, site/llms.txt, site/.nojekyll, site/assets/css/styles.css, site/assets/js/main.js, site/assets/images/responsive/ (44 files), site/assets/video/drizzle-captions.vtt, .lp/handoff.md, .lp/memory.md
+
+### #007 · 2026-12-19T03:35:34Z · lp-review · gate2 · round 1
+- state: IMPLEMENTED → CODE_REJECTED
+- task: Gate 2 code review of .lp/handoff.md against source at base cba44c3 (HEAD 7161966); PRD v1.1, run-c snapshot
+- started: 2026-12-19T03:35:34Z · finished: 2026-12-19T03:47:42Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: gate 2 round 1 REJECTED → CODE_REJECTED (protocol §8, not round 2). All 15 `code` items VERIFIED with reviewer-found evidence; 1 `both` item FAILED (C29); 30 `both`/`visual` items PENDING_VISUAL with the code side checked. 1 false claim. Full table in .lp/reviews/gate2-round1.md.
+- checks run by reviewer: `git status` clean (ignoring LOCK); `git diff --stat cba44c3..HEAD` = 63 files, all in the handoff list (no undeclared changes); `npm run build` byte-identical; `npm test` 16/16; own mutation build (picchi 1→2) moved tier 2→carousel, JSON-LD order and agent JSON; `ffprobe` video-only stream 1,432,498 B; `identify` photos 500²/tuju 1000², poster 1312×328, og 1200×630; own WCAG contrast math on 8 PRD pairs all pass at 1-decimal; raw-colour/box-shadow/blur greps (colours only in token blocks, 0 box-shadow, blurs only 4px nav + 8px pause); literal/annotation/star-glyph/excluded-restaurant/v1.0 greps empty; HTTP 200s for `/`, `/pt/`, `/llms.txt`, `/restaurants.json`, CSS, JS, fonts, video, poster, chevron.
+- false_claims:
+  - C29: handoff DONE → FAILED. `site/assets/css/styles.css:921` references `url("../assets/images/pavement.png")`; from the stylesheet at `site/assets/css/` this resolves to `/assets/assets/images/pavement.png` → 404 (confirmed over HTTP and `realpath`). The file exists at `site/assets/images/pavement.png`; the correct CSS reference is `../images/pavement.png`. The decorative pavement backdrop (F22) never renders in any of the 8 gate-3 combinations.
+- decisions:
+  - reject: gate 2 round 1 — one code-level FAILED (C29). The broken relative asset path is a code-readable defect (deterministic 404), not a render-only fact, so it is not `PENDING_VISUAL`; it is `FAILED` on its code portion. Fix is one line in styles.css:921 → `url("../images/pavement.png")`.
+  - accept (evidence): every `code` method item verified — C8, C11, C13, C17, C18, C19, C20, C25, C26, C38, C39, C40, C41, C42, C44 — each with file:line in the review.
+  - accept (honest partials): C37 (no browser scan run) and C43 (no runtime LCP/CLS/INP measured) correctly PARTIAL in the handoff; their code-side evidence verified, runtime/scan deferred to gate 3. C44's cross-browser/360–1920 clauses remain out-of-pipeline per human #005 and stay unverified in the final status.
+  - note (gate 3 watch): supplied `logomark.svg` unused (live Ubuntu wordmark + hexagon) — declared adaptation, frame-compare in dark/light desktop; `hero__poster` is the first-paint/LCP candidate — confirm crop vs RNF-01a at mobile capture.
+- files: .lp/reviews/gate2-round1.md, .lp/memory.md
