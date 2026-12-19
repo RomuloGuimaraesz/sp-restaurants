@@ -46,6 +46,10 @@ const ICON_PATHS = {
   "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   spinner: '<path d="M12 3a9 9 0 1 0 9 9"/>',
   file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  filter: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><path d="M15 6v4M9 14v4"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/>',
+  success: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',
+  warning: '<path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.5M12 17v.01"/>',
 };
 
 function icon(name, className = "", size = 24) {
@@ -171,6 +175,179 @@ function countLabel(t, n) {
   return fill(t["itinerary.count"], { n });
 }
 
+const AREA_VALUES = ["jardins", "pinheiros", "jardim-paulistano", "paraiso"];
+const PRICE_VALUES = [3, 4];
+
+function slugify(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function filterOptions(restaurants, t, localeCode) {
+  const cuisines = [];
+  const seen = new Set();
+  for (const restaurant of restaurants) {
+    const en = restaurant.cuisine?.en || null;
+    if (!en) continue;
+    const value = slugify(en);
+    if (!value || seen.has(value)) continue;
+    seen.add(value);
+    const localized =
+      localeCode === "pt-BR"
+        ? restaurant.cuisine?.["pt-BR"] || restaurant.cuisine?.en || en
+        : restaurant.cuisine?.en || en;
+    cuisines.push({ value, label: localized });
+  }
+  const prices = PRICE_VALUES.map((level) => ({ value: String(level), label: "$".repeat(level) }));
+  const areas = AREA_VALUES.map((value) => ({ value, label: t[`area.${value}`] || value }));
+  return { cuisine: cuisines, price: prices, area: areas };
+}
+
+function filterAttrs(restaurant) {
+  const cuisine = restaurant.cuisine?.en ? slugify(restaurant.cuisine.en) : "";
+  const price =
+    Number.isInteger(restaurant.priceLevel) && restaurant.priceLevel >= 1 && restaurant.priceLevel <= 4
+      ? String(restaurant.priceLevel)
+      : "";
+  const area = typeof restaurant.area === "string" ? restaurant.area : "";
+  return ` data-filter-item data-cuisine="${esc(cuisine)}" data-price="${esc(price)}" data-area="${esc(area)}"`;
+}
+
+const TONE_ICON = { info: "info", success: "success", warning: "warning", danger: "alert" };
+
+function statusMessage({ tone, layout, role, title, body = "", action = null, close = null, attrs = "", className = "", iconName = TONE_ICON[tone] }) {
+  const roleAttr = role ? ` role="${role}"` : "";
+  const actionMarkup = action
+    ? `<button type="button" class="status-message__action"${action.attrs || ""}>${esc(action.label)}</button>`
+    : "";
+  const closeMarkup = close
+    ? `<button type="button" class="status-message__close"${close.attrs || ""} aria-label="${esc(close.label)}">${icon("close", "", 16)}</button>`
+    : "";
+  const bodyMarkup = body ? `<p class="status-message__body">${esc(body)}</p>` : "";
+  return `<div class="status-message status-message--${layout} status-message--${tone}${className ? ` ${className}` : ""}"${roleAttr}${attrs}>
+  <span class="status-message__bar" aria-hidden="true"></span>
+  <span class="status-message__icon" aria-hidden="true">${icon(iconName, "", 20)}</span>
+  <div class="status-message__text">
+    <p class="status-message__title">${esc(title)}</p>
+    ${bodyMarkup}
+  </div>
+  ${actionMarkup}
+  ${closeMarkup}
+</div>`;
+}
+
+function renderFilterToggle(t) {
+  const sr = fill(t["filters.toggle.sr"], { n: 0 });
+  return `<button type="button" class="filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="filter-panel filter-sheet" aria-label="${esc(sr)}">
+    ${icon("filter", "filter-toggle__icon", 20)}
+    <span class="filter-toggle__label">${esc(t["filters.toggle"])}</span>
+    <span class="filter-toggle__count" data-filter-count hidden>0</span>
+  </button>`;
+}
+
+function renderFilterGroup(group, label, options, idPrefix, scope) {
+  const groupId = `${idPrefix}-${group}-label`;
+  const chips = options
+    .map(
+      (option) =>
+        `<button type="button" class="filter-chip" data-filter-group="${group}" data-filter-value="${esc(option.value)}" data-filter-scope="${scope}" aria-pressed="false"><span class="filter-chip__check" aria-hidden="true">${icon("check", "", 16)}</span><span class="filter-chip__label">${esc(option.label)}</span></button>`,
+    )
+    .join("");
+  return `<div class="filter-group" role="group" aria-labelledby="${groupId}">
+        <p class="filter-group__label" id="${groupId}">${esc(label)}</p>
+        <div class="filter-chips">${chips}</div>
+      </div>`;
+}
+
+function renderFilterGroups(options, idPrefix, scope, t) {
+  const groups = [
+    ["cuisine", t["filters.cuisine"]],
+    ["price", t["filters.price"]],
+    ["area", t["filters.area"]],
+  ];
+  return `<div class="filter-groups${scope === "sheet" ? " filter-groups--sheet" : ""}">
+      ${groups.map(([group, label]) => renderFilterGroup(group, label, options[group], idPrefix, scope)).join("\n      ")}
+    </div>`;
+}
+
+function renderActiveFilters(t) {
+  return `<div class="active-filters" data-active-filters hidden>
+  <span class="active-filters__count" data-active-count></span>
+  <div class="active-filters__tags" data-active-tags></div>
+  <button type="button" class="clear-link" data-active-clear data-clear-filters>${esc(t["filters.clear"])}</button>
+</div>`;
+}
+
+function renderFilterPanel(t, options, total) {
+  const count = fill(t["filters.showing.restaurants"], { n: total, total });
+  return `<div class="filter-panel" id="filter-panel" data-filter-panel hidden>
+  ${renderFilterGroups(options, "filter", "panel", t)}
+  <div class="panel-footer">
+    <p class="filter-panel__count" data-panel-count>${esc(count)}</p>
+    <button type="button" class="clear-link" data-panel-clear data-clear-filters hidden>${esc(t["filters.clear"])}</button>
+  </div>
+</div>`;
+}
+
+function renderFilterSheet(t, options, total) {
+  const applyLabel = fill(t["filters.apply"], { n: total });
+  return `<div class="filter-sheet-layer" data-filter-sheet-layer hidden>
+  <div class="filter-sheet__scrim" data-filter-sheet-scrim aria-hidden="true"></div>
+  <div class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" data-filter-sheet>
+    <span class="filter-sheet__grip" aria-hidden="true"></span>
+    <div class="filter-sheet__header">
+      <p class="filter-sheet__title" id="filter-sheet-title">${esc(t["filters.toggle"])}</p>
+      <button type="button" class="filter-sheet__close" data-filter-sheet-close aria-label="${esc(t["filters.close.sr"])}">${icon("close", "", 24)}</button>
+    </div>
+    ${renderFilterGroups(options, "sheet-filter", "sheet", t)}
+    <div class="filter-sheet__footer">
+      <button type="button" class="clear-link" data-sheet-clear data-clear-filters hidden>${esc(t["filters.clear"])}</button>
+      <button type="button" class="button button--primary filter-sheet__apply" data-sheet-apply>${esc(applyLabel)}</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderNoResults(t) {
+  return `<div class="no-results" data-no-results hidden>
+    <p class="no-results__title">${esc(t["filters.none.title"])}</p>
+    <p class="no-results__body">${esc(t["filters.none.body"])}</p>
+    <span class="no-results__spacer" aria-hidden="true"></span>
+    <button type="button" class="clear-link" data-clear-filters>${esc(t["filters.clear"])}</button>
+  </div>`;
+}
+
+function renderFilterToast(t, total) {
+  return statusMessage({
+    tone: "info",
+    layout: "toast",
+    role: "status",
+    title: t["toast.filtersCleared"],
+    body: fill(t["toast.filtersCleared.body"], { total }),
+    action: { label: t["itinerary.undo"], attrs: " data-filter-toast-undo" },
+    close: { label: t["message.close.sr"], attrs: " data-filter-toast-close" },
+    attrs: " data-filter-toast hidden",
+    className: "filter-toast",
+  });
+}
+
+function renderStorageBanner(t) {
+  return statusMessage({
+    tone: "warning",
+    layout: "banner",
+    role: "status",
+    title: t["banner.storage.title"],
+    body: t["banner.storage.body"],
+    close: { label: t["message.close.sr"], attrs: " data-storage-banner-close" },
+    attrs: " data-storage-banner hidden",
+    className: "storage-banner",
+  });
+}
+
 function pictureMarkup(restaurant, ctx, tierStars, isFirst) {
   const { t, locale, assets, imagesDir } = ctx;
   const image = restaurant.image;
@@ -254,10 +431,10 @@ function renderCarousel(tier, items, ctx) {
   const trackId = `tier-${tier.stars}-track`;
   const statusId = `tier-${tier.stars}-status`;
   const slides = items
-    .map((restaurant) => `<li class="carousel__slide">${renderCard(restaurant, ctx, tier.stars)}</li>`)
+    .map((restaurant) => `<li class="carousel__slide"${filterAttrs(restaurant)}>${renderCard(restaurant, ctx, tier.stars)}</li>`)
     .join("");
 
-  return `<div class="carousel ${type}" data-carousel data-tier="${tier.stars}" role="region" aria-roledescription="carousel" aria-labelledby="${tier.id}-title">
+  return `<div class="carousel ${type}" data-carousel data-tier="${tier.stars}" data-tier-content role="region" aria-roledescription="carousel" aria-labelledby="${tier.id}-title">
   <ul class="carousel__track" id="${trackId}" data-carousel-track>${slides}</ul>
   <button type="button" class="carousel__arrow carousel__arrow--prev" data-carousel-prev aria-controls="${trackId}" aria-label="${esc(t["carousel.prev"])}" hidden>
     <img class="carousel__arrow-icon carousel__arrow-icon--prev" src="${assets}svg/chevron.svg" alt="" width="18" height="26" aria-hidden="true">
@@ -274,13 +451,14 @@ function renderTier(tier, items, ctx) {
   const tierLabel = t[tier.labelKey];
   const single = items.length <= 1;
   const inner = single
-    ? `<div class="tier__single">${items.map((restaurant) => renderCard(restaurant, ctx, tier.stars)).join("")}</div>`
+    ? `<div class="tier__single" data-tier-content${items[0] ? filterAttrs(items[0]) : ""}>${items.map((restaurant) => renderCard(restaurant, ctx, tier.stars)).join("")}</div>`
     : renderCarousel(tier, items, ctx);
 
   return `<section class="tier tier--${tier.stars}" id="${tier.id}" data-tier-section="${tier.stars}" aria-labelledby="${tier.id}-title">
   <h2 class="sr-only" id="${tier.id}-title">${esc(tierLabel)}</h2>
   <p class="sr-only">${esc(starsSr(tier.stars, t))}</p>
   ${inner}
+  <div class="tier-empty" data-tier-empty hidden>${esc(t["filters.tierEmpty"])}</div>
 </section>`;
 }
 
@@ -344,8 +522,10 @@ function buildFooterSelectors(t, config) {
 
 function latestChangelog(changelog) {
   const entries = Array.isArray(changelog?.entries) ? [...changelog.entries] : [];
-  entries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  return entries[0] || null;
+  if (!entries.length) return null;
+  const latestDate = entries.reduce((max, entry) => (String(entry.date) > max ? String(entry.date) : max), String(entries[0].date));
+  const sameDate = entries.filter((entry) => String(entry.date) === latestDate);
+  return sameDate[sameDate.length - 1];
 }
 
 function renderFooter(t, config, changelogEntry) {
@@ -417,11 +597,11 @@ function renderPdfForm(t, config, data) {
       <h2 class="pdf-panel__heading" id="pdf-heading">${esc(t["pdf.heading"])}</h2>
       <p class="pdf-panel__hint">${esc(t["pdf.panel.hint"])}</p>
     </div>
-    <div class="error-banner error-summary" data-error-summary hidden tabindex="-1" role="alert">
+    <div class="error-banner error-summary" data-error-summary hidden tabindex="-1" role="group" aria-labelledby="pdf-error-summary-title">
       <div class="error-banner__row">
         ${icon("alert", "error-banner__icon")}
         <div class="error-banner__text">
-          <p class="error-banner__title" data-error-summary-title></p>
+          <p class="error-banner__title" id="pdf-error-summary-title" data-error-summary-title></p>
           <p class="error-banner__detail" data-error-summary-detail></p>
         </div>
       </div>
@@ -460,20 +640,12 @@ function renderPdfForm(t, config, data) {
     </button>
     <p class="pdf-disabled-reason" id="pdf-disabled-reason" data-disabled-reason>${esc(t["generate.disabled"])}</p>
     <div class="pdf-ready" data-ready hidden>
-      <p class="pdf-ready__status">${icon("check", "pdf-ready__check")}<span>${esc(t["generate.ready"])}</span></p>
+      ${statusMessage({ tone: "success", layout: "inline", role: "status", title: t["generate.ready"] })}
       <a class="button button--primary button--full" data-download-link hidden download>${icon("download")}<span class="button__label">${esc(t["generate.download"])}</span></a>
       <button type="button" class="button button--secondary button--full" data-edit-button>${esc(t["generate.edit"])}</button>
     </div>
     <div class="pdf-generate-error" data-generate-error hidden>
-      <div class="error-banner" role="alert">
-        <div class="error-banner__row">
-          ${icon("alert", "error-banner__icon")}
-          <div class="error-banner__text">
-            <p class="error-banner__title">${esc(t["generate.error"])}</p>
-            <p class="error-banner__detail">${esc(t["generate.error.body"])}</p>
-          </div>
-        </div>
-      </div>
+      ${statusMessage({ tone: "danger", layout: "inline", role: "alert", title: t["generate.error"], body: t["generate.error.body"] })}
       <button type="button" class="button button--primary button--full" data-retry-button>${esc(t["generate.retry"])}</button>
       <button type="button" class="button button--secondary button--full" data-print-button>${esc(t["generate.print"])}</button>
     </div>
@@ -496,6 +668,8 @@ function buildPage({ config, t, sorted, data, changelogEntry, translations, ctx 
   let mainMarkup;
   if (screen === "entry") {
     const heroTitle = heroMarkup(t["hero.h1"]);
+    const options = filterOptions(sorted, t, code);
+    const total = sorted.length;
     const tierNav = TIERS.map((tier) => {
       const parts = splitTier(t[tier.labelKey]);
       const current = tier.stars === 3;
@@ -527,11 +701,18 @@ function buildPage({ config, t, sorted, data, changelogEntry, translations, ctx 
 <nav class="tier-nav">
   ${tierNav}
   <sp-itinerary-counter data-href="${esc(config.counterHref)}" data-selected="false" data-surface="media"></sp-itinerary-counter>
+  ${renderFilterToggle(t)}
 </nav>
+${renderActiveFilters(t)}
+${renderFilterPanel(t, options, total)}
+${renderFilterSheet(t, options, total)}
 <main id="main-content" tabindex="-1">
+${renderNoResults(t)}
+<p class="sr-only" aria-live="polite" data-filter-results-live></p>
 ${sections}
 </main>
 ${footer}
+${renderFilterToast(t, total)}
 <div class="sr-only" aria-live="polite" data-itinerary-live></div>
 </div>`;
   } else {
@@ -549,6 +730,7 @@ ${footer}
     <a class="button button--secondary itinerary-back" data-internal href="${esc(config.backHref)}">${icon("arrow-left")}<span class="button__label itinerary-back__label">${esc(t["itinerary.back"])}</span></a>
   </div>
 </header>
+${renderStorageBanner(t)}
 <main id="main-content" tabindex="-1">
   <h1 class="sr-only itinerary-h1" tabindex="-1">${esc(t["itinerary.title"])}</h1>
   <div class="itinerary-body">
@@ -607,6 +789,10 @@ function buildLlms({ sorted, en, data }) {
   lines.push("");
   lines.push("Visitors add starred restaurants from the cards using the add-to-itinerary toggle. A counter links to the itinerary screen (/itinerary/ in English, /pt/itinerary/ in Portuguese), where the list can be reordered by drag or move buttons, annotated with optional notes up to 200 characters, and prepared for a typographic A4 PDF. The short form takes an itinerary title (required, up to 60 characters), an optional name (up to 60 characters), a visit date (today or later) and the PDF language (English or Português, defaulting to the page language). The PDF includes the title, name if present, visit date and each chosen restaurant in the visitor's order with stars, cuisine, address, website and note; it has no photos and is generated in the browser. Everything stays on the device in localStorage (key sp-restaurants-itinerary with a format version); there is no account, backend or server-side storage. The hosted PDF library and fonts load only on the first Generate PDF click.");
   lines.push("");
+  lines.push("## Filters");
+  lines.push("");
+  lines.push("The entry page has filters by cuisine, price and neighborhood. Each chip is a toggle button; OR applies within a group (cuisine, price, area) and AND applies across groups. Filters only hide cards and never change their order. The active filters are kept in the URL query string (cuisine, price, area, multiple values separated by commas; price values are 3 and 4 for $$$ and $$$$). On screens narrower than 1024px the filters open in a bottom sheet whose Apply button commits the selection.");
+  lines.push("");
   lines.push("## Edition and verification");
   lines.push("");
   lines.push(`- Edition: ${data.edition}`);
@@ -624,17 +810,18 @@ function buildLlms({ sorted, en, data }) {
       const cuisine = restaurant.cuisine?.en || "";
       const price = Number.isInteger(restaurant.priceLevel) ? "$".repeat(restaurant.priceLevel) : "n/a";
       const website = restaurant.website || "n/a";
+      const area = restaurant.area || "n/a";
       const credit = restaurant.image?.credit || "n/a";
       const source = restaurant.sourceUrl || "n/a";
       lines.push(
-        `- ${restaurant.name} — ${cuisine}; ${price}; website: ${website}; address: ${restaurant.address || "n/a"}; photo: ${credit}; source: ${source}`,
+        `- ${restaurant.name} — ${cuisine}; ${price}; area: ${area}; website: ${website}; address: ${restaurant.address || "n/a"}; photo: ${credit}; source: ${source}`,
       );
     }
     lines.push("");
   }
   lines.push("## Data model");
   lines.push("");
-  lines.push("restaurants.json contains edition, editionDate, verifiedAt and restaurants[]. Required restaurant fields are id, name, stars and order; the other fields may be null. Localized fields are objects with en and pt-BR values; image.alt is also localized. All image.licensed values are false: photo authorization is not registered.");
+  lines.push("restaurants.json contains edition, editionDate, verifiedAt and restaurants[]. Required restaurant fields are id, name, stars and order; the other fields may be null. Each restaurant has an area value: jardins, pinheiros, jardim-paulistano or paraiso. Localized fields are objects with en and pt-BR values; image.alt is also localized. All image.licensed values are false: photo authorization is not registered.");
   lines.push("");
   lines.push("## Notes");
   lines.push("");

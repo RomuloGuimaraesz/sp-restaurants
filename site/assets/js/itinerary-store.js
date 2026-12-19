@@ -18,6 +18,19 @@ function storage() {
   }
 }
 
+function probeStorage() {
+  try {
+    const target = window.localStorage;
+    if (!target) return null;
+    const key = "sp-restaurants-storage-probe";
+    target.setItem(key, "1");
+    target.removeItem(key);
+    return target;
+  } catch (error) {
+    return null;
+  }
+}
+
 function nameOf(id) {
   const r = byId.get(id);
   return r ? r.name : String(id);
@@ -128,13 +141,16 @@ export function initStore() {
   }
   items = [];
   form = sanitizeForm(null);
-  storageAvailable = Boolean(storage());
+  storageAvailable = Boolean(probeStorage());
   load();
 }
 
 export const store = {
   STORAGE_KEY,
   FORMAT_VERSION,
+  hasStorage() {
+    return storageAvailable;
+  },
   getData() {
     return data;
   },

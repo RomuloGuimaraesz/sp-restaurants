@@ -9,6 +9,11 @@
       "date": "2026-12-19",
       "en": "v2.0: build your itinerary and download it as a PDF.",
       "pt-BR": "v2.0: monte seu roteiro e baixe em PDF."
+    },
+    {
+      "date": "2026-12-19",
+      "en": "v2.1: filter by cuisine, price and neighborhood.",
+      "pt-BR": "v2.1: filtre por cozinha, preço e bairro."
     }
   ]
 }

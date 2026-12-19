@@ -17,6 +17,10 @@ Independent project with no affiliation to Michelin. MICHELIN is a trademark of 
 
 Visitors add starred restaurants from the cards using the add-to-itinerary toggle. A counter links to the itinerary screen (/itinerary/ in English, /pt/itinerary/ in Portuguese), where the list can be reordered by drag or move buttons, annotated with optional notes up to 200 characters, and prepared for a typographic A4 PDF. The short form takes an itinerary title (required, up to 60 characters), an optional name (up to 60 characters), a visit date (today or later) and the PDF language (English or Português, defaulting to the page language). The PDF includes the title, name if present, visit date and each chosen restaurant in the visitor's order with stars, cuisine, address, website and note; it has no photos and is generated in the browser. Everything stays on the device in localStorage (key sp-restaurants-itinerary with a format version); there is no account, backend or server-side storage. The hosted PDF library and fonts load only on the first Generate PDF click.
 
+## Filters
+
+The entry page has filters by cuisine, price and neighborhood. Each chip is a toggle button; OR applies within a group (cuisine, price, area) and AND applies across groups. Filters only hide cards and never change their order. The active filters are kept in the URL query string (cuisine, price, area, multiple values separated by commas; price values are 3 and 4 for $$$ and $$$$). On screens narrower than 1024px the filters open in a bottom sheet whose Apply button commits the selection.
+
 ## Edition and verification
 
 - Edition: Guia MICHELIN São Paulo 2026
@@ -28,26 +32,26 @@ Visitors add starred restaurants from the cards using the add-to-itinerary toggl
 
 ### 3 MICHELIN stars
 
-- Evvai — Modern; $$$$; website: https://www.evvai.com.br/; address: Rua Joaquim Antunes 108, São Paulo, 05415-000, Brasil; photo: Tadeu Brunelli; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/evvai
-- Tuju — Creative; $$$$; website: https://www.tuju.com.br/; address: Rua Frei Galvão, 135, São Paulo, 01454-060, Brasil; photo: Rubens Kato; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/tuju
+- Evvai — Modern; $$$$; area: pinheiros; website: https://www.evvai.com.br/; address: Rua Joaquim Antunes 108, São Paulo, 05415-000, Brasil; photo: Tadeu Brunelli; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/evvai
+- Tuju — Creative; $$$$; area: jardim-paulistano; website: https://www.tuju.com.br/; address: Rua Frei Galvão, 135, São Paulo, 01454-060, Brasil; photo: Rubens Kato; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/tuju
 
 ### 2 MICHELIN stars
 
-- D.O.M. — Creative; $$$$; website: https://domrestaurante.com.br/; address: Rua Barão de Capanema 549, São Paulo, 01411-011, Brasil; photo: Sergio Coimbra; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/d-o-m
+- D.O.M. — Creative; $$$$; area: jardins; website: https://domrestaurante.com.br/; address: Rua Barão de Capanema 549, São Paulo, 01411-011, Brasil; photo: Sergio Coimbra; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/d-o-m
 
 ### 1 MICHELIN star
 
-- Fame Osteria — Italian; $$$$; website: https://www.instagram.com/fame_osteria/; address: Rua Oscar Freire 216, São Paulo, 01426-001, Brasil; photo: Tadeu Brunelli; source: https://guide.michelin.com/br/pt_BR/sao-paulo-region/sao-paulo/restaurant/fame-osteria
-- Jun Sakamoto — Japanese; $$$$; website: https://www.junsakamoto.com.br/; address: Rua Lisboa 55, São Paulo, 05413-000, Brasil; photo: Rodrigo Sacramento; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/jun-sakamoto
-- Kan Suke — Japanese; $$$; website: n/a; address: Rua Manoel da Nóbrega 76 - Loja 12, São Paulo, 01401-000, Brasil; photo: Guia MICHELIN; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kan-suke
-- Kuro — Japanese; $$$; website: https://kuroeshiro.com.br/; address: Rua Padre João Manuel 712, São Paulo, 01411-000, Brasil; photo: Nani Rodrigues; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kuro
-- Maní — Creative; $$$; website: https://www.restaurantemani.com.br/; address: Rua Joaquim Antunes 210, São Paulo, 05415-000, Brasil; photo: Juliana Primon; source: https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/mani
-- Murakami — Japanese; $$$$; website: https://www.murakamimu.com/; address: Alameda Lorena 1186, São Paulo, 01424-004, Brasil; photo: Estúdio Mió; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/murakami
-- Picchi — Italian; $$$$; website: https://restaurantepicchi.com.br/; address: Rua Oscar Freire 533, São Paulo, 01426-001, Brasil; photo: Erika Mayumi; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/picchi
+- Fame Osteria — Italian; $$$$; area: jardins; website: https://www.instagram.com/fame_osteria/; address: Rua Oscar Freire 216, São Paulo, 01426-001, Brasil; photo: Tadeu Brunelli; source: https://guide.michelin.com/br/pt_BR/sao-paulo-region/sao-paulo/restaurant/fame-osteria
+- Jun Sakamoto — Japanese; $$$$; area: pinheiros; website: https://www.junsakamoto.com.br/; address: Rua Lisboa 55, São Paulo, 05413-000, Brasil; photo: Rodrigo Sacramento; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/jun-sakamoto
+- Kan Suke — Japanese; $$$; area: paraiso; website: n/a; address: Rua Manoel da Nóbrega 76 - Loja 12, São Paulo, 01401-000, Brasil; photo: Guia MICHELIN; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kan-suke
+- Kuro — Japanese; $$$; area: jardins; website: https://kuroeshiro.com.br/; address: Rua Padre João Manuel 712, São Paulo, 01411-000, Brasil; photo: Nani Rodrigues; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kuro
+- Maní — Creative; $$$; area: pinheiros; website: https://www.restaurantemani.com.br/; address: Rua Joaquim Antunes 210, São Paulo, 05415-000, Brasil; photo: Juliana Primon; source: https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/mani
+- Murakami — Japanese; $$$$; area: jardins; website: https://www.murakamimu.com/; address: Alameda Lorena 1186, São Paulo, 01424-004, Brasil; photo: Estúdio Mió; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/murakami
+- Picchi — Italian; $$$$; area: jardins; website: https://restaurantepicchi.com.br/; address: Rua Oscar Freire 533, São Paulo, 01426-001, Brasil; photo: Erika Mayumi; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/picchi
 
 ## Data model
 
-restaurants.json contains edition, editionDate, verifiedAt and restaurants[]. Required restaurant fields are id, name, stars and order; the other fields may be null. Localized fields are objects with en and pt-BR values; image.alt is also localized. All image.licensed values are false: photo authorization is not registered.
+restaurants.json contains edition, editionDate, verifiedAt and restaurants[]. Required restaurant fields are id, name, stars and order; the other fields may be null. Each restaurant has an area value: jardins, pinheiros, jardim-paulistano or paraiso. Localized fields are objects with en and pt-BR values; image.alt is also localized. All image.licensed values are false: photo authorization is not registered.
 
 ## Notes
 

@@ -104,9 +104,19 @@ const REQUIRED_COPY_KEYS = [
   "form.name.placeholder", "form.date.placeholder", "form.errors.detail", "generate.edit",
   "generate.error.body", "pdf.panel.hint", "pdf.file.meta", "pdf.file.none", "pdf.file.size",
   "pdf.running.meta", "pdf.standfirst", "pdf.note.label",
+  "filters.toggle", "filters.toggle.sr", "filters.cuisine", "filters.price", "filters.area",
+  "filters.clear", "filters.apply", "filters.close.sr", "filters.results.sr", "filters.tierEmpty",
+  "filters.none.title", "filters.none.body", "toast.filtersCleared", "banner.storage.title",
+  "banner.storage.body", "message.close.sr",
+  "filters.showing", "filters.showing.restaurants", "filters.tag.remove.sr", "filters.clearAll",
+  "toast.filtersCleared.body",
 ];
 
-const ALLOWED_HELPER_KEYS = ["card.stars.sr.one", "itinerary.count.one", "form.errors.summary.one", "form.errors.detail.one"];
+const ALLOWED_HELPER_KEYS = [
+  "card.stars.sr.one", "itinerary.count.one", "form.errors.summary.one", "form.errors.detail.one",
+  "filters.toggle.sr.one", "filters.apply.one", "filters.results.sr.one",
+  "area.jardins", "area.pinheiros", "area.jardim-paulistano", "area.paraiso",
+];
 
 const data = readJson(path.join(CONTENT, "restaurants.json"));
 const en = readJson(path.join(CONTENT, "en.json"));
@@ -160,17 +170,35 @@ check("dataset: addresses match the PRD verbatim", () => {
   for (const r of data.restaurants) assert.equal(r.address, expected[r.id]);
 });
 
-check("changelog: v2.0 entry dated 2026-12-19 added, v1.1 entry retained", () => {
+check("dataset: area field matches the PRD v2.1 table", () => {
+  const expectedArea = {
+    evvai: "pinheiros",
+    tuju: "jardim-paulistano",
+    dom: "jardins",
+    "fame-osteria": "jardins",
+    "jun-sakamoto": "pinheiros",
+    "kan-suke": "paraiso",
+    kuro: "jardins",
+    mani: "pinheiros",
+    murakami: "jardins",
+    picchi: "jardins",
+  };
+  for (const r of data.restaurants) assert.equal(r.area, expectedArea[r.id]);
+});
+
+check("changelog: v2.1 and v2.0 entries dated 2026-12-19, v1.1 retained", () => {
   const changelog = readJson(path.join(CONTENT, "changelog.json"));
-  assert.equal(changelog.entries.length, 2);
+  assert.equal(changelog.entries.length, 3);
   const v11 = changelog.entries.find((entry) => entry.date === "2026-12-18");
-  const v20 = changelog.entries.find((entry) => entry.date === "2026-12-19");
-  assert.ok(v11);
-  assert.ok(v20);
+  const v20 = changelog.entries.filter((entry) => entry.date === "2026-12-19").find((entry) => entry.en.startsWith("v2.0:"));
+  const v21 = changelog.entries.filter((entry) => entry.date === "2026-12-19").find((entry) => entry.en.startsWith("v2.1:"));
+  assert.ok(v11 && v20 && v21);
   assert.equal(v11.en, "v1.1 launch: curated Top 10 São Paulo Michelin-starred restaurants.");
   assert.equal(v11["pt-BR"], "lançamento v1.1: curadoria dos 10 restaurantes estrelados de SP.");
   assert.equal(v20.en, "v2.0: build your itinerary and download it as a PDF.");
   assert.equal(v20["pt-BR"], "v2.0: monte seu roteiro e baixe em PDF.");
+  assert.equal(v21.en, "v2.1: filter by cuisine, price and neighborhood.");
+  assert.equal(v21["pt-BR"], "v2.1: filtre por cozinha, preço e bairro.");
 });
 
 check("translations: full copy deck + drafted keys in both locales, approved pt-BR copy", () => {
@@ -217,6 +245,69 @@ check("translations: full copy deck + drafted keys in both locales, approved pt-
   for (const locale of [en, pt]) {
     assert.deepEqual(locale["footer.language"], ["English", "Português"]);
     assert.ok(locale["footer.theme"].every((item) => !item.includes("·")));
+  }
+  // v2.1 filters and system messages copy deck.
+  assert.equal(en["filters.toggle"], "Filters");
+  assert.equal(pt["filters.toggle"], "Filtros");
+  assert.equal(en["filters.toggle.sr"], "Filters, {n} active");
+  assert.equal(en["filters.toggle.sr.one"], "Filters, 1 active");
+  assert.equal(pt["filters.toggle.sr"], "Filtros, {n} ativos");
+  assert.equal(pt["filters.toggle.sr.one"], "Filtros, 1 ativo");
+  assert.equal(en["filters.cuisine"], "Cuisine");
+  assert.equal(en["filters.price"], "Price");
+  assert.equal(en["filters.area"], "Neighborhood");
+  assert.equal(pt["filters.cuisine"], "Cozinha");
+  assert.equal(pt["filters.price"], "Preço");
+  assert.equal(pt["filters.area"], "Bairro");
+  assert.equal(en["filters.clear"], "Clear filters");
+  assert.equal(pt["filters.clear"], "Limpar filtros");
+  assert.equal(en["filters.apply"], "Show {n} restaurants");
+  assert.equal(en["filters.apply.one"], "Show 1 restaurant");
+  assert.equal(pt["filters.apply"], "Mostrar {n} restaurantes");
+  assert.equal(pt["filters.apply.one"], "Mostrar 1 restaurante");
+  assert.equal(en["filters.close.sr"], "Close filters");
+  assert.equal(pt["filters.close.sr"], "Fechar filtros");
+  assert.equal(en["filters.results.sr"], "{n} restaurants match");
+  assert.equal(en["filters.results.sr.one"], "1 restaurant matches");
+  assert.equal(pt["filters.results.sr"], "{n} restaurantes encontrados");
+  assert.equal(pt["filters.results.sr.one"], "1 restaurante encontrado");
+  assert.equal(en["filters.tierEmpty"], "No restaurants in this tier match your filters.");
+  assert.equal(pt["filters.tierEmpty"], "Nenhum restaurante deste nível corresponde aos filtros.");
+  assert.equal(en["filters.none.title"], "No restaurants match");
+  assert.equal(en["filters.none.body"], "Remove a filter or clear them all.");
+  assert.equal(en["toast.filtersCleared"], "Filters cleared");
+  assert.equal(pt["toast.filtersCleared"], "Filtros limpos");
+  assert.equal(en["banner.storage.title"], "Your itinerary won’t be saved");
+  assert.equal(pt["banner.storage.title"], "Seu roteiro não será salvo");
+  assert.equal(en["banner.storage.body"], "This browser blocks storage, so your itinerary lasts until you close this tab.");
+  assert.equal(pt["banner.storage.body"], "Este navegador bloqueia o armazenamento; o roteiro dura até você fechar esta aba.");
+  assert.equal(en["message.close.sr"], "Close message");
+  assert.equal(pt["message.close.sr"], "Fechar mensagem");
+  for (const [locale, expected] of [
+    [en, {
+      showing: "Showing {n} of {total}",
+      showingRestaurants: "Showing {n} of {total} restaurants",
+      tagRemove: "Remove {filter} filter",
+      clearAll: "Clear all",
+      toastBody: "Showing all {total} restaurants.",
+    }],
+    [pt, {
+      showing: "Mostrando {n} de {total}",
+      showingRestaurants: "Mostrando {n} de {total} restaurantes",
+      tagRemove: "Remover filtro {filter}",
+      clearAll: "Limpar todos",
+      toastBody: "Mostrando todos os {total} restaurantes.",
+    }],
+  ]) {
+    assert.equal(locale["filters.showing"], expected.showing);
+    assert.equal(locale["filters.showing.restaurants"], expected.showingRestaurants);
+    assert.equal(locale["filters.tag.remove.sr"], expected.tagRemove);
+    assert.equal(locale["filters.clearAll"], expected.clearAll);
+    assert.equal(locale["toast.filtersCleared.body"], expected.toastBody);
+    assert.equal(locale["area.jardins"], "Jardins");
+    assert.equal(locale["area.pinheiros"], "Pinheiros");
+    assert.equal(locale["area.jardim-paulistano"], "Jardim Paulistano");
+    assert.equal(locale["area.paraiso"], "Paraíso");
   }
 });
 
@@ -319,11 +410,11 @@ check("CSS: raw colours only in token blocks, uniform focus glow, allowed blur/s
   const blurs = [...css.matchAll(/backdrop-filter:\s*blur\(([^)]+)\)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(blurs)].sort(), ["4px", "8px"]);
   const tokenBlock = css.match(/:root\s*\{[^}]*\}/s)[0];
-  for (const value of ["#000000", "#0A0A0A", "#EDEDED", "#A1A1A1", "#B02525", "#6677CC", "#F26B6B", "#F26B6B14", "#F26B6B99", "#FFFFFF24", "#FFFFFF52", "#FFFFFF0A", "#FFFFFF05", "#FFFFFF12", "#FFFFFF40", "#00000012", "#0000007A", "#000000A3", "#CCCCCC", "#6677CC40", "#FFFFFF", "#171717", "#4D4D4D", "#00000014"]) {
+  for (const value of ["#000000", "#0A0A0A", "#EDEDED", "#A1A1A1", "#B02525", "#6677CC", "#F26B6B", "#F26B6B14", "#F26B6B99", "#4CC38A", "#F5B94C", "#8A9BE6", "#00000099", "#FFFFFF24", "#FFFFFF52", "#FFFFFF0A", "#FFFFFF05", "#FFFFFF12", "#FFFFFF40", "#FFFFFF33", "#00000012", "#0000007A", "#000000A3", "#CCCCCC", "#6677CC40", "#FFFFFF", "#171717", "#4D4D4D", "#00000014"]) {
     assert.ok(tokenBlock.includes(value), `dark/print token block missing ${value}`);
   }
   const lightBlock = css.match(/\[data-theme="light"\]\s*\{[^}]*\}/s)[0];
-  for (const value of ["#FAFAFA", "#FFFFFF", "#171717", "#4D4D4D", "#00000012", "#00000024", "#00000052", "#00000040", "#B02525", "#B0252514", "#B0252599", "#6677CC"]) {
+  for (const value of ["#FAFAFA", "#FFFFFF", "#171717", "#4D4D4D", "#00000012", "#00000024", "#00000052", "#00000040", "#B02525", "#B0252514", "#B0252599", "#6677CC", "#1A7F4B", "#8A5A00", "#3D4FA8", "#00000099", "#00000033"]) {
     assert.ok(lightBlock.includes(value), `light token block missing ${value}`);
   }
   const gradients = tokenBlock;
@@ -539,10 +630,10 @@ check("built HTML: no third-party loaded resources, no iframes; changelog v2.0 a
   assert.ok(builtPt.includes('<span class="sr-only">Preço: 4 de 4</span>'));
   assert.ok(builtEn.includes('<span class="sr-only">Price: 4 of 4</span>'));
   for (const [html, line] of [
-    [builtEn, "Change log: 2026-12-19 — v2.0: build your itinerary and download it as a PDF."],
-    [builtItEn, "Change log: 2026-12-19 — v2.0: build your itinerary and download it as a PDF."],
-    [builtPt, "Change log: 2026-12-19 — v2.0: monte seu roteiro e baixe em PDF."],
-    [builtItPt, "Change log: 2026-12-19 — v2.0: monte seu roteiro e baixe em PDF."],
+    [builtEn, "Change log: 2026-12-19 — v2.1: filter by cuisine, price and neighborhood."],
+    [builtItEn, "Change log: 2026-12-19 — v2.1: filter by cuisine, price and neighborhood."],
+    [builtPt, "Change log: 2026-12-19 — v2.1: filtre por cozinha, preço e bairro."],
+    [builtItPt, "Change log: 2026-12-19 — v2.1: filtre por cozinha, preço e bairro."],
   ]) {
     assert.ok(html.includes(line));
   }
@@ -551,6 +642,43 @@ check("built HTML: no third-party loaded resources, no iframes; changelog v2.0 a
   assert.ok(builtItEn.includes('<sp-itinerary-counter data-href="./"'));
   assert.ok(builtItPt.includes('data-internal href="../"'));
 });
+
+check("built HTML: Round E filters, sheet, status messages, storage banner and single alert", () => {
+  for (const [label, html, t] of [["en", builtEn, en], ["pt", builtPt, pt]]) {
+    assert.ok(html.includes('class="filter-toggle"'), `${label} filter toggle`);
+    assert.ok(html.includes('aria-expanded="false"'), `${label} toggle expanded`);
+    assert.ok(html.includes('id="filter-panel"'), `${label} filter panel`);
+    assert.ok(html.includes('id="filter-sheet"'), `${label} filter sheet`);
+    assert.ok(html.includes('role="dialog"'), `${label} sheet dialog`);
+    assert.equal((html.match(/data-filter-item/g) || []).length, 10, `${label} filter items`);
+    assert.equal((html.match(/class="filter-chip"/g) || []).length, 20, `${label} panel + sheet chips`);
+    assert.ok(html.includes(t["toast.filtersCleared"]), `${label} toast title`);
+    assert.ok(html.includes(fillText(t["toast.filtersCleared.body"], { total: 10 })), `${label} toast body`);
+    assert.ok(html.includes('data-no-results hidden'), `${label} no results`);
+    assert.ok(html.includes(t["filters.tierEmpty"]), `${label} tier empty copy`);
+    assert.ok(!html.includes('data-storage-banner'), `${label} entry has no storage banner`);
+    for (const bad of ["No 3-star restaurant", "No 2-star restaurant", "Showing 4 of 10\"", "We couldn't create the PDF", "One A4 page"]) {
+      assert.ok(!html.includes(bad), `${label} contains frame sample copy: ${bad}`);
+    }
+  }
+  for (const [label, html, t] of [["it-en", builtItEn, en], ["it-pt", builtItPt, pt]]) {
+    assert.ok(html.includes('data-storage-banner hidden'), `${label} storage banner present hidden`);
+    assert.ok(html.includes(t["banner.storage.title"]), `${label} banner title`);
+    assert.ok(html.includes(t["banner.storage.body"]), `${label} banner body`);
+    assert.ok(html.includes('class="status-message status-message--inline status-message--success" role="status"'), `${label} ready message`);
+    assert.ok(html.includes('class="status-message status-message--inline status-message--danger" role="alert"'), `${label} error message`);
+    assert.equal((html.match(/role="alert"/g) || []).length, 1, `${label} only the error message uses role alert`);
+    assert.ok(html.includes('data-print-button'), `${label} print action retained`);
+    assert.ok(html.includes(t["generate.ready"]), `${label} ready copy`);
+    assert.ok(html.includes(t["generate.error"]), `${label} error copy`);
+  }
+});
+
+function fillText(template, vars) {
+  return String(template).replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) =>
+    Object.hasOwn(vars, key) ? String(vars[key]) : match,
+  );
+}
 
 check("built data: /restaurants.json equals content, /llms.txt covers itinerary and data, .nojekyll exists", () => {
   const built = readJson(path.join(SITE, "restaurants.json"));

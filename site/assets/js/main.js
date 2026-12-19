@@ -1,7 +1,8 @@
 import { fill, loadI18nFromDocument, setI18nData, t } from "./i18n.js";
-import { initStore } from "./itinerary-store.js";
+import { initStore, store } from "./itinerary-store.js";
 import { defineComponents } from "./components.js";
 import { createRouter } from "./router.js";
+import { initFilters } from "./filters.js";
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,14 +70,34 @@ function initTheme(signal) {
   });
 }
 
+function preservedFilterQuery() {
+  if (!document.body || document.body.dataset.screen !== "entry") return "";
+  const params = new URLSearchParams(window.location.search);
+  const parts = [];
+  for (const key of ["cuisine", "price", "area"]) {
+    const value = params.get(key);
+    if (!value) continue;
+    const encoded = value
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter(Boolean)
+      .map((entry) => encodeURIComponent(entry))
+      .join(",");
+    if (encoded) parts.push(`${key}=${encoded}`);
+  }
+  return parts.join("&");
+}
+
 function initLanguage(signal) {
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.addEventListener(
       "click",
       () => {
         if (button.getAttribute("aria-pressed") === "true") return;
-        const href = button.dataset.href;
+        let href = button.dataset.href;
         if (!href) return;
+        const query = preservedFilterQuery();
+        if (query) href += `${href.includes("?") ? "&" : "?"}${query}`;
         if (router) router.navigate(href);
         else window.location.assign(href);
       },
@@ -256,13 +277,18 @@ function initTierNav(signal) {
     }
     const doc = document.documentElement;
     const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
-    let currentId = tierSections[0].id;
+    const visibleSections = tierSections.filter((section) => !section.hidden);
+    if (!visibleSections.length) {
+      updateStuck();
+      return;
+    }
+    let currentId = visibleSections[0].id;
 
     if (atBottom) {
-      currentId = tierSections[tierSections.length - 1].id;
+      currentId = visibleSections[visibleSections.length - 1].id;
     } else {
       const threshold = navHeight() + 16 + 1;
-      for (const section of tierSections) {
+      for (const section of visibleSections) {
         if (section.getBoundingClientRect().top <= threshold) currentId = section.id;
         else break;
       }
@@ -375,9 +401,7 @@ function initCarousel(carousel, signal) {
   const status = carousel.querySelector("[data-carousel-status]");
   if (!track || !prev || !next) return;
 
-  const slides = Array.from(track.children);
-  const total = slides.length;
-  if (total <= 1) return;
+  const getSlides = () => Array.from(track.children).filter((slide) => !slide.hidden);
 
   let page = 0;
   let perView = 1;
@@ -391,12 +415,12 @@ function initCarousel(carousel, signal) {
     return 1;
   };
 
-  const computePages = (view) => {
+  const computePages = (view, total) => {
     if (total <= view) return 1;
     return 1 + Math.ceil((total - view) / view);
   };
 
-  const startIndex = () => {
+  const startIndex = (total) => {
     if (pages <= 1) return 0;
     const step = Math.max(1, Math.min(perView, total));
     const maxStart = Math.max(0, total - perView);
@@ -410,14 +434,22 @@ function initCarousel(carousel, signal) {
     carousel.style.setProperty("--arrow-right", `${Math.max(0, clientWidth - rect.right)}px`);
   };
 
-  const applyTransform = (animate) => {
+  const applyTransform = (animate, total) => {
+    const slides = getSlides();
     const first = slides[0];
-    if (!first) return;
+    updateArrowOffsets();
+    if (!first || pages <= 1) {
+      if (!animate) track.classList.add("no-transition");
+      track.style.transform = "translate3d(0px, 0, 0)";
+      if (!animate) {
+        window.requestAnimationFrame(() => track.classList.remove("no-transition"));
+      }
+      return;
+    }
     const gap = parseFloat(window.getComputedStyle(track).columnGap || "16") || 16;
     const cardWidth = first.getBoundingClientRect().width;
-    const x = startIndex() * (cardWidth + gap);
+    const x = startIndex(total) * (cardWidth + gap);
 
-    updateArrowOffsets();
     if (!animate) track.classList.add("no-transition");
     track.style.transform = `translate3d(${-x}px, 0, 0)`;
     if (!animate) {
@@ -433,17 +465,22 @@ function initCarousel(carousel, signal) {
 
   const updateStatus = () => {
     if (!status) return;
+    if (pages <= 1) {
+      status.textContent = "";
+      return;
+    }
     const template = t("carousel.position.sr");
     status.textContent = template ? fill(template, { i: page + 1, total: pages }) : "";
   };
 
   const sync = (animate) => {
     if (!carousel.isConnected) return;
+    const total = getSlides().length;
     perView = getPerView();
-    pages = computePages(perView);
+    pages = computePages(perView, total);
     if (page > pages - 1) page = pages - 1;
     if (page < 0) page = 0;
-    applyTransform(animate);
+    applyTransform(animate, total);
     updateControls();
     updateStatus();
   };
@@ -527,6 +564,15 @@ function initCarousel(carousel, signal) {
   };
   window.addEventListener("resize", onResize, { passive: true, signal });
 
+  document.addEventListener(
+    "filters:change",
+    () => {
+      page = 0;
+      sync(false);
+    },
+    { signal },
+  );
+
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => sync(false)).catch(() => {});
   }
@@ -571,6 +617,62 @@ function initLive(signal) {
   );
 }
 
+const BANNER_DISMISS_TOKEN = "sp-restaurants-storage-banner-dismissed";
+let bannerDismissedInMemory = false;
+
+function storageBannerDismissed() {
+  if (bannerDismissedInMemory) return true;
+  try {
+    return String(window.name || "")
+      .split(/\s+/)
+      .includes(BANNER_DISMISS_TOKEN);
+  } catch (error) {
+    return false;
+  }
+}
+
+function markStorageBannerDismissed() {
+  bannerDismissedInMemory = true;
+  try {
+    const parts = String(window.name || "")
+      .split(/\s+/)
+      .filter(Boolean);
+    if (!parts.includes(BANNER_DISMISS_TOKEN)) {
+      parts.push(BANNER_DISMISS_TOKEN);
+      window.name = parts.join(" ");
+    }
+  } catch (error) {
+    /* window.name can be restricted; the in-memory flag still covers this page. */
+  }
+}
+
+function initStorageBanner(signal) {
+  const banner = document.querySelector("[data-storage-banner]");
+  if (!banner) return;
+  if (store.hasStorage() || storageBannerDismissed()) {
+    banner.hidden = true;
+    return;
+  }
+  banner.hidden = false;
+  const closeButton = banner.querySelector("[data-storage-banner-close]");
+  if (!closeButton) return;
+  closeButton.addEventListener(
+    "click",
+    () => {
+      markStorageBannerDismissed();
+      banner.hidden = true;
+      const main = document.getElementById("main-content");
+      if (!main) return;
+      try {
+        main.focus({ preventScroll: true });
+      } catch (error) {
+        main.focus();
+      }
+    },
+    { signal },
+  );
+}
+
 function setupPage() {
   if (pageAbort) pageAbort.abort();
   const controller = new AbortController();
@@ -584,7 +686,9 @@ function setupPage() {
   initVideo(signal);
   initTierNav(signal);
   initCards(signal);
+  initFilters(signal);
   document.querySelectorAll("[data-carousel]").forEach((carousel) => initCarousel(carousel, signal));
+  initStorageBanner(signal);
   initLive(signal);
 }
 
