@@ -497,3 +497,18 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - `npm test` — passed — 22/22 checks
 - files: site/assets/css/styles.css, site/assets/js/pdf-generator.js, .lp/handoff.md, .lp/memory.md
 
+### #025 · 2026-12-19T18:04:00Z · lp-review · gate2 · re-check
+- state: IMPLEMENTED → VISUAL_REQUESTED
+- task: Gate 2 re-check of the VISUAL_REJECTED fix commit a593395 (#024) — verify D1/D2/D3 in source only, re-status the 9 items failed in gate 3 round 1, run npm test; no browser, server or scripts (human limitation)
+- started: 2026-12-19T18:04:00Z · finished: 2026-12-19T18:11:00Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: f302ee3069bf27af93774dca26dc39cbe702cb35 (fix commit a593395)
+- result: PASS — full review in .lp/reviews/gate2-recheck-after-gate3-round1.md. Diff scope a593395^..a593395 = exactly the four allowed files (styles.css, pdf-generator.js, .lp/handoff.md, .lp/memory.md); no undeclared changes. All 9 gate-3-failed items VERIFIED (code): D1 styles.css:1385–1388 ([data-theme="light"] .itinerary-header .hero__highlight full-height band; #EDEDED :1382/:157 on #B02525 :133, reviewer-computed 5.72:1 vs PRD pair 5.7:1 docs/prd.md:130, limit 4.5:1; dark + entry untouched — rule requires [data-theme="light"] + .itinerary-header, which exists only in the itinerary branch build.mjs:541); D2 styles.css:2238–2241 (only .brand-hero--compact .brand-divider + .itinerary-brand-title hidden ≤1023.98px; brand mark build.mjs:368–373, counter :548, back :549 unaffected; no re-show rule; ≤767.98 block unchanged); D3 pdf-generator.js:34–37/:52–55 (libsPromise/fontsPromise cleared on rejection in a re-throwing catch; generatePdf re-awaits both at :524; components.js retry path unchanged :663–664/:874/:914–915). Other 57 items keep their gate 2 round 1 statuses (19 code VERIFIED carried; 38 visual NOT_VERIFIED out of review, human decision). Tally: 28 VERIFIED (code incl. carried), 38 NOT_VERIFIED, 0 FAILED, 0 false claims. npm test 22/22 passed on my run; tree clean before and after.
+- decisions:
+  - accept (reviewer): all three fixes match the human-pinned decisions recorded verbatim in #024; the fix stayed exactly within the three defects.
+  - note (method): no browser tool in this session (human limitation) → scripts/css-check.js not run; styles.css changed by 10 lines since the last browser check (gate 2 r1: 940 declarations, 0 dropped, #021) — gate 3 round 2 runs css-check first (protocol §8).
+  - note (method): rendered aspects move to gate 3 round 2 with the full declared matrices: measured light × itinerary contrast, 800/900/1023px header captures in both locales/themes, forced-failure → "Try again" → ready PDF flow.
+  - note (reviewer): the re-check file did not exist at .lp/reviews/ and v1.1 holds no re-check copy (ls, glob) → the anticipated git rm step was not applicable; the two informational v1.1 warnings (#013 re-check label — honored here; Outcome status-line wording) stand unmodified.
+- files: .lp/reviews/gate2-recheck-after-gate3-round1.md, .lp/memory.md
+
