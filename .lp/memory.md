@@ -257,3 +257,20 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - `npm run build` — passed — built en, pt-BR · 10 restaurants → site
   - `npm test` — passed 19/19 checks
 - files: site/assets/css/styles.css, scripts/validate.mjs, .lp/handoff.md, .lp/memory.md
+
+### #013 · 2026-12-19T04:51:15Z · lp-review · gate2 · round 3
+- state: IMPLEMENTED → VISUAL_REQUESTED
+- task: Gate 2 round 3 re-check (post-VISUAL_REJECTED fix) of the round-3 fix (C3 mobile brand-mark, C36 focus glow) against source at base cba44c3 (HEAD 4778ad3); PRD v1.1, run-c snapshot
+- started: 2026-12-19T04:51:15Z · finished: 2026-12-19T04:58:06Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: gate 2 re-check PASSED → VISUAL_REQUESTED (no new human question: visual review already approved in #010). 15 `code` items VERIFIED with reviewer-found evidence; 32 `both` + 1 `visual` items PENDING_VISUAL with the code side verified; 0 FAILED, 0 NOT_VERIFIED; 0 new false claims (cumulative 1, from round 1, honestly recorded). Full table in .lp/reviews/gate2-round3.md.
+- checks run by reviewer: `git status` clean before and after my build; `git diff --name-only fa67115..HEAD` = exactly the 4 declared files; the styles.css/validate.mjs diff read in full and matches the handoff line for line; `npm run build` byte-identical; `npm test` 19/19 in my run incl. the two new fix-round checks; own greps: 7 box-shadow focus rules at styles.css:180/359/431/565/777/803/967 all `0 0 8px 4px var(--color-focus-glow)`, token #6677CC40 at :66/:97, zero `filter: drop-shadow`, only `backdrop-filter` 4px nav + 8px pause, accent 2× (321, 470), no star glyphs/“Feito com”/excluded restaurants/restaurant literals/external URLs, single localStorage key, no package.json dependencies; full styles.css read — mobile override at :1007–1011 (`flex: 0 0 auto; 188×56`) fixes the column flex-basis-as-height root cause, divider 2×calc(100%−4px), column ≤200px sits above the nav; WCAG pairs recomputed in node (17.94/8.13/5.72/3.14/5.08/3.96/17.18/8.10, all pass the PRD table at 1-decimal); ffprobe: video-only stream, 1,432,498 B; 44 responsive files; sabotage tests in /tmp copies: removing the brand-mark override → check fails, reverting one rule to `filter: drop-shadow` → count check fails, box-shadow on a non-focus selector → fails (new validator checks non-vacuous); project tree untouched.
+- decisions:
+  - accept (evidence): C3 fix — styles.css:1007–1011 restores F5 188×56 and the 355×200 column; root cause (flex-basis on the vertical axis in column layout) removed; rendered re-check remains for gate 3 round 2.
+  - accept (evidence): C36 fix — box-shadow with the identical pinned 0/0/8/4/#6677CC40 parameters is the faithful CSS rendering of the Conflict-2 pin (CSS filter drop-shadow cannot express spread; gate 3 round 1 prescribed this path); outlines/radii per F24/F31 unchanged; on-screen glow remains for gate 3 round 2.
+  - accept (evidence): gate 3 issues 3–4 (C27/C46 mobile clauses) are C3 consequences with no separate source defect; issue 5 items are non-blocking and unchanged in scope.
+  - accept (evidence): no undeclared changes — base→HEAD diff limited to the declared file lists plus .lp/ review artifacts; all other source files byte-identical to the trees verified in gate 2 round 2 and gate 3 round 1.
+  - note (gate 3): re-capture the four 390x844 theme×lang combos (C3/C1/C2/C27/C46 mobile), rendered focus states for all seven control kinds dark/light/on media (C36 + shared clauses), desktop spot checks for regression, plus the C37 scan and C43 metrics; C44 out-of-pipeline clauses (human #005) remain unverified in the final status.
+- files: .lp/reviews/gate2-round3.md, .lp/memory.md
