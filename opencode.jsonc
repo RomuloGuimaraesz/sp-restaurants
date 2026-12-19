@@ -50,7 +50,8 @@
         { "action": "shell", "resource": "sed -n *", "effect": "allow" },
         { "action": "shell", "resource": "head *", "effect": "allow" },
         { "action": "shell", "resource": "wc *", "effect": "allow" },
-        { "action": "shell", "resource": "node .agents/skills/lp-review/scripts/*", "effect": "allow" }
+        { "action": "shell", "resource": "node .agents/skills/lp-review/scripts/*", "effect": "allow" },
+        { "action": "shell", "resource": "npm test*", "effect": "allow" }
       ]
     }
   }
