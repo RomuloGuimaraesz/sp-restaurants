@@ -299,3 +299,34 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
 - not verified, by explicit human decision: C44 cross-browser proof (Chrome 151 only), C44 no-JS-in-browser rendering proof, C37 beyond the automated scan, C41 live GitHub Pages URL (CI-time); the 360–1920 overflow clause passed in Chrome.
 - human answers this run (gate 3 round 2): none — no questions needed.
 - human answers across the run: gate 1 — snapshot matches run-c; Conflict 1 "4px, per Figma"; Conflict 2 "Uniform PRD glow"; Conflict 3 "Exact Figma values"; Conflict 4 "No visible dots"; Conflict 5 "Follow PRD+Figma"; Conflict 6 "PRD verbatim both locales"; D1 "#0A0A0A"; Q1–Q7 approved; video "Labelled; add EN string"; changelog "Proposed single entry"; sourceUrls human-checked; assets human-supplied; escalation: "Approve the checklist as-is". gate 2 → gate 3: "Yes, run gate 3 (Recommended)".
+
+### #015 · 2026-12-19T07:15:55Z · lp-build · intake · round n/a
+- state: DELIVERED → INTAKE
+- task: Open the v2.0 planning run after PRD changed from v1.1 to v2.0 and the human requested a new snapshot of 11 named run-c/run-d frames
+- started: 2026-12-19T07:15:55Z · finished: 2026-12-19T07:32:00Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7 → c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36 → 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: n/a
+- result: PRD v2.0 and design snapshot hash changes detected; INTAKE opened.
+- decisions:
+  - accept: state check exit 2 confirms PRD changed since #014; append INTAKE with old and new PRD hash; design snapshot also replaced in this run (old → new hash recorded).
+  - accept: snapshot scope is exactly the 11 frames named by the human (run-c 8794:11, 8875:2, 8812:2, 8816:2; run-d 8829:2, 8828:3, 8832:67, 8834:142, 8834:321, 8834:463, 8834:638); round-d-flow (8835:350) is read only as screen-order annotation, not UI and not saved as a frame.
+- files: .lp/figma/design.md, .lp/figma/frames/page-desktop-dark.png, .lp/figma/frames/page-desktop-light.png, .lp/figma/frames/page-mobile-dark.png, .lp/figma/frames/states.png, .lp/figma/frames/d-components.png, .lp/figma/frames/d-01-explore.png, .lp/figma/frames/d-02-itinerary.png, .lp/figma/frames/d-03-itinerary-empty.png, .lp/figma/frames/d-04-form-errors.png, .lp/figma/frames/d-05-generate-states.png, .lp/figma/frames/d-06-pdf-a4.png, .lp/memory.md
+
+### #016 · 2026-12-19T07:15:55Z · lp-build · checklist · round 1
+- state: INTAKE → CHECKLIST_DRAFTED
+- task: Draft the PRD v2.0 revision checklist, acceptance scenarios, production-assets manifest and 11-frame run-c/run-d snapshot
+- started: 2026-12-19T07:15:55Z · finished: 2026-12-19T07:32:00Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: n/a
+- result: 296 requirements, 54 design facts, 2 defaults, 66 checklist items (20 kept, 28 changed, 18 new), 32 scenarios; assets manifest lists 26 production files.
+- decisions:
+  - accept: snapshot frames read once via Figma MCP (metadata, design context, screenshot); screenshots clipped to frame bounds; design.md records 4 run-c + 7 run-d frames, flow order 01→06 from round-d-flow annotations, tokens and conflicts; human confirmation pending.
+  - accept: revised checklist re-extracts PRD v2.0 verbatim (R1–R296) and marks every C item kept/changed/new relative to v1.1; kept items must still pass at gate 2.
+  - accept: new checklist items C49–C66 cover itinerary toggle/counter, itinerary screen/list/row, persistence, empty state, form errors, generation states, PDF content/visual/lazy library/metadata, Web Components, same-document navigation, component states, not-drawn combinations, assets manifest and end-to-end flow.
+  - add: 14 conflicts listed (itinerary header compact vs "same header", itinerary h1 32px vs 20/24px, button 16px vs 14px, new component focus glows vs RD-01, dragging row shadow vs RD-10, toggle top-left vs d-components label, footer System vs Dark default, error summary links, print alternative, PDF 20mm vs 64px padding, PDF Medium 500 vs 400/700 TTF roster, PDF sample copy vs copy deck, missing copy keys, asset minima PRD vs protocol 2x).
+  - add: 8 open questions including mandatory snapshot confirmation, pt-BR review of new keys, current supplied photos/pavement/poster below minimum, PDF library/licence choice, PDF detail not drawn, mobile/light itinerary layout, changelog date.
+  - accept: drafted .lp/assets.md from protocol 2x layout minima; no assets taken from Figma; current 12 of 26 files fail lp-assets check (photos, pavement, poster below minimum) and are flagged for the human.
+  - note: Stage A only; no implementation code written.
+- files: .lp/checklist.md, .lp/acceptance.feature, .lp/assets.md, .lp/figma/design.md, .lp/figma/frames/*.png, .lp/memory.md
