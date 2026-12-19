@@ -1,19 +1,30 @@
 {
-  "about": "Gate 3 captures for Round E (PRD v2.1): only new/changed items — RF-29 to RF-38, v2.1 tokens and changed RF-02, RF-22, RF-25 — in 3 batches (max 4 per D21). Written by lp-build Stage A and approved at gate 1. Each capture names checklist items, path, viewport, colorScheme, lang and optional state/storage/wait. Selectors assume the implementation exposes .filter-toggle, .clear-link, .site-footer and the existing [data-generate-button]. Verify with: node .agents/skills/lp-build/scripts/lp-capture.mjs validate",
+  "about": "Gate 3 captures for Round E (PRD v2.1): only new/changed items — RF-29 to RF-38, v2.1 tokens and changed RF-02, RF-22, RF-25 — in 3 batches (max 4 per D21). Written by lp-build Stage A and approved at gate 1. Each capture names checklist items, path, viewport, colorScheme, lang and optional state/storage/wait. Selectors assume the implementation exposes .filter-toggle, .clear-link, .site-footer and the existing [data-generate-button]. Items marked `manual` (C12, C14) plus C10's warning banner and C3's chip-focus state are verified at gate 3 from human-checked manual precheck captures, not from lp-capture batches (lp-capture has no storage-block or request-interception switch and its single-action state cannot open the panel and Tab to a chip). Verify with: node .agents/skills/lp-build/scripts/lp-capture.mjs validate",
+  "manualPrecheck": {
+    "note": "Human-checked manual precheck captures at gate 3 (human decision #029 OQ5 \"Code + manual precheck (Recommended)\"); not part of lp-capture batches.",
+    "items": [
+      { "items": ["C12"], "what": "localStorage blocked: entry page `/` and `/pt/` show NO banner; itinerary `/itinerary/` and `/pt/itinerary/` show the warning banner, close it, and it does not return after reload in the same tab." },
+      { "items": ["C14"], "what": "PDF generation failure forced: error state in the PDF panel with danger status-message, Generate-retry and visible Print instead secondary." },
+      { "items": ["C10"], "what": "Warning banner rendered state (storage blocked; same precheck set as C12) compared to components-feedback + light preview/tokens." },
+      { "items": ["C3"], "what": "Filter chip keyboard focus state (desktop panel open with a chip focused; compare to components-round-e + tokens)." }
+    ]
+  },
   "batches": [
     {
       "id": "b1",
       "captures": [
         { "id": "c-filter-closed-1440-dark-en", "items": ["C3", "C4"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
         { "id": "c-filter-open-1440-dark-en", "items": ["C3", "C4", "C5", "C9"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "state": { "action": "click", "selector": ".filter-toggle", "wait": 400 } },
-        { "id": "c-filter-japanese-1440-dark-en", "items": ["C3", "C6", "C8", "C9"], "path": "/?cuisine=japanese", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
-        { "id": "c-filter-noresults-1440-dark-en", "items": ["C8", "C9"], "path": "/?cuisine=italian&price=3", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
+        { "id": "c-filter-japanese-1440-dark-en", "items": ["C3", "C4", "C6", "C8", "C9"], "path": "/?cuisine=japanese", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
+        { "id": "c-filter-noresults-1440-dark-en", "items": ["C4", "C8", "C9"], "path": "/?cuisine=italian&price=3", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
         { "id": "c-flow-japanese-price3-1440-dark-en", "items": ["C3", "C7", "C16"], "path": "/?cuisine=japanese&price=3", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
         { "id": "c-flow-noresults-1440-dark-en", "items": ["C7", "C8", "C16"], "path": "/?cuisine=japanese&price=3&area=pinheiros", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
         { "id": "c-filter-query-pt-1440-dark-pt", "items": ["C3", "C7", "C9"], "path": "/pt/?cuisine=italian&price=3", "viewport": "1440x900", "colorScheme": "dark", "lang": "pt-BR" },
         { "id": "c-filter-toggle-focus-1440-dark-en", "items": ["C4"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "state": { "action": "focus", "selector": ".filter-toggle" } },
         { "id": "c-filter-panel-1024-dark-en", "items": ["C4", "C5"], "path": "/", "viewport": "1024x900", "colorScheme": "dark", "lang": "en", "state": { "action": "click", "selector": ".filter-toggle", "wait": 400 } },
-        { "id": "c-filter-noresults-1440-light-en", "items": ["C8"], "path": "/?cuisine=italian&price=3", "viewport": "1440x900", "colorScheme": "light", "lang": "en" }
+        { "id": "c-filter-noresults-1440-light-en", "items": ["C8"], "path": "/?cuisine=italian&price=3", "viewport": "1440x900", "colorScheme": "light", "lang": "en" },
+        { "id": "c-filter-chip-selected-1440-dark-en", "items": ["C3"], "path": "/?cuisine=japanese", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "state": { "action": "click", "selector": ".filter-toggle", "wait": 400 } },
+        { "id": "c-filter-active-1440-dark-pt", "items": ["C3", "C4", "C6", "C9"], "path": "/pt/?cuisine=japanese", "viewport": "1440x900", "colorScheme": "dark", "lang": "pt-BR" }
       ]
     },
     {
@@ -27,7 +38,8 @@
         { "id": "c-highlight-1440-dark-en", "items": ["C1"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
         { "id": "c-highlight-1440-light-en", "items": ["C1"], "path": "/", "viewport": "1440x900", "colorScheme": "light", "lang": "en" },
         { "id": "c-highlight-1440-dark-pt", "items": ["C1"], "path": "/pt/", "viewport": "1440x900", "colorScheme": "dark", "lang": "pt-BR" },
-        { "id": "c-highlight-390-dark-pt", "items": ["C1"], "path": "/pt/", "viewport": "390x844", "colorScheme": "dark", "lang": "pt-BR" }
+        { "id": "c-highlight-390-dark-pt", "items": ["C1"], "path": "/pt/", "viewport": "390x844", "colorScheme": "dark", "lang": "pt-BR" },
+        { "id": "c-filter-noresults-390-dark-pt", "items": ["C8"], "path": "/pt/?cuisine=italian&price=3", "viewport": "390x844", "colorScheme": "dark", "lang": "pt-BR" }
       ]
     },
     {
@@ -36,7 +48,7 @@
         { "id": "c-toast-clear-1440-dark-en", "items": ["C9", "C10", "C11", "C16"], "path": "/?cuisine=japanese", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "state": { "action": "click", "selector": ".clear-link", "wait": 800 } },
         { "id": "c-toast-clear-1440-light-pt", "items": ["C9", "C10", "C11", "C16"], "path": "/pt/?cuisine=japanese", "viewport": "1440x900", "colorScheme": "light", "lang": "pt-BR", "state": { "action": "click", "selector": ".clear-link", "wait": 800 } },
         { "id": "c-toast-clear-390-dark-pt", "items": ["C10", "C11"], "path": "/pt/?cuisine=japanese", "viewport": "390x844", "colorScheme": "dark", "lang": "pt-BR", "state": { "action": "click", "selector": ".clear-link", "wait": 800 } },
-        { "id": "c-pdf-ready-1440-dark-en", "items": ["C10", "C13", "C16"], "path": "/itinerary/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "storage": { "sp-restaurants-itinerary": "{\"version\":1,\"items\":[{\"id\":\"evvai\",\"note\":\"Tasting menu.\"},{\"id\":\"dom\",\"note\":\"\"},{\"id\":\"fame-osteria\",\"note\":\"Counter seat.\"}],\"form\":{\"title\":\"Land of Drizzle, March\",\"name\":\"Marina Costa\",\"date\":\"2027-03-14\",\"lang\":\"en\"}}" }, "state": { "action": "click", "selector": "[data-generate-button]", "wait": 3000 } },
+        { "id": "c-pdf-ready-1440-dark-en", "items": ["C9", "C10", "C13", "C16"], "path": "/itinerary/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "storage": { "sp-restaurants-itinerary": "{\"version\":1,\"items\":[{\"id\":\"evvai\",\"note\":\"Tasting menu.\"},{\"id\":\"dom\",\"note\":\"\"},{\"id\":\"fame-osteria\",\"note\":\"Counter seat.\"}],\"form\":{\"title\":\"Land of Drizzle, March\",\"name\":\"Marina Costa\",\"date\":\"2027-03-14\",\"lang\":\"en\"}}" }, "state": { "action": "click", "selector": "[data-generate-button]", "wait": 3000 } },
         { "id": "c-pdf-ready-390-dark-pt", "items": ["C10", "C13"], "path": "/pt/itinerary/", "viewport": "390x844", "colorScheme": "dark", "lang": "pt-BR", "storage": { "sp-restaurants-itinerary": "{\"version\":1,\"items\":[{\"id\":\"evvai\",\"note\":\"Menu degustação.\"},{\"id\":\"dom\",\"note\":\"\"},{\"id\":\"fame-osteria\",\"note\":\"Balcão.\"}],\"form\":{\"title\":\"Terra da Garoa, março\",\"name\":\"Marina Costa\",\"date\":\"2027-03-14\",\"lang\":\"pt-BR\"}}" }, "state": { "action": "click", "selector": "[data-generate-button]", "wait": 3000 } },
         { "id": "c-pdf-ready-1440-light-en", "items": ["C10", "C13"], "path": "/itinerary/", "viewport": "1440x900", "colorScheme": "light", "lang": "en", "storage": { "sp-restaurants-itinerary": "{\"version\":1,\"items\":[{\"id\":\"evvai\",\"note\":\"Tasting menu.\"},{\"id\":\"dom\",\"note\":\"\"},{\"id\":\"fame-osteria\",\"note\":\"Counter seat.\"}],\"form\":{\"title\":\"Land of Drizzle, March\",\"name\":\"Marina Costa\",\"date\":\"2027-03-14\",\"lang\":\"en\"}}" }, "state": { "action": "click", "selector": "[data-generate-button]", "wait": 3000 } },
         { "id": "c-changelog-footer-1440-dark-en", "items": ["C15"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en", "state": { "action": "scroll", "selector": ".site-footer" } },

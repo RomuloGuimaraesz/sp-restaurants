@@ -18,7 +18,8 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
   Cenário: Chips filtrando por cozinha, preço e bairro
     Dado que abro a entrada em inglês ou português
     Quando abro os filtros
-    Então vejo três grupos de chips: cozinha com Modern, Creative, Italian e Japanese, preço com $$$ e $$$$, e bairro com Jardins, Pinheiros, Jardim Paulistano e Paraíso, com os nomes localizados em português
+    Então vejo três grupos de chips: cozinha com Modern, Creative, Italian e Japanese, preço com $$$ e $$$$, e bairro com Jardins, Pinheiros, Jardim Paulistano e Paraíso
+    E em português os chips de cozinha usam os nomes localizados dos dados (Moderna, Criativa, Italiana e Japonesa), o preço continua em símbolos e os bairros têm o mesmo nome nos dois idiomas
     E cada chip é um botão que indica se está pressionado
     E dentro de um grupo vale OU e entre grupos vale E, e um grupo sem chip marcado não filtra
     E os filtros só escondem cards: a ordem por estrelas, os carrosséis e o roteiro continuam como estão
@@ -53,6 +54,7 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
     Dado que há pelo menos um filtro ativo
     Quando observo as ações de limpar no painel, na barra de filtros ativos, no estado vazio ou na folha inferior
     Então "Clear filters" ou "Limpar filtros" aparece como texto sublinhado, sem caixa de botão
+    E no estado sem resultados o link usa o texto aprovado "Clear all" ou "Limpar todos"
     E o link só aparece quando há pelo menos um filtro ativo
     E ao ativá-lo todos os filtros são limpos, os endereços e os resultados são atualizados e o toast de filtros limpos aparece
     E sem filtros ativos o link não é exibido, conforme a RF-32
@@ -86,7 +88,7 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
     Então cada texto corresponde exatamente às chaves novas do copy deck no idioma da página
     E "Filters cleared" aparece em inglês e "Filtros limpos" em português
     E nenhum texto de exemplo do Figma substitui o copy deck
-    E as chaves redigidas para as frases que só existem nos frames ficam pendentes de aprovação
+    E as cinco chaves aprovadas para as frases que só existem nos frames — filters.showing, filters.showing.restaurants, filters.tag.remove.sr, filters.clearAll e toast.filtersCleared.body — são usadas no lugar dos textos de exemplo
     E nenhum botão, chip, etiqueta ou rótulo tem largura fixa e nenhum texto é cortado ou sobreposto entre 360 e 1920px, inclusive com acentos em português
 
   @R15 @R23 @R24 @R25 @R26 @R27 @R28 @R55 @R56 @C10
@@ -104,7 +106,7 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
   Cenário: Toast de filtros limpos com Desfazer
     Dado que tenho filtros ativos e limpo todos
     Quando o toast aparece
-    Então vejo um toast de informação com o título "Filters cleared" ou "Filtros limpos", a ação Desfazer e o botão de fechar
+    Então vejo um toast de informação com o título "Filters cleared" ou "Filtros limpos", o texto de apoio aprovado com o total de restaurantes, a ação Desfazer e o botão de fechar
     E o toast tem papel status, o foco não vai para ele e a região é educada
     E sem ação o toast some em 6 segundos, e o tempo pausa enquanto o ponteiro ou o foco estão sobre ele
     E ao ativar Desfazer os filtros anteriores voltam, o endereço é atualizado e o toast fecha
@@ -117,6 +119,7 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
     Então vejo um banner de aviso com o título e o texto do copy deck explicando que o roteiro não será salvo
     E o banner tem papel status, ícone de aviso, barra de tom e um botão de fechar com o rótulo do copy deck
     E o banner fica visível até ser fechado, e depois de fechado não volta na mesma aba
+    E na página de entrada, com o armazenamento bloqueado, o banner não aparece
     E o roteiro continua funcionando até fechar a aba, sem erro
 
   @R7 @R18 @R55 @R65 @R74 @C13
@@ -140,7 +143,7 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
   Cenário: Changelog da v2.1 no rodapé
     Dado que abro a página em inglês ou português
     Quando olho a linha de changelog no rodapé
-    Então ela mostra a entrada mais recente com a data aprovada e o texto "v2.1: filter by cuisine, price and neighborhood." ou "v2.1: filtre por cozinha, preço e bairro."
+    Então ela mostra a entrada mais recente com a data 2026-12-19 e o texto "v2.1: filter by cuisine, price and neighborhood." ou "v2.1: filtre por cozinha, preço e bairro."
     E as entradas anteriores, incluindo a v1.1 e a v2.0, continuam guardadas no arquivo de changelog
     E nenhuma assinatura da v1.0 aparece
 
@@ -174,7 +177,15 @@ Funcionalidade: Filtros e mensagens de sistema do SP Restaurants (v2.1)
     E a faixa do destaque fica na altura toda da expressão
     E o Desfazer da remoção do roteiro da v2.0 continua fora da Rodada E
     E o harness 0.4.0 está registrado e o snapshot cita a versão run-e
-    E a contradição do PRD na linha "Fora" sobre filtros fica registrada para decisão humana
+    E a linha "Fora" do PRD sobre filtros é tratada como desatualizada, valendo os novos requisitos de filtros
+
+  @R78 @R60 @C19
+  Cenário: Todos os assets passam na verificação com as limitações aceitas registradas
+    Dado que confiro o manifesto de assets e os arquivos de produção
+    Quando executo a verificação de assets do projeto
+    Então todos os arquivos listados passam sem falhas
+    E as 12 linhas com o tamanho mínimo ajustado ao arquivo atual continuam registradas como limitação aceita pelo humano
+    E essas 12 linhas aparecem na linha final de entrega como itens de decisão humana
 
   @R2 @R58 @C18
   Cenário: Textos de anotação e exemplos dos frames não aparecem na interface
