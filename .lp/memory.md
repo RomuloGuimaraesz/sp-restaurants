@@ -477,3 +477,23 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - note (method): no browser, server, scripts or new captures this round per the human limitation; defects verified by reviewer source reads, greps and own contrast math; the 1023.98px query, selector and media greps were run by the reviewer; the D2 screenshots are human-checked evidence the reviewer read, and the D2 finding is recorded as the human's observation: "at 800px the pt-BR title is one word per line and overflows the 89px header; at 900px it is a cramped 3-line column".
   - note (reviewer): archived the stale plain .lp/reviews/gate3-round1.md — verified byte-identical to .lp/reviews/v1.1/gate3-round1.md (cmp) — with git rm before writing this round's review (archive pattern #017/#019/#021); css-check not repeated: gate 2 round 1 ran it with a browser, 0 dropped, and no stylesheet changed since.
 - files: .lp/reviews/gate3-round1.md, .lp/screenshots/precheck/d2-800.png, .lp/screenshots/precheck/d2-900.png, .lp/memory.md
+
+### #024 · 2026-12-19T17:57:36Z · lp-build · implement · round 2
+- state: VISUAL_REJECTED → IMPLEMENTED
+- task: Fix round for gate 3 round 1 (VISUAL_REJECTED) — fix exactly D1 (light-theme itinerary highlight band), D2 (itinerary header 768–1023.98px) and D3 (uncached PDF load promises) in .lp/reviews/gate3-round1.md; nothing else
+- started: 2026-12-19T17:57:36Z · finished: 2026-12-19T17:59:42Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: f302ee3069bf27af93774dca26dc39cbe702cb35
+- result: 3 fixes implemented within the allowed ranges (styles.css:1385–1388 D1 light itinerary highlight full-height band; styles.css:2238–2241 D2 hide divider/title at ≤1023.98px; pdf-generator.js:23–56 D3 reset libsPromise/fontsPromise on rejection); no other item changed; build passed, 22/22 tests passed
+- decisions:
+  - accept (human decision D1, verbatim): "In the light theme, the itinerary header's highlighted phrase gets the red band at full height behind the whole phrase, text #EDEDED on #B02525 (5.72:1). The dark theme and the entry page stay as they are."
+  - accept (human decision D2, verbatim): "Between 768 and 1023.98px the itinerary header behaves like below 768px: hide the divider and the title; keep the brand mark, the back link and the counter."
+  - accept (human decision D3, verbatim): "A failed PDF generation must not stay cached: reset libsPromise and fontsPromise when they reject, so Try again really retries."
+  - note: scope kept to styles.css around 402–409/1381–1383 and the 767.98px block around 2234–2273, plus pdf-generator.js 23–52; the entry-page .hero__highlight rule and dark theme were left unchanged; no browser, screenshots or throwaway scripts.
+- commands:
+  - `node .agents/skills/lp-build/scripts/lp-state.mjs check` — exit 0, state VISUAL_REJECTED (#023), PRD/design hashes unchanged
+  - `npm run build` — passed — built en, pt-BR · entry, itinerary · 10 restaurants → site (byte-identical output)
+  - `npm test` — passed — 22/22 checks
+- files: site/assets/css/styles.css, site/assets/js/pdf-generator.js, .lp/handoff.md, .lp/memory.md
+

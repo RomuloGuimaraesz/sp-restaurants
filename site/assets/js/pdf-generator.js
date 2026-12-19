@@ -31,6 +31,9 @@ function loadLibraries() {
       const fontkit = window.fontkit;
       if (!PDFLib || !fontkit) throw new Error("PDF libraries did not initialise");
       return { PDFLib, fontkit };
+    }).catch((error) => {
+      libsPromise = null;
+      throw error;
     });
   }
   return libsPromise;
@@ -46,7 +49,10 @@ function loadFonts() {
         const buffer = await response.arrayBuffer();
         return [key, new Uint8Array(buffer)];
       }),
-    ).then((entries) => Object.fromEntries(entries));
+    ).then((entries) => Object.fromEntries(entries)).catch((error) => {
+      fontsPromise = null;
+      throw error;
+    });
   }
   return fontsPromise;
 }

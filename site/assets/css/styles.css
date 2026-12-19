@@ -1382,6 +1382,11 @@ sp-itinerary-counter {
   color: var(--color-on-media-primary);
 }
 
+[data-theme="light"] .itinerary-header .hero__highlight {
+  background-position: 0 0;
+  background-size: 100% 100%;
+}
+
 .itinerary-header__actions {
   display: flex;
   flex-direction: row-reverse;
@@ -2228,6 +2233,11 @@ sp-pdf-form {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 48px;
     padding: 0;
+  }
+
+  .brand-hero--compact .brand-divider,
+  .brand-hero--compact .itinerary-brand-title {
+    display: none;
   }
 }
 

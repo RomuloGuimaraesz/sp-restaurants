@@ -1,11 +1,11 @@
 # Handoff
 
-- built by: lp-build · round 1 (v2.0 implementation after CHECKLIST_APPROVED)
+- built by: lp-build · round 2 (fix round for VISUAL_REJECTED)
 - checklist approved in: .lp/reviews/gate1-round2.md (memory #019; CHECKLIST_APPROVED)
-- base commit: 68eb0cc878ba3587075203df8dd8f17a6aa93e2a (HEAD before this implementation)
+- base commit: f302ee3069bf27af93774dca26dc39cbe702cb35 (HEAD before this fix round; initial v2.0 implementation base 68eb0cc878ba3587075203df8dd8f17a6aa93e2a)
 - prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
 - design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
-- fixing: first implementation (PRD v2.0 + run-c/run-d snapshot; 66 checklist items: 20 kept, 28 changed, 18 new)
+- fixing: .lp/reviews/gate3-round1.md — D1, D2 and D3 only (first implementation was round 1, PRD v2.0 + run-c/run-d snapshot, 66 checklist items)
 
 ## Items
 
@@ -80,7 +80,11 @@
 
 ## Fixes for the last review
 
-First implementation for v2.0; no prior gate 2/gate 3 review in this cycle. No source defects from gate 1 round 2 (APPROVED) to fix.
+Fix round for `.lp/reviews/gate3-round1.md` (VISUAL_REJECTED → IMPLEMENTED, memory #024). D1, D2 and D3 only; no other checklist item was changed. No browser, screenshots or throwaway scripts were used.
+
+- **D1 · C12, C28, C46, C51, C64 — fixed.** `site/assets/css/styles.css:1385–1388`: added `[data-theme="light"] .itinerary-header .hero__highlight { background-position: 0 0; background-size: 100% 100%; }`, giving the highlighted phrase in the light-theme itinerary header the full-height red `--color-accent` (`#B02525`) band behind the existing `--color-on-media-primary` (`#EDEDED`) text. The dark theme and the entry-page `.hero__highlight` rule at `site/assets/css/styles.css:402–409` are untouched.
+- **D2 · C27, C46, C51, C64 — fixed.** `site/assets/css/styles.css:2231–2242` (the `@media (max-width: 1023.98px)` block adjacent to the 767.98px block): added `.brand-hero--compact .brand-divider, .brand-hero--compact .itinerary-brand-title { display: none; }`, so between 768 and 1023.98px the itinerary header hides the divider and the title and keeps the brand mark, back link and counter. The ≤767.98px mobile rules are unchanged.
+- **D3 · C43, C56, C66 — fixed.** `site/assets/js/pdf-generator.js:23–56`: `loadLibraries()` and `loadFonts()` now clear their cached promise on rejection (`.catch((error) => { libsPromise = null; throw error; })` and `fontsPromise = null`), so a failed library or font load is not cached and "Try again" re-attempts the loads.
 
 ## Decisions to absorb in the next PRD version
 
@@ -120,6 +124,9 @@ First implementation for v2.0; no prior gate 2/gate 3 review in this cycle. No s
 | `node .agents/skills/lp-build/scripts/lp-assets.mjs check` | passed — 31 files listed, all listed assets pass (after human #020 manifest minima/acceptance update) |
 | `npm run build` (`node scripts/build.mjs`) | passed — built en, pt-BR · entry, itinerary · 10 restaurants → site |
 | `npm test` (`node scripts/validate.mjs`) | passed — 22/22 checks incl. dataset, changelog, copy keys, contrast, media, fonts, CSS tokens/focus/blur/shadow, JS architecture, four pages HTML/metadata, data/llms, rebuild determinism, mutation, fallback, node PDF EN/PT generation (A4, ≤300 KB, metadata, text order/footer, pagination) and local HTTP 200 sweep |
+| `node .agents/skills/lp-build/scripts/lp-state.mjs check` (round 2 fix) | exit 0 — state `VISUAL_REJECTED` (last entry #023), PRD/design hashes unchanged, lock held by lp-build |
+| `npm run build` (round 2 fix) | passed — built en, pt-BR · entry, itinerary · 10 restaurants → site (output byte-identical) |
+| `npm test` (round 2 fix) | passed — 22/22 checks |
 | `node --check` on build/validate/all site JS modules | passed (also covered by JS architecture check) |
 
 ## Files changed
@@ -137,8 +144,8 @@ First implementation for v2.0; no prior gate 2/gate 3 review in this cycle. No s
 | `site/assets/js/components.js` | New Light-DOM custom elements `sp-itinerary-toggle`, `sp-itinerary-counter`, `sp-itinerary-list`, `sp-itinerary-row`, `sp-pdf-form`; rows, drag/move/remove+undo, validation, generation states | yes — C25, C49–C64 |
 | `site/assets/js/main.js` | Converted to module/entry orchestrator: theme, language routing, video, scroll-spy, touch, carousels, live announcements, router apply/metadata/focus | yes — C4–C7, C15, C21–C36, C44, C62 |
 | `site/assets/js/router.js` | New single routing layer: Navigation API with History API fallback, same-document swap, View Transitions, external/download guards | yes — C44, C62 |
-| `site/assets/js/pdf-generator.js` | New lazy PDF module: dynamic vendor/font loading, A4 typographic template, pagination, metadata, localized content | yes — C57–C60 |
-| `site/assets/css/styles.css` | Round D tokens (danger/component/print/light), toggle/counter/itinerary/PDF panel/row/button/error/focus states, responsive/mobile/light layouts, reduced-motion spinner | yes — C12, C13, C27, C29, C30, C35, C36, C49–C64 |
+| `site/assets/js/pdf-generator.js` | New lazy PDF module: dynamic vendor/font loading, A4 typographic template, pagination, metadata, localized content; round 2 fix D3 resets `libsPromise`/`fontsPromise` on rejection at lines 23–56 | yes — C43, C56, C57–C60, C66 |
+| `site/assets/css/styles.css` | Round D tokens (danger/component/print/light), toggle/counter/itinerary/PDF panel/row/button/error/focus states, responsive/mobile/light layouts, reduced-motion spinner; round 2 fix D1 light itinerary highlight full-height band at lines 1385–1388 and D2 hide divider/title at 768–1023.98px at lines 2238–2241 | yes — C12, C13, C27, C28, C29, C30, C35, C36, C46, C49–C64 |
 | `site/assets/fonts/pdf/figtree-500.ttf` | Human-supplied Figtree Medium TTF for PDF labels (Conflict 11 / #017); now tracked/committed | yes — C11, C57, C58, C65 |
 | `site/index.html`, `site/pt/index.html` | Regenerated entry pages with toggle/counter hosts, updated metadata/changelog/copy | yes — entry items |
 | `site/itinerary/index.html`, `site/pt/itinerary/index.html` | New generated itinerary/PDF screens and static Light-DOM form | yes — C51–C58, C64 |
