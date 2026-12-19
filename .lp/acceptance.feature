@@ -4,8 +4,8 @@
 
 Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
 
-  @R2 @R6 @R21 @R22 @R35 @R99 @R102 @R114 @R115 @R116 @R118 @R119 @R120 @R121
-  @R123 @R124 @R125 @R126 @R127 @R128 @R129 @R130 @R131 @R133 @R185 @R186 @C1 @C2
+  @R2 @R6 @R21 @R22 @R99 @R102 @R110 @R114 @R115 @R116 @R118 @R119 @R120 @R121
+  @R123 @R124 @R125 @R126 @R127 @R128 @R129 @R130 @R131 @R133 @R185 @C1 @C2
   @C3 @C9 @C10 @C47
   Cenário: Primeira tela em inglês no desktop
     Dado que abro a página em inglês em uma tela 1440x900
@@ -51,7 +51,7 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     E o cabeçalho tem 328px de altura com a navegação de 49px na base
     E o fundo do cabeçalho não atrapalha a leitura da marca nem do título
 
-  @R12 @R13 @R14 @R15 @R16 @R18 @R33 @R48 @R49 @R91 @R136 @R193 @R194 @R281
+  @R12 @R13 @R14 @R15 @R16 @R18 @R33 @R48 @R49 @R91 @R136 @R194
   @C4 @C43
   Cenário: Vídeo de garoa com quadro estático e fallback
     Dado que abro a página de entrada em uma conexão móvel
@@ -62,7 +62,7 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     E um leitor de tela anuncia o vídeo como "Drizzle effect background video" em inglês ou "Vídeo de efeito de garoa" em português
     E o logotipo e o título continuam legíveis sobre o vídeo
 
-  @R36 @R82 @R139 @R195 @R282 @C5
+  @R33 @R82 @R139 @R195 @R244 @R283 @C5
   Cenário: Botão de pausa do vídeo
     Dado que estou na página de entrada em 1440x900 ou 390x844
     Quando chego ao botão de pausa no canto inferior direito da área do vídeo, acima da navegação de estrelas e sem cobri-la
@@ -72,7 +72,7 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     E ele é o segundo ponto da ordem de tabulação, depois do link de pulo
     E com preferência por menos movimento ou economia de dados ele não é exibido
 
-  @R20 @R23 @R106 @R141 @R142 @C6 @C7
+  @R23 @R118 @R138 @R141 @R142 @C6 @C7
   Cenário: Navegação fixa por nível e estados das abas
     Dado que percorro a página de entrada em inglês ou português
     Quando rolo a página e passo o ponteiro, seleciono e foco com o teclado cada aba de nível
@@ -159,6 +159,7 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     E cada opção é um botão próprio, sem pontos visíveis, com a opção atual em negrito sublinhado, as inativas em text-secondary, hover em 150ms, foco de 2px em #6677CC com brilho uniforme e área de ao menos 24x24px, sem bandeiras
     E o aviso corresponde ao copy deck nos dois idiomas e quebra em duas linhas no desktop e três no celular
     E o changelog mostra a entrada mais recente de content/changelog.json, incluindo a entrada v2.0 de 2026-12-19 nos dois idiomas, no formato "Change log: {entry}", sem a assinatura da v1.0
+    E a data 2026-12-19 é a data final da entrada v2.0 e a entrada v1.1 permanece no arquivo como entrada anterior
 
   @R16 @R17 @R21 @R27 @R51 @R62 @R77 @R78 @R79 @R81 @R83 @R152 @R153 @R196
   @C8 @C32 @C33 @C34 @C37
@@ -201,6 +202,7 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     E só a primeira foto visível carrega com prioridade, as demais são preguiçosas com dimensões reservadas, as fotos usam AVIF ou WebP com srcset sem versões maiores que o original, e o vídeo não é o LCP
     E o PDF com 10 restaurantes fica pronto em até 3s depois do clique e baixa nas duas últimas versões de Chrome, Edge, Firefox, Safari e iOS Safari 17 ou superior
     E a página funciona de 360 a 1920px sem estouro horizontal, é feita em HTML, CSS e JS sem framework, e sem JavaScript o conteúdo continua legível e navegável com os controles do roteiro ocultos
+    E em gate 2 só a parte legível no código de C44, C61, C25 e C59 é verificada; as provas em navegadores reais, o comportamento renderizado sem JavaScript e a captura de rede ficam fora do pipeline e são listadas como não verificadas no status final (decisão humana da memória #017)
 
   @R56 @R93 @R94 @R95 @R96 @R97 @C45
   Cenário: Marca, direitos e escopo dentro e fora
@@ -239,7 +241,8 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     Então o endereço é /itinerary/ em inglês ou /pt/itinerary/ em português, o documento tem o lang correto e a tela tem um h1 próprio, um h2 para a lista e um h2 para o PDF
     E vejo o link de volta para a seleção, o mesmo rodapé, idioma e tema, e o layout de 1312px com lista de 768px, intervalo de 48px e painel de PDF de 400px à direita, com painel de superfície escura, borda de 1px e 32px de recuo
     E abaixo de 1024px a tela vira uma coluna, lista e depois painel, e o tema claro e o português funcionam sem corte
-    E o cabeçalho, o título principal e o botão de volta seguem a decisão humana registrada para os conflitos entre RF-20/RD-02 e os frames d-02/d-03/d-04
+    E o cabeçalho é o compacto de 89px só com a marca, link de volta e contador, sem vídeo nem navegação de níveis, e o título principal é "Seu roteiro" ou "Your itinerary" em Ubuntu Bold 32px, com o título de 24px como h2 da lista e o título de 20px do cabeçalho apenas visual (decisões humanas dos conflitos 1 e 2)
+    E o título da lista mostra a contagem de restaurantes, o botão de voltar usa "Back to the selection" ou "Voltar para a seleção", e abaixo de 1024px a tela vira uma coluna com o painel do PDF em largura total e o cabeçalho compacto também no celular (confirmação humana da combinação mobile/claro)
 
   @R40 @R41 @R86 @R119 @R149 @R170 @C52 @C53
   Cenário: Linhas do roteiro, reordenação, remoção, notas e persistência
@@ -255,7 +258,7 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
   Cenário: Estado vazio do roteiro
     Dado que removo todos os restaurantes do roteiro e abro a tela do roteiro
     Quando observo a lista e o painel do PDF
-    Então a lista mostra o estado vazio de d-03 com caixa tracejada, ícone de mais, título e texto do copy deck e link de volta para a seleção
+    Então a lista mostra o estado vazio de d-03 com caixa tracejada, ícone de mais, título e texto do copy deck, e o botão "Browse the selection" ou "Explorar a seleção" (chave draftada itinerary.empty.browse) para a seleção, além do link de volta no cabeçalho
     E o contador mostra 0 no estado vazio, o resumo de arquivo não tem arquivo e o botão Gerar PDF fica desativado com o motivo visível associado por aria-describedby
     E não há linhas de restaurante nem geração habilitada
 
@@ -264,10 +267,11 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     Dado que preencho o formulário do PDF na tela do roteiro
     Quando envio com título vazio e data inválida, corrijo os campos e gero o PDF
     Então a validação ocorre ao enviar e ao sair de um campo já enviado uma vez, e os campos exigem título obrigatório até 60 caracteres, nome opcional até 60, data de hoje ou futura e idioma English ou Português com padrão igual ao idioma da página
-    E com erro, um resumo no topo com links para cada campo recebe o foco, cada campo inválido tem aria-invalid, borda e mensagem na cor danger com ícone e sugestão de correção, e os valores digitados permanecem
+    E com erro, um resumo no topo no estilo do banner de d-04, com o título do copy deck, o detalhe "Fix them and generate again." ou "Corrija e gere novamente." e um link para cada campo inválido recebe o foco, cada campo inválido tem aria-invalid, borda e mensagem na cor danger com ícone e sugestão de correção, e os valores digitados permanecem
     E durante a geração o botão fica desativado com indicador de progresso, aria-busy e texto anunciado; ao finalizar com sucesso, o foco vai para o link "Baixar PDF" com o nome de arquivo do copy deck
-    E em caso de erro aparece a mensagem, o botão "Tentar de novo", a alternativa de imprimir pelo navegador e os valores são preservados; se o navegador bloquear o download, o link continua disponível
-    E as mudanças de estado são anunciadas por região aria-live e o painel segue o layout de 400px, 32px de recuo e 24px de intervalo de d-05
+    E no estado pronto, além do link "Baixar PDF", aparece o botão secundário "Edit details" ou "Editar detalhes" (chave draftada)
+    E em caso de erro aparece a mensagem, o texto de apoio "Nothing you entered was lost. Try again, or use your browser's Print and choose Save as PDF." ou a proposta em português, o botão "Tentar de novo", a ação secundária visível "Imprimir pelo navegador" ou "Print instead" e os valores são preservados; se o navegador bloquear o download, o link continua disponível
+    E as mudanças de estado são anunciadas por região aria-live, o painel segue o layout de 400px, 32px de recuo e 24px de intervalo de d-05 e os rótulos dos botões usam Figtree Medium 14px
 
   @R45 @R87 @R140 @R169 @R181 @R242 @R261 @R264 @R269 @C57 @C58
   Cenário: PDF A4 tipográfico, conteúdo, ordem e visual
@@ -276,7 +280,8 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
     Então o PDF tem páginas A4 retrato, texto selecionável, sem fotos, com título, nome quando houver, data da visita e cada restaurante na ordem escolhida com nome, estrelas por extenso, cozinha, endereço, site e nota
     E campos nulos são omitidos, o texto está no idioma escolhido no formulário, as fontes Ubuntu e Figtree estão incorporadas e um restaurante nunca é dividido entre duas páginas
     E cada página tem rodapé com aviso de não afiliação, edição do Guia, data de conferência dos dados e "page {page} of {pages}" no idioma do PDF
-    E o desenho segue a paleta de impressão #171717, #4D4D4D, #B02525 sobre branco, cabeçalho corrido, bloco de título com destaque, linhas, índice, coluna de nota e rodapé de d-06, com a decisão humana sobre margens, fonte Medium e textos do copy deck aplicada
+    E o desenho segue a paleta de impressão #171717, #4D4D4D, #B02525 sobre branco, cabeçalho corrido, bloco de título com destaque, linhas, índice, coluna de nota e rodapé de d-06, com margens de 20mm, fontes TTF incluindo figtree-500.ttf para o peso Medium, pdf.by no espaço do eyebrow, pdf.visit abaixo do bloco de título, meta do cabeçalho com o título do roteiro e a data no formato longo do idioma, texto inicial pela chave draftada pdf.standfirst, rótulo NOTE e destaque vermelho só sob a expressão literal
+    E cada página contém restaurantes inteiros, nunca divididos entre duas páginas
 
   @R46 @R47 @R48 @R50 @R54 @C59 @C60
   Cenário: Biblioteca de PDF local, carregamento sob demanda, tamanho e metadados
@@ -299,17 +304,17 @@ Funcionalidade: Curadoria SP Restaurants com roteiro pessoal em PDF
   Cenário: Estados visuais dos novos componentes
     Dado que comparo os controles da entrada e do roteiro com d-components em 1440x900
     Quando passo o ponteiro, foco, desativo, carrego e arrasto os componentes
-    Então os nove ícones são SVG inline em grade de 24px com traço de 1,5px e os botões têm 44px de altura, 20px de recuo horizontal, 8px de intervalo, cantos retos e rótulo Figtree Medium
-    E o botão primário usa #EDEDED com texto preto, hover #CCCCCC, foco de 2px em #6677CC com brilho, desativado com 40% de opacidade e estado de carregamento com indicador de 24px
+    Então os nove ícones são SVG inline em grade de 24px com traço de 1,5px e os botões têm 44px de altura, 20px de recuo horizontal, 8px de intervalo, cantos retos e rótulo Figtree Medium 14px (decisão humana do conflito 3)
+    E o botão primário usa #EDEDED com texto preto, hover #CCCCCC, foco de 2px em #6677CC com o brilho uniforme em box-shadow de 8px de desfoque, 4px de espalhamento e 25% de opacidade, desativado com 40% de opacidade e estado de carregamento com indicador de 24px
     E o botão secundário é transparente com borda #FFFFFF24, texto primário, hover com fundo #FFFFFF0A e borda #FFFFFF52, foco e desativado conforme o componente
-    E botão de adicionar, contador, campo de texto, seletor de idioma e linha do roteiro usam os estados, cores, medidas e o estado dragging definidos em d-components, sem larguras fixas em rótulos e respeitando a decisão humana sobre os brilhos de foco e a sombra de arrastar
+    E botão de adicionar, contador, campo de texto, seletor de idioma e linha do roteiro usam os estados, cores, medidas e o estado dragging definidos em d-components, sem larguras fixas em rótulos, com o brilho uniforme de foco em box-shadow, contornos por elemento e a sombra de arrastar 0 16px 16px #00000099 permitida como terceira exceção (decisões humanas dos conflitos 4 e 5)
 
   @R6 @R100 @R102 @R103 @R133 @R274 @C46 @C64
   Cenário: Combinações não desenhadas: claro, mobile, português e larguras extremas
     Dado que abro a página de entrada e a tela do roteiro em combinações sem frame, incluindo 390x844 claro em português, 1440x900 claro em inglês, 360x800 e 1920x1080
     Quando comparo com os tokens claros de page-desktop-light, com RD-07 e com o copy deck
     Então o tema claro usa os tokens claros em mobile e nas duas telas do roteiro, incluindo linhas, painel, campos e danger claro #B02525
-    E a tela do roteiro em uma coluna abaixo de 1024px mostra lista e depois painel, com margens crescendo de 16 a 64px e os mesmos conteúdos e controles operáveis
+    E a tela do roteiro usa o cabeçalho compacto só com a marca no celular e, abaixo de 1024px, uma coluna com a lista e depois o painel do PDF em largura total, com margens crescendo de 16 a 64px e os mesmos conteúdos e controles operáveis
     E todas as combinações de tema e idioma na entrada e no roteiro mantêm cópia correta, hierarquia, foco visível e legibilidade sem corte nem estouro
 
   @R11 @R172 @R173 @R174 @R175 @R176 @R177 @R178 @R179 @R180 @R181 @R278 @R295 @C65

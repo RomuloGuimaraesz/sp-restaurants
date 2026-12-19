@@ -364,3 +364,29 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - reject: round-1 v2.0 checklist — encoded-decision gaps, C44/C61 method honesty, wrong origin cites and missing drafted keys/asset rows; a round-2 draft is required (see review file "What a round-2 draft must contain").
   - note (reviewer): archived the seven v1.1 review files under .lp/reviews/v1.1/ (recovered byte-identical from git HEAD) before this run's gate1-round1.md took the plain path, because the v2.0 cycle restarts round numbering; also noted two non-blocking state-check warnings on v1.1 history (#013 re-check labelling, v1.1 Outcome status-line wording) — uneditable under append-only memory.
 - files: .lp/reviews/gate1-round1.md, .lp/reviews/v1.1/ (7 archived files), .lp/memory.md
+
+### #018 · 2026-12-19T07:57:54Z · lp-build · checklist · round 2
+- state: CHECKLIST_REJECTED → CHECKLIST_DRAFTED
+- task: Address gate 1 round 1 review and redraft the PRD v2.0 checklist, scenarios and assets manifest for the 11-frame run-c/run-d snapshot
+- started: 2026-12-19T07:57:54Z · finished: 2026-12-19T08:05:04Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: n/a
+- result: 296 requirements, 54 design facts, 2 defaults, 66 checklist items (20 kept, 28 changed, 18 new), 32 scenarios, 19 drafted copy keys, assets manifest 29 files (current files: 14 pass, 15 fail: 12 below minima + figtree-500.ttf and pdf-lib files not yet supplied)
+- decisions:
+  - fix (review issue 1 — decisions not encoded): encoded all 14 conflict resolutions and 6 open-question answers verbatim from memory #017 in C12/C28/C31/C36/C44/C49/C51/C52/C54/C55/C56/C57/C58/C61/C63/C64/C65; removed every pending wording and rewrote Conflicts/Open questions with resolutions recorded as answered.
+  - fix (review issue 2 — method honesty): annotated C44/C61/C25/C59 with the explicit gate-2 code-readable scope and the out-of-pipeline clauses (human decision carrying #005 to v2.0) listed as not-verified items in the final delivery status line.
+  - fix (review issue 3 — origin citations): C2 → R22/R110/R185/F7/F8; C4 → R33/R49/R91/R136/R194/F4; C5 → R33/R82/R139/R195/R244/R283; C7 → R118/R138/R142/F10/F24; C38 → R1/R183/F28/F43/F53; scenario tags re-synced for all five (no phantom refs, all 296 R and 66 C still tagged).
+  - fix (review issue 4 — conflict-13 keys): added the Drafted copy keys (extended deck) table with 19 new keys (en verbatim from the frames, pt-BR proposals) plus existing-deck-key mappings; C27/C38 cite the extended deck; C27 matrix extended to d-03/d-04/d-05/d-06 frames.
+  - fix (review issue 5 — assets follow-through): .lp/assets.md updated — all 10 photos minimum 2624×656 (human follow-up "All 10 at big-card size"), fonts/pdf/figtree-500.ttf + licence row, builder rows for pdf-lib + MIT licence text, OG location confirmed site/assets/images/og.jpg; C65 updated to no accepted exceptions.
+  - fix (draft requirement 1): all pending "gate 1 must decide"/"conflict listed" wording removed and every affected C row pins the human answer (C28 dark current, C36 uniform glow + per-element outlines, C49 top-left, C51 compact 89px header + 32px h1, C55 links in banner, C56 visible Print secondary action, C57/C58 20mm margins + frame slots + figtree-500.ttf, C63 14px buttons + glow + dragging shadow, C64 mobile/light confirmation, C65 minima, C31/C66 changelog).
+  - fix (draft requirement 2): C44/C61/C25/C59 carve-out annotations match the human's "Carry the #005 out-of-pipeline decision".
+  - fix (draft requirement 3): origin citations and scenario tags corrected as listed; acceptance.feature scenarios updated for C51/C54/C55/C56/C57/C58/C63/C64/C31 and add the gate-2 carve-out note.
+  - fix (draft requirement 4): extended deck drafted; C27/C38 cite the table; noted itinerary.brand.title (compact header title string present in d-02/d-03/d-04 with no deck key) as an additional drafted key.
+  - fix (draft requirement 5): assets rows updated; C65 criterion asserts all 10 photos at 2624×656, figtree-500.ttf and the builder PDF library/licence rows.
+  - fix (draft requirement 6): F8/F35/F37/F49/F50 state "measured from frame/node" for values not present in the cited design.md lines; design.md untouched (hash preserved).
+  - fix (draft requirement 7): C31 and C66 pin 2026-12-19 as final v2.0 changelog date and the v1.1 entry retained in content/changelog.json.
+  - note (coverage gaps): PRD process lines 79/477/479 have no build requirement and no new R was added; the round-d-flow annotation-exclusion rule is cited from design.md line 12 in C38 (no F id, hash-locked design.md); favicon remains absent because the PRD requires none.
+  - add: open question for round-2 human approval of the 19 drafted keys and their pt-BR proposals, with two frame-text edge notes flagged for confirmation: pdf.panel.hint literal "One A4 page" vs multi-page long itineraries, and pdf.standfirst literal "Three restaurants" vs variable count.
+  - accept: snapshot confirmation answered "Yes, they match run-d" recorded in Open questions; design.md line 8 left unchanged because the snapshot hash is locked.
+- files: .lp/checklist.md, .lp/acceptance.feature, .lp/assets.md, .lp/memory.md
