@@ -222,3 +222,19 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
 - decisions:
   - accept (human, visual review, verbatim): "Yes, run gate 3 (Recommended)" — 33 PENDING_VISUAL items; 107 declared capture checks across the 8 unique viewport×theme×language combinations, plus state shots (hover/focus/open/reduced-motion/touch), an accessibility scan (C37) and runtime LCP/CLS/INP (C43).
 - files: .lp/memory.md
+
+### #011 · 2026-12-19T03:59:10Z · lp-review · gate3 · round 1
+- state: VISUAL_REQUESTED → VISUAL_REJECTED
+- task: Gate 3 visual review of the rendered page against docs/prd.md and the run-c snapshot; 33 PENDING_VISUAL items; 8 declared capture combinations; axe scan (C37) and runtime metrics (C43)
+- started: 2026-12-19T03:59:10Z · finished: 2026-12-19T04:45:32Z
+- prd: docs/prd.md · sha256 00fd37b402e4f8f57d24e734f9fcae2be3a37ce0abfb5b2ab0009a26ea64d5f7
+- design: .lp/figma/design.md · sha256 a28ec21e173f231801a79e659c95a94ce2b88f0ae3346f5ffef0516e11efbe36
+- base commit: cba44c30632102d52006ba96e9550c10cca7a212
+- result: REJECTED — gate 3 round 1 → VISUAL_REJECTED (protocol §8, not round 2). 45 captures in .lp/screenshots/gate3-round1/; 29 of 33 visual items VERIFIED with measured evidence; 4 FAILED: C3 (mobile brand-hero: .brand-mark flex-basis 188px becomes height in column layout → mark 188×188 vs F5 188×56, brand-hero 334px vs 200px, H1 y286–334 overlaps sticky nav y295 in all four 390x844 combos), C36 (focus glow `filter: drop-shadow(0 0 8px 4px …)` is invalid CSS — drop-shadow has no spread — computed filter:none, CSS.supports false; outlines render correctly), C46 (mobile half, via C3), C27 (overlap clause only, via C3). C37 axe 4.10.2: 0 critical/serious at the 4 declared combos (1 moderate landmark-unique ×2). C43 measured 390x844 @150ms/1.6Mbps: LCP 216ms element=IMG.hero__poster (video not LCP), CLS 0.0, INP 56ms. Full table in .lp/reviews/gate3-round1.md.
+- decisions:
+  - reject: C3 — mobile mark/header geometry contradicts F5 and C3's "header media does not obscure logo or H1"; fix is `flex: 0 0 auto` on .brand-mark in the max-width:767.98px block; re-capture the four mobile combos after.
+  - reject: C36 — the human-pinned Conflict-2 glow never renders because spread is invalid in CSS filter drop-shadow(); suggest `box-shadow: 0 0 8px 4px #6677CC40` (spread-capable; CSS.supports confirmed true).
+  - accept (measured): 29 items VERIFIED with reviewer-found evidence (file:line + screenshots + computed values); light-theme measure-styles contrast "failures" are the script's sibling-image blind spot — judged from captures instead and recorded in the review's honesty section.
+  - note (method): headless Chrome 151 reports hover:none/pointer:none; desktop hover/focus states were re-verified on a second instance with --blink-settings pinning hover=hover/pointer=fine; mobile states via touch emulation; C22 mutation built in a /tmp copy, never in the project tree; Save-Data verified by emulating navigator.connection.saveData.
+  - note (carried): C44 cross-browser/360–1920 edges and no-JS clauses remain out-of-pipeline per human #005; overflow sweep passed 360–1920 in Chrome only; C41 live Pages URL still a CI-time check; minor non-blocking: 1440-with-scrollbar margins 56.5/peek ≈55 vs frame 64/48 (scrollbar artifact; mobile exact), axe moderate landmark-unique ×2.
+- files: .lp/reviews/gate3-round1.md, .lp/screenshots/gate3-round1/ (45 files), .lp/memory.md
