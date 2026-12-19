@@ -2,7 +2,7 @@
 
 Shared contract between `lp-build` and `lp-review`. Both skills follow it exactly. If anything in a SKILL.md seems to contradict this file, this file wins.
 
-Protocol version: 0.3.0
+Protocol version: 0.4.0
 
 ## 0. Requirements
 
@@ -10,6 +10,7 @@ Protocol version: 0.3.0
 - **The PRD is a file inside the repository** (for example `docs/prd.md`), so its hash can be checked.
 - **One skill runs at a time** on a project. Sessions take turns; they never overlap (see section 10).
 - **A Figma design is optional.** If there is one, lp-build reads it once and saves a snapshot in `.lp/figma/` (section 3). From then on the snapshot is the design; nobody reads the live file again during the run.
+- **Each skill runs only in its own agent, with a step budget.** `lp-build` runs in the `lp-builder` agent and `lp-review` in `lp-reviewer`, as the README configures them: each agent has a role line at the start of its system prompt (`You are the builder.` / `You are the independent reviewer.`), a `steps` limit that the agent platform enforces, and permission to load only its own skill. Built-in agents may load neither.
 - **The setup passes the pre-run check.** Before the first session, the human runs `node .agents/skills/lp-build/scripts/lp-preflight.mjs` from the project root. It reads git, the PRD, the agent configuration, the prices and the skill copies, changes nothing, and prints the fix for each failure. Start only when it exits 0.
 
 ## 1. Roles
@@ -34,6 +35,7 @@ Created in the project root on first run.
 ├── checklist.md           requirements (R), design facts (F), defaults (D) and checklist items (C)
 ├── handoff.md             what lp-build claims it did, with evidence pointers
 ├── assets.md              production assets the page needs: path, kind, who supplies it, limits (section 3)
+├── capture-plan.json      the gate 3 captures, in batches, written with the checklist (section 5)
 ├── figma/                 only with a Figma design (section 3)
 │   ├── design.md          the snapshot: version, frames, tokens per theme
 │   └── frames/            one PNG per frame
@@ -42,11 +44,13 @@ Created in the project root on first run.
 │   ├── gate2-round1.md
 │   └── gate3-round1.md
 ├── screenshots/
-│   └── gate3-round1/
+│   └── gate3-round1/      the captures and lp-capture's report for each batch
 └── runs/                  measured reports, written by the script in section 11
 ```
 
 Commit `.lp/` with the project, except `LOCK`: add `.lp/LOCK` to `.gitignore`. Commit at the end of every step, so each step is one commit and the history matches the memory log.
+
+When a new PRD version starts (`INTAKE` after `DELIVERED`), lp-build moves the review files and screenshot folders of the previous version into a folder named after it (`.lp/reviews/v1.1/`, `.lp/screenshots/v1.1/`), in the commit of its `INTAKE` entry, so the new rounds don't overwrite them. lp-review never moves files.
 
 ## 3. Sources of truth
 
@@ -80,8 +84,8 @@ Photos, video, icons and fonts are not taken from Figma: the files stored in a d
 - **lp-build drafts `.lp/assets.md`** in Stage A from `assets/assets.md`: one row per file the page needs, including the ones that aren't on the canvas (Open Graph image, favicon). Each row has a path, a kind, who supplies it and its limits. The minimum size comes from the layout, per slot and in both axes: the largest box the file fills at any breakpoint, times 2 for high-density screens, with `object-fit: cover` in mind (a square photo in a 4:1 card needs the card's width; the same photo in a near-square mobile card needs its height).
 - **Gate 1 confirms it with the human** and records the answers, like any open question.
 - **The human commits the files** before the implementation session.
-- **`lp-assets.mjs check`** reads the manifest and the files: each listed file exists, its real type matches its kind, images meet their minimum size, files stay under their maximum bytes, videos have no audio when the row says so, SVGs have a `viewBox` and no scripts, embedded images or `foreignObject`, and fonts sit next to a licence file. lp-build runs it before implementing and stops if it fails; lp-review runs it again at gate 2.
-- A human may accept a file below its limits. The decision goes in memory, and the row says so in its notes.
+- **`lp-assets.mjs check`** reads the manifest and the files: each listed file exists, its real type matches its kind, images meet their minimum size, files stay under their maximum bytes, videos have no audio when the row says so, SVGs have a `viewBox` and no scripts, embedded images or `foreignObject`, and fonts sit next to a licence file. Before implementing, lp-build runs it with `--supplier human` and stops if it fails: the rows it supplies itself (third-party code, for example) don't exist yet. lp-review runs the full check at gate 2.
+- A human may accept a file below its limits. The decision goes in memory, and the row's notes say `accepted below limits (#NNN)` with that entry: the check then warns instead of failing.
 
 ## 4. IDs
 
@@ -105,6 +109,8 @@ Every checklist item declares how it will be verified:
 | `both` | Set in code, must be confirmed on screen | Theme switching, sticky nav behavior, active states |
 
 Visual and `both` items also declare their **capture matrix**: which viewports (`1440x900`, `390x844`), themes (`light`, `dark`) and languages (`en`, `pt-BR`) matter. Do not default to all 8 combinations; pick what the item needs.
+
+lp-build turns these matrices into `.lp/capture-plan.json` (from `assets/capture-plan.json`) in Stage A: one capture per combination an item needs, each with its viewport, color scheme, language, path and, for a state, the action and selector (`hover`, `focus`, `click`, `scroll`). Captures go in **batches of at most 12**, so one gate 3 session can judge a batch. `lp-capture.mjs validate` checks the plan against the checklist: every `visual` and `both` item has a capture. Gate 1 approves the plan with the checklist; a change after approval goes back through gate 1, like the checklist.
 
 With a design snapshot, a combination that has a frame is compared against that frame. A combination with no frame (for example a light theme defined only by tokens) is compared against the tokens in `design.md`, and the review says so: "verified against tokens, no frame".
 
@@ -130,6 +136,7 @@ There is no stored "current state" to overwrite. **The current state is the `to`
 
 Both skills do these steps, in this order, before any other work:
 
+0. **Check your role.** Your system prompt starts with `You are the builder.` (lp-build) or `You are the independent reviewer.` (lp-review). If it doesn't, stop before taking the lock: tell the human to start the session in the right agent (section 0).
 1. **Record the start time:** `date -u +%Y-%m-%dT%H:%M:%SZ`.
 2. **Check requirements** (section 0). If git is missing, stop.
 3. **Take the lock** (section 10). If another run holds it, stop.
@@ -137,7 +144,7 @@ Both skills do these steps, in this order, before any other work:
    - `0`: continue from the state it prints. It also lists the transitions allowed next.
    - `1`: the memory breaks the protocol. Append an entry to `ESCALATED` with the reasons it printed, release the lock and stop.
    - `2`: the PRD or the design snapshot changed since the last entry. Append an entry to `INTAKE` with the old and new hashes. lp-review then releases the lock and stops. lp-build continues with Stage A in the same run, a second entry with the same `started` time: a new PRD version after `DELIVERED` starts this way. This happens at every gate, not only gate 1.
-   - `4`: stop and show the human what it printed (for example, uncommitted memory left by a run that didn't finish). Append nothing.
+   - `4`: stop and show the human what it printed: uncommitted changes anywhere in `.lp/`, left by a run that didn't finish (section 10, "A run that died"), or skills that changed since the run recorded them. Append nothing.
    - `3`, or the script can't run: say so to the human and stop.
 
 ## 8. Gates, rounds and sessions
@@ -150,9 +157,13 @@ Both skills do these steps, in this order, before any other work:
 
 **At most 2 rounds per gate.** If a gate rejects in round 2, the state becomes `ESCALATED` and both skills stop until the human decides. The run that escalates may ask the human right away; if the human decides, the same run appends a second entry, `ESCALATED → <the state the human names>`, quoting the decision, with the same `started` time (section 10).
 
-**One gate per run.** A run of lp-review handles one gate and ends. When gate 2 passes and the human agrees to the visual review, lp-review records `VISUAL_REQUESTED` and stops; gate 3 runs in a fresh session. A run of lp-build handles one stage (plan or implement) and ends. Long sessions run out of context or quota halfway through, and a session that ends at a gate boundary leaves nothing half done.
+**One gate per run.** A run of lp-review handles one gate and ends; gate 3 may take several runs, one batch each (below). When gate 2 passes and the human agrees to the visual review, lp-review records `VISUAL_REQUESTED` and stops; gate 3 runs in a fresh session. A run of lp-build handles one stage (plan or implement) and ends. Long sessions run out of context or quota halfway through, and a session that ends at a gate boundary leaves nothing half done.
 
 A `VISUAL_REJECTED` fix goes back through gate 2 before gate 3. That gate 2 check is a **re-check**: its entry and review file say `gate2 · re-check` instead of a round number (`gate2-recheck-after-gate3-round1.md`), and it only uses up a gate 2 round if it rejects. The gate 3 counter keeps counting, and the human is not asked about the visual review again: they already said yes.
+
+**Gate 3 runs in batches.** Each run takes the next batch of `.lp/capture-plan.json` that has no `Progress` entry (`lp-state.mjs check` lists the batches done and left), runs `lp-capture.mjs run --batch <id>` once, in the foreground, judges that batch, writes its item statuses into the review file, appends a `Progress` entry (section 10), commits and ends. The run that judges the last batch writes the verdict, which is the gate's one transition: the round counts once however many runs it took. A new session never resumes an old conversation; it reads the review file and the `Progress` entries.
+
+The captures come from `lp-capture.mjs`, which ships with the skill and was tested against pages broken on purpose. lp-review doesn't write its own capture or measuring scripts, starts no browser of its own and runs nothing in the background. Only for an item the checklist marks `manual` may it write an ad-hoc script, in its temporary folder, and the review says so. If `lp-capture` can't run (no browser, a timeout), the run ends with a `Stop` entry, kind `BLOCKED`.
 
 **Code that is written is not code that runs.** At gate 2, lp-review also checks that the browser would keep every CSS declaration: a value can be in the checklist, approved by the human and in the source, and still be dropped by the browser as invalid (run C: `filter: drop-shadow(0 0 8px 4px …)`, which takes no spread). With a browser tool, run `scripts/css-check.js` in the page; without one, gate 3 runs it first. Every dropped declaration is `FAILED`.
 
@@ -184,10 +195,18 @@ When the human decided that some items or clauses stay out of the review, the DE
 - At the end of a run, after appending your memory entry, delete `.lp/LOCK`.
 - The lock is advisory. It prevents accidents between well-behaved sessions; it does not stop a session that ignores it.
 
+### A run that died
+
+A session cancelled or killed halfway can leave the lock and uncommitted files in `.lp/`, staged or not; the next run's state check stops with exit 4. Only the human cleans up, after deciding the other run is dead: `git restore --staged --worktree --source=HEAD .lp/`, then `git clean -n .lp/` to see what it would delete and `git clean -f .lp/`, then `rm .lp/LOCK`. Export the dead session too: its cost counts.
+
+### Step budget
+
+The agent platform stops each session after its agent's `steps` (section 0) and asks for a summary. When that message arrives, don't start anything new: append a `Progress` entry if a gate 3 batch is complete, otherwise a `Stop` entry of kind `BUDGET_EXHAUSTED` saying what is left; run `lp-state.mjs check --before-commit`; commit `.lp/`; delete the lock. The next session continues from the files.
+
 ### Memory
 
 - **Strictly append-only.** Never edit, reorder or delete a committed entry, yours or the other skill's. There is no block that gets overwritten. A correction is a new entry that names the one it corrects.
-- **One entry per state transition**, numbered in sequence (`#001`, `#002`…). A run appends one transition entry, or two in exactly three cases: at the end of gate 2 when the human agrees to the visual review (`… → CODE_VERIFIED`, then `CODE_VERIFIED → VISUAL_REQUESTED`); when a run escalates and the human decides before it ends (`… → ESCALATED`, then `ESCALATED → <named state>`); and when lp-build finds a changed PRD or snapshot and plans in the same run (`… → INTAKE`, then `INTAKE → CHECKLIST_DRAFTED`). The Outcome entry is not a transition and doesn't count.
+- **One entry per state transition**, numbered in sequence (`#001`, `#002`…). A run appends one transition entry, or two in exactly three cases: at the end of gate 2 when the human agrees to the visual review (`… → CODE_VERIFIED`, then `CODE_VERIFIED → VISUAL_REQUESTED`); when a run escalates and the human decides before it ends (`… → ESCALATED`, then `ESCALATED → <named state>`); and when lp-build finds a changed PRD or snapshot and plans in the same run (`… → INTAKE`, then `INTAKE → CHECKLIST_DRAFTED`). The Outcome, `Stop` and `Progress` entries are not transitions and don't count.
 - **Every entry of a run uses the run's start time** (the time in the LOCK) as `started`, so the entries of one run can be told apart.
 - **Check before you commit.** After appending, run `lp-state.mjs check --before-commit`. If it fails, you may correct the entry you appended in this run, once, and check again; never touch an earlier entry. If it fails again, don't commit: release the lock and show the human what it printed.
 - **`from` and `to` states in every entry**, so the chain can be checked (section 7). An `INTAKE` entry records the old and the new hash; an entry that leaves `ESCALATED` quotes the human's decision.
@@ -195,6 +214,7 @@ When the human decided that some items or clauses stay out of the review, the DE
 - **No model, tokens or cost.** An agent can't see which model is running it, and a session can switch models halfway through. These numbers come from the session exports (section 11), never from the agent.
 - **Decisions with reasons.** Every accept, adapt or reject gets one line of why.
 - **Memory is history, not evidence.** lp-review never passes an item because memory says it was done.
+- **The harness the run measures.** `lp-state.mjs check` prints a hash of both skill folders. The first entry of a run's planning (`… → CHECKLIST_DRAFTED`, round 1) records it as `- harness: sha256 …`; until `DELIVERED`, a changed hash stops the next run with exit 4, because a run measures the version it started with.
 
 Entry format:
 
@@ -213,6 +233,33 @@ Entry format:
 - files: .lp/checklist.md, .lp/acceptance.feature
 ```
 
+A run that ends **without a transition** appends a **Stop** entry instead, so the stop is in the history and in the measurement:
+
+```markdown
+### Stop · 2026-12-19T12:03:16Z · lp-build
+- started: 2026-12-19T11:59:10Z
+- kind: BLOCKED
+- reason: lp-assets check fails: site/assets/fonts/pdf/figtree-500.ttf is missing
+- human: commit the file, then run lp-build again
+```
+
+| Kind | When |
+| --- | --- |
+| `BLOCKED` | An input or a tool is missing: a file the human supplies, a browser, an answer |
+| `BUDGET_EXHAUSTED` | The step budget ran out before the work was done |
+| `UNSAFE` | The next step needs an action outside the agent's permissions |
+| `REVIEW_REQUIRED` | The work exists, but the evidence isn't enough to decide without the human |
+
+Gate 3 records each judged batch in a **Progress** entry:
+
+```markdown
+### Progress · 2026-12-19T14:20:05Z · lp-review · gate3 · round 1
+- started: 2026-12-19T13:58:40Z
+- batch: b2 (2 of 4)
+- items: C12 VERIFIED, C14 FAILED, C15 VERIFIED
+- review: .lp/reviews/gate3-round1.md · captures: .lp/screenshots/gate3-round1/
+```
+
 At `DELIVERED` or `ESCALATED`, lp-review appends an **Outcome** entry after its own: the final status line, rounds per gate, false claims found, the questions the human answered, and the items not verified by human decision. Time, tokens, cost and models are not in it: they are measured from the exports.
 
 ## 11. Measuring a run
@@ -221,7 +268,7 @@ Agents record what they did and why. How long it took, what it cost and which mo
 
 1. After every session, the human exports it. In OpenCode: `opencode session list`, then `opencode session export <id> > exports/<n>.json`. Exports hold the whole conversation: keep them out of the repository (add `exports/` to `.gitignore`).
 2. At the end of the run, the human runs `node .agents/skills/lp-review/scripts/session-stats.mjs --memory .lp/memory.md exports/*.json > .lp/runs/<run-name>.md` and commits the report.
-3. The report matches each session to its memory entries by time, and flags model switches, context compactions, provider errors and memory entries whose times fall outside any session. It names the model that wrote each entry, from the first tool call that wrote it. With `--prices <file.json>` it also estimates cost at list prices; when the exports carry the platform's own cost per step, it reports that too and flags a gap over 10%.
+3. The report matches each session to its memory entries by time, lists the `Stop` and `Progress` entries, and flags model switches, context compactions, provider errors and memory entries whose times fall outside any session. It names the model that wrote each entry, from the first tool call that wrote it, and flags a skill that ran under another agent. With `--config opencode.jsonc` it also flags sessions that reached their step limit. With `--prices <file.json>` it also estimates cost at list prices; when the exports carry the platform's own cost per step, it reports that too and flags a gap over 10%.
 
 ## 12. Decisions that outlive the run
 
@@ -233,7 +280,8 @@ The PRD is frozen during a run, so the human's answers at the gates (copy, data,
 - Gate 1, with a design snapshot: confirm that `.lp/figma/design.md` and the frames match the Figma version the human approved.
 - Gate 2 passes: ask whether to run the visual review, listing the pending items and the number of captures.
 - Any `ESCALATED`.
-- The lock is held by another run.
+- The lock is held by another run, or the state check exits 4.
+- A run ends without a transition (`Stop` entry): say what the human must do.
 - lp-build wants to change structure outside the approved checklist.
 
 When you offer options, present them neutrally. Mark one as recommended only when the PRD, the design snapshot or the reference already proposes it, and name that source.

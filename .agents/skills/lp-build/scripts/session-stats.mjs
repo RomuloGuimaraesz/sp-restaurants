@@ -8,7 +8,9 @@
 // entries in .lp/memory.md.
 //
 // Usage:
-//   node session-stats.mjs [--memory .lp/memory.md] [--prices prices.json] export.json [...]
+//   node session-stats.mjs [--memory .lp/memory.md] [--prices prices.json] [--config opencode.jsonc] export.json [...]
+//
+// With --config, each session's steps are compared with its agent's "steps" limit.
 //
 // Reads OpenCode session exports (`opencode session export <id> > file.json`).
 // Duplicate exports of the same session are counted once. No dependencies.
@@ -21,17 +23,19 @@ import { basename } from "node:path";
 const args = process.argv.slice(2);
 let memoryPath = null;
 let pricesPath = null;
+let configPath = null;
 const files = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--memory") memoryPath = args[++i];
   else if (args[i] === "--prices") pricesPath = args[++i];
+  else if (args[i] === "--config") configPath = args[++i];
   else if (args[i] === "-h" || args[i] === "--help") usage(0);
   else files.push(args[i]);
 }
 if (files.length === 0) usage(1);
 
 function usage(code) {
-  console.error("usage: node session-stats.mjs [--memory .lp/memory.md] [--prices prices.json] <export.json> [...]");
+  console.error("usage: node session-stats.mjs [--memory .lp/memory.md] [--prices prices.json] [--config opencode.jsonc] <export.json> [...]");
   process.exit(code);
 }
 
@@ -176,7 +180,13 @@ for (const { file, data } of byId.values()) {
       pendingError = null;
     }
   }
+  if (data.info.agent) s.agents.add(data.info.agent);
   if (!s.skill) s.skill = [...s.agents].join("+") || "unknown";
+  // Each skill belongs to one agent; another agent runs it with the wrong model and permissions.
+  const owner = { "lp-build": "lp-builder", "lp-review": "lp-reviewer" }[s.skill];
+  if (owner && s.agents.size && !s.agents.has(owner)) {
+    s.events.push({ at: s.start, kind: "wrong agent", detail: `${s.skill} ran under ${[...s.agents].join(", ")}, not ${owner}` });
+  }
   s.compactions = s.events.filter((e) => e.kind === "compaction").length;
   s.switches = s.events.filter((e) => e.kind === "model switch").length;
   s.errors = s.events.filter((e) => e.kind === "error").length;
@@ -187,6 +197,16 @@ sessions.sort((a, b) => a.start - b.start);
 const writers = new Map(); // memory entry number -> { model, at }
 for (const h of writeHits.sort((a, b) => a.at - b.at)) if (!writers.has(h.n)) writers.set(h.n, h);
 const anyReported = sessions.some((s) => s.hasReported);
+if (configPath) {
+  const { parseJsonc } = await import("./lp-preflight.mjs");
+  const cfg = parseJsonc(readFileSync(configPath, "utf8"));
+  const agentsCfg = cfg.agents ?? cfg.agent ?? {};
+  for (const s of sessions) {
+    const limit = [...s.agents].map((a) => agentsCfg[a]?.steps).find((n) => Number.isInteger(n));
+    s.limit = limit ?? null;
+    if (limit && s.steps >= limit) s.events.push({ at: s.end, kind: "step limit", detail: `${s.steps} steps, limit ${limit}: OpenCode stopped the session` });
+  }
+}
 if (sessions.length === 0) {
   console.error("no session exports could be read");
   process.exit(1);
@@ -213,11 +233,17 @@ function cost(tok, p) {
 // ---------- memory ----------
 
 let entries = [];
+const stopsAndProgress = [];
 if (memoryPath) {
   const text = readFileSync(memoryPath, "utf8");
   const blocks = text.split(/^### /m).slice(1);
   for (const b of blocks) {
     const head = b.split("\n")[0];
+    if (/^(Stop|Progress)\b/.test(head)) {
+      const parts = head.split("·").map((x) => x.trim());
+      stopsAndProgress.push({ type: parts[0], at: parts[1], skill: parts[2] ?? "", kind: b.match(/^- kind:\s*(.+)$/m)?.[1]?.trim() ?? null, batch: b.match(/^- batch:\s*(.+)$/m)?.[1]?.trim() ?? null, reason: b.match(/^- reason:\s*(.+)$/m)?.[1]?.trim() ?? "" });
+      continue;
+    }
     const num = head.match(/^#(\d+)/);
     if (!num) continue;
     const parts = head.split("·").map((x) => x.trim());
@@ -370,6 +396,17 @@ if (entries.length) {
     const w = e.writer ? `${e.writer.model} at ${hhmm(e.writer.at)}` : "—";
     out.push(`| #${e.n} | ${e.skill} · ${e.stage} | ${e.state ?? ""} | ${iso(e.start)} | ${sn} | ${e.models.join(", ") || "—"} | ${w} | ${e.flags.join("; ") || "—"} |`);
   }
+  out.push("");
+}
+
+if (stopsAndProgress.length) {
+  out.push("## Stops and gate 3 progress", "");
+  out.push("Runs that ended without a state transition, and gate 3 batches. Both come from the memory.", "");
+  out.push("| Time | Skill | Kind | Detail |", "| --- | --- | --- | --- |");
+  for (const x of stopsAndProgress) out.push(`| ${x.at} | ${x.skill} | ${x.type === "Stop" ? x.kind : "progress"} | ${(x.type === "Stop" ? x.reason : `batch ${x.batch}`).replace(/\|/g, "/")} |`);
+  const kinds = {};
+  for (const x of stopsAndProgress) if (x.type === "Stop") kinds[x.kind] = (kinds[x.kind] ?? 0) + 1;
+  if (Object.keys(kinds).length) out.push("", `Stops: ${Object.entries(kinds).map(([k, v]) => `${k} ${v}`).join(" · ")}.`);
   out.push("");
 }
 

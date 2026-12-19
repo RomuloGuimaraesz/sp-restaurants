@@ -12,15 +12,16 @@
 //   1  the memory breaks the protocol (start of run: append an ESCALATED entry
 //      with the reasons; before commit: don't commit, fix your own new entry once)
 //   2  the PRD or the design snapshot changed since the last entry (append INTAKE)
-//   4  stop and ask the human (uncommitted memory at the start of a run)
+//   4  stop and ask the human (uncommitted changes in .lp/ at the start of a run,
+//      or the skills changed since the run recorded them)
 //   3  usage or file error
 //
 // No dependencies.
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // ---------- protocol table (keep in sync with lp-protocol.md section 6; scripts/check.mjs compares them) ----------
@@ -47,12 +48,16 @@ export const STATUS_LINES = [
 // A human decision that leaves part of an item unverified (protocol section 9).
 const LEAVES_UNVERIFIED = /not[- ]verified|out[- ]of[- ]pipeline/i;
 const NONE = new Set(["—", "-", "none", "no entries", "(none)"]);
+// A run that ends without a transition records why (protocol section 10).
+export const STOP_KINDS = ["BLOCKED", "BUDGET_EXHAUSTED", "UNSAFE", "REVIEW_REQUIRED"];
 
 // ---------- parsing ----------
 
 export function parseMemory(text) {
   const entries = [];
   const outcomes = [];
+  const stops = [];
+  const progress = [];
   const log = text.split(/^## Log\s*$/m).pop();
   const blocks = log.split(/^### /m).slice(1);
   for (const raw of blocks) {
@@ -61,6 +66,14 @@ export function parseMemory(text) {
     const field = (name) => raw.match(new RegExp(`^- ${name}:\\s*(.+)$`, "m"))?.[1]?.trim() ?? null;
     if (/^(Outcome|Totals)\b/.test(head)) {
       outcomes.push({ kind: parts[0], at: parts[1], status: field("status") ?? field("outcome"), raw });
+      continue;
+    }
+    if (/^Stop\b/.test(head)) {
+      stops.push({ at: parts[1] ?? null, skill: parts[2] ?? "", kind: field("kind"), reason: field("reason"), human: field("human"), started: field("started"), after: entries.length, raw });
+      continue;
+    }
+    if (/^Progress\b/.test(head)) {
+      progress.push({ at: parts[1] ?? null, skill: parts[2] ?? "", stage: parts[3] ?? "", round: Number(parts[4]?.match(/round\s+(\d+)/)?.[1] ?? NaN), batch: field("batch"), started: field("started"), after: entries.length, raw });
       continue;
     }
     const num = head.match(/^#(\d+)/);
@@ -81,10 +94,11 @@ export function parseMemory(text) {
       started,
       prd: field("prd"),
       design: field("design"),
+      harness: field("harness"),
       raw,
     });
   }
-  return { entries, outcomes };
+  return { entries, outcomes, stops, progress };
 }
 
 function normState(s) {
@@ -103,7 +117,7 @@ const sameHash = (recorded, actual) => {
 
 // ---------- validation ----------
 
-export function validate({ entries, outcomes }) {
+export function validate({ entries, outcomes, stops = [], progress = [] }) {
   const errors = [];
   const warnings = [];
   const err = (i, msg) => errors.push({ i, msg });
@@ -186,6 +200,24 @@ export function validate({ entries, outcomes }) {
     }
   }
 
+  // Stop entries: a run that ends without a transition (protocol section 10).
+  for (const st of stops) {
+    const where = `Stop ${st.at ?? ""}`;
+    if (!STOP_KINDS.includes(st.kind)) errors.push({ i: st.after, msg: `${where}: kind "${st.kind ?? ""}" is not one of ${STOP_KINDS.join(", ")}` });
+    if (!st.started) errors.push({ i: st.after, msg: `${where}: no started time` });
+    if (!["lp-build", "lp-review"].includes(st.skill)) errors.push({ i: st.after, msg: `${where}: unknown skill "${st.skill}"` });
+    if (!st.human) warnings.push(`${where}: doesn't say what the human must do ("- human: …")`);
+  }
+  // Progress entries: gate 3 in batches, inside VISUAL_REQUESTED (protocol section 8).
+  for (const pr of progress) {
+    const where = `Progress ${pr.at ?? ""}`;
+    const stateThen = pr.after ? entries[pr.after - 1]?.to : "—";
+    if (pr.skill !== "lp-review" || !/^gate\s*3/.test(pr.stage)) errors.push({ i: pr.after, msg: `${where}: only lp-review records progress, during gate 3` });
+    else if (stateThen !== "VISUAL_REQUESTED") errors.push({ i: pr.after, msg: `${where}: gate 3 progress while the state is ${stateThen}, not VISUAL_REQUESTED` });
+    if (!pr.batch) errors.push({ i: pr.after, msg: `${where}: no "- batch:" line` });
+    if (!pr.started) errors.push({ i: pr.after, msg: `${where}: no started time` });
+  }
+
   // Outcome.
   if (entries.at(-1)?.to === "DELIVERED" && outcomes.length === 0) {
     warnings.push("the run is DELIVERED but there is no Outcome entry");
@@ -227,6 +259,24 @@ export function nextSteps(state, entries) {
 // ---------- files and git ----------
 
 const sha = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
+
+// sha256 over every file of both skills, by relative path and content, in a fixed order.
+export function harnessDigest(skillsDir) {
+  const roots = ["lp-build", "lp-review"].map((s) => join(skillsDir, s)).filter((p) => existsSync(p));
+  if (!roots.length) return null;
+  const files = [];
+  const walk = (p) => {
+    for (const name of readdirSync(p).sort()) {
+      const f = join(p, name);
+      if (statSync(f).isDirectory()) walk(f);
+      else files.push(f);
+    }
+  };
+  roots.forEach(walk);
+  const h = createHash("sha256");
+  for (const f of files) { h.update(relative(skillsDir, f)); h.update("\0"); h.update(readFileSync(f)); h.update("\0"); }
+  return h.digest("hex");
+}
 function git(dir, args) {
   try { return execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); }
   catch { return null; }
@@ -268,15 +318,33 @@ function main() {
 
   // Append-only: the committed memory must be an unchanged prefix of the current one.
   const committed = git(dir, ["show", "HEAD:.lp/memory.md"]);
-  const dirty = (git(dir, ["status", "--porcelain", "--", ".lp/memory.md"]) ?? "").trim() !== "";
   if (committed !== null && text !== null && !text.replace(/\s+$/, "").startsWith(committed.replace(/\s+$/, ""))) {
     problems.push("committed entries were changed or removed: the memory is append-only (compare with `git diff .lp/memory.md`)");
     code = 1;
   }
-  if (!beforeCommit && dirty) {
-    problems.push("the memory has uncommitted changes: a previous run may have stopped before its commit. Ask the human.");
-    if (code === 0) code = 4;
+  // Anything uncommitted in .lp/ (staged or not) at the start of a run was left by a run that didn't finish.
+  if (!beforeCommit) {
+    const pending = (git(dir, ["status", "--porcelain", "--untracked-files=all", "--", ".lp"]) ?? "")
+      .split("\n").filter((l) => l.trim() && !/\.lp\/LOCK$/.test(l));
+    if (pending.length) {
+      const shown = pending.slice(0, 6).map((l) => l.trim()).join(", ") + (pending.length > 6 ? `, … (${pending.length} in all)` : "");
+      problems.push(`uncommitted changes in .lp/ (${shown}): a previous run may have stopped before its commit. Ask the human; to discard them: git restore --staged --worktree --source=HEAD .lp/ && git clean -n .lp/`);
+      if (code === 0) code = 4;
+    }
   }
+
+  // The harness a run measures: both skill folders, hashed. A change mid-run is the human's call.
+  const skillsDir = join(dir, ".agents", "skills");
+  const harness = harnessDigest(skillsDir);
+  const harnessEntry = [...entries].reverse().find((e) => e.harness);
+  const harnessRecorded = harnessEntry ? hashesIn(harnessEntry.harness).at(-1) : null;
+  if (!harness) lines.push("harness: no .agents/skills/lp-build or lp-review folder found");
+  else if (!harnessRecorded) lines.push(`harness: sha256 ${harness} (none recorded yet: the next entry records it as "- harness: sha256 ${harness}")`);
+  else if (sameHash(harnessRecorded, harness)) lines.push(`harness: sha256 unchanged since ${harnessEntry.id}`);
+  else if (entries.indexOf(harnessEntry) > Math.max(entries.map((e) => e.to).lastIndexOf("DELIVERED"), entries.map((e) => e.to).lastIndexOf("INTAKE"))) {
+    problems.push(`the skills changed since ${harnessEntry.id} (recorded ${harnessRecorded}, now ${harness}): a run measures the version it started with. Ask the human.`);
+    if (code === 0) code = 4;
+  } else lines.push(`harness: sha256 ${harness} (changed since ${harnessEntry.id}, which belongs to an earlier run: the next CHECKLIST_DRAFTED entry records the new one)`);
 
   // Hashes against the last recorded ones.
   const lastWith = (key) => [...entries].reverse().find((e) => e[key]);
@@ -313,6 +381,34 @@ function main() {
   if ((git(dir, ["ls-files", ".lp/LOCK"]) ?? "").trim()) warnings.push(".lp/LOCK is tracked by git; it should be in .gitignore");
   const gi = join(dir, ".gitignore");
   if (!existsSync(gi) || !/^\.lp\/LOCK\s*$/m.test(readFileSync(gi, "utf8"))) warnings.push(".gitignore does not list .lp/LOCK");
+
+  // Runs that stopped without a transition, and gate 3 progress, since the last transition.
+  const sinceLast = (list) => list.filter((x) => x.after === entries.length);
+  for (const st of sinceLast(parsed.stops ?? [])) lines.push(`stopped: ${st.kind} · ${st.skill} · ${st.at}${st.reason ? ` · ${st.reason}` : ""}${st.human ? ` · human: ${st.human}` : ""}`);
+  const done = sinceLast(parsed.progress ?? []).map((p) => p.batch.split(/\s/)[0]);
+  if (state === "VISUAL_REQUESTED") {
+    const planPath = join(dir, ".lp", "capture-plan.json");
+    let all = null;
+    try { all = JSON.parse(readFileSync(planPath, "utf8")).batches.map((b) => b.id); } catch {}
+    if (done.length || all) lines.push(`gate 3 batches: ${done.length ? `done ${done.join(", ")}` : "none done"}${all ? ` · left ${all.filter((b) => !done.includes(b)).join(", ") || "none: write the verdict"}` : ""}`);
+  }
+
+  // Review files and screenshots left at the top level by an earlier PRD version (protocol section 2).
+  const lastIntake = entries.map((e) => e.to).lastIndexOf("INTAKE");
+  if (lastIntake > 0 && entries.slice(0, lastIntake).some((e) => e.to === "DELIVERED")) {
+    const since = Date.parse(entries[lastIntake].time ?? "");
+    const stale = [];
+    for (const sub of ["reviews", "screenshots"]) {
+      const base = join(dir, ".lp", sub);
+      if (!existsSync(base)) continue;
+      for (const name of readdirSync(base)) {
+        if (!/^gate\d/.test(name)) continue;
+        const added = (git(dir, ["log", "--diff-filter=A", "--format=%cI", "--", `.lp/${sub}/${name}`]) ?? "").trim().split("\n").at(-1);
+        if (added && Date.parse(added) < since) stale.push(`.lp/${sub}/${name}`);
+      }
+    }
+    if (stale.length) warnings.push(`${stale.length} review file(s) or screenshot folder(s) from before ${entries[lastIntake].id} are still at the top level (${stale.slice(0, 4).join(", ")}${stale.length > 4 ? ", …" : ""}): lp-build moves them into a folder named after the previous PRD version (protocol section 2)`);
+  }
 
   lines.push(`next: ${nextSteps(state, entries).join(" · ")}`);
   for (const w of warnings) lines.push(`! ${w}`);

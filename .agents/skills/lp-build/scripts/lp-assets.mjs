@@ -5,7 +5,14 @@
 // disk (protocol section 3, "Production assets"). Read-only: it never writes.
 //
 // Usage:
-//   node lp-assets.mjs check [--dir <project root>]
+//   node lp-assets.mjs check [--dir <project root>] [--supplier <name>]
+//
+// --supplier human checks only the rows the human supplies: lp-build runs it
+// before implementing, because the rows it supplies itself (third-party code,
+// for example) don't exist yet. lp-review runs the full check at gate 2.
+//
+// A size the human accepted below its minimum is a warning, not a failure, when
+// the row's notes say "accepted below limits (#NNN)" with the memory entry.
 //
 // Exit codes:
 //   0  every listed file passes (warnings may be printed)
@@ -148,7 +155,9 @@ export function checkRow(dir, row) {
     if (!size) warns.push("could not read the image size");
     else {
       const short = (row.minW && size.w < row.minW) || (row.minH && size.h < row.minH);
-      if (short) fails.push(`${size.w}×${size.h}, below the minimum ${row.minW ?? "any"}×${row.minH ?? "any"}: supply a larger original, or record the human's acceptance in memory`);
+      const accepted = row.notes.match(/accepted below limits?\s*\((#\d{3})\)/i);
+      if (short && accepted) warns.push(`${size.w}×${size.h}, below the minimum ${row.minW ?? "any"}×${row.minH ?? "any"}: accepted by the human in ${accepted[1]}`);
+      else if (short) fails.push(`${size.w}×${size.h}, below the minimum ${row.minW ?? "any"}×${row.minH ?? "any"}: supply a larger original, or record the human's acceptance in memory and write "accepted below limits (#NNN)" in the row's notes`);
     }
   }
   if (real === "svg") for (const s of svgProblems(buf.toString("utf8"))) fails.push(`SVG ${s}`);
@@ -192,12 +201,14 @@ export function checkAll(dir, rows) {
 function main() {
   const args = process.argv.slice(2);
   if (args[0] !== "check") {
-    console.error("usage: node lp-assets.mjs check [--dir <project root>]");
+    console.error("usage: node lp-assets.mjs check [--dir <project root>] [--supplier <name>]");
     process.exit(3);
   }
   let dir = process.cwd();
+  let supplier = null;
   for (let i = 1; i < args.length; i++) {
     if (args[i] === "--dir") dir = args[++i];
+    else if (args[i] === "--supplier") supplier = args[++i]?.toLowerCase();
     else { console.error(`unknown option ${args[i]}`); process.exit(3); }
   }
   const manifest = join(dir, ".lp", "assets.md");
@@ -205,7 +216,9 @@ function main() {
     console.log("lp-assets check · no .lp/assets.md: nothing to check");
     process.exit(0);
   }
-  const rows = parseManifest(readFileSync(manifest, "utf8"));
+  const all = parseManifest(readFileSync(manifest, "utf8"));
+  const rows = supplier ? all.filter((r) => r.by.toLowerCase().includes(supplier)) : all;
+  if (supplier && rows.length < all.length) console.log(`lp-assets check · only rows supplied by "${supplier}": ${rows.length} of ${all.length}`);
   if (rows.length === 0) {
     console.log("lp-assets check · .lp/assets.md has no rows");
     process.exit(0);

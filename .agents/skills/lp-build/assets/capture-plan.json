@@ -1,0 +1,14 @@
+{
+  "about": "Gate 3 captures, written by lp-build in Stage A and approved at gate 1 (protocol section 5). Batches of at most 12 captures; lp-review runs one batch per session. Fields: id (unique), items (checklist IDs), path (from the site root), viewport (WIDTHxHEIGHT), colorScheme (light | dark), lang (BCP 47), storage (localStorage keys set before load, values are strings), reducedMotion (true to emulate prefers-reduced-motion: reduce), state ({ action: hover | focus | click | scroll, selector }), fullPage, wait (ms after load). Check it with: node .agents/skills/lp-build/scripts/lp-capture.mjs validate",
+  "batches": [
+    {
+      "id": "b1",
+      "captures": [
+        { "id": "c1-desktop-dark-en", "items": ["C1"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "lang": "en" },
+        { "id": "c1-mobile-dark-pt", "items": ["C1"], "path": "/", "viewport": "390x844", "colorScheme": "dark", "lang": "pt-BR", "storage": { "lang": "pt-BR" } },
+        { "id": "c7-focus-cta", "items": ["C7"], "path": "/", "viewport": "1440x900", "colorScheme": "dark", "state": { "action": "focus", "selector": "#cta" } },
+        { "id": "c9-reduced-motion", "items": ["C9"], "path": "/", "viewport": "390x844", "reducedMotion": true }
+      ]
+    }
+  ]
+}

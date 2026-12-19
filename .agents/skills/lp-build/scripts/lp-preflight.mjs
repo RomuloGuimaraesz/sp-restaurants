@@ -115,6 +115,30 @@ export function preflight({ dir, prd = "docs/prd.md", config = null }) {
         if (!a.model || /MODEL_ID|<|your-model/i.test(a.model)) fail(`${name} model`, `set "model" to an id from /models (now "${a.model ?? ""}")`);
         else { models.push(a.model); ok(`${name} runs ${a.model}`); }
       }
+      // Step budget the host enforces (OpenCode "steps"), and the role line the skills look for.
+      const role = { "lp-builder": "You are the builder.", "lp-reviewer": "You are the independent reviewer." };
+      const suggested = { "lp-builder": 90, "lp-reviewer": 70 };
+      for (const name of ["lp-builder", "lp-reviewer"]) {
+        const a = agents[name];
+        if (!a) continue;
+        if (!(Number.isInteger(a.steps) && a.steps > 0)) fail(`${name} step budget`, `add "steps": ${suggested[name]} to ${name}: OpenCode stops the session there and asks for a summary, so no session runs unbounded`);
+        else ok(`${name} stops after ${a.steps} steps`);
+        const prompt = [a.system, a.prompt].filter((x) => typeof x === "string").join("\n");
+        if (!prompt.includes(role[name])) fail(`${name} role line`, `start its "system" prompt with "${role[name]}" — the skill checks for it before taking the lock`);
+      }
+      // Only the matching agent may load each skill: OpenCode's built-in agents start from "allow everything".
+      const global = cfg.permissions ?? cfg.permission;
+      const rulesOf = (name) => [...(Array.isArray(global) ? global : []), ...(Array.isArray(agents[name]?.permissions ?? agents[name]?.permission) ? (agents[name].permissions ?? agents[name].permission) : [])];
+      const leaks = [];
+      for (const name of ["build", "plan", "general"]) for (const skill of ["lp-build", "lp-review"]) if (effect(rulesOf(name), "skill", skill) !== "deny") leaks.push(`${name} → ${skill}`);
+      for (const [name, own, other] of [["lp-builder", "lp-build", "lp-review"], ["lp-reviewer", "lp-review", "lp-build"]]) {
+        if (!agents[name]) continue;
+        if (effect(rulesOf(name), "skill", own) !== "allow") leaks.push(`${name} can't load ${own}`);
+        if (effect(rulesOf(name), "skill", other) !== "deny") leaks.push(`${name} → ${other}`);
+      }
+      if (leaks.length) fail("skills only in their own agent", `add a top-level "permissions": [{ "action": "skill", "resource": "lp-*", "effect": "deny" }] and keep each lp agent's allow for its own skill (now: ${leaks.join(", ")})`);
+      else ok("lp-build loads only in lp-builder, lp-review only in lp-reviewer");
+
       const b = agents["lp-builder"], r = agents["lp-reviewer"];
       if (b?.model && r?.model && b.model === r.model) warn("two models", "builder and reviewer run the same model; the protocol prefers a reviewer from another family");
       if (r) {

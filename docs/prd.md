@@ -1,17 +1,19 @@
-# SP Restaurants — PRD v2.0
+# SP Restaurants — PRD v2.1
+
+Dec 19, 2026 · @Rômulo
 
 | Campo | Valor |
 | --- | --- |
-| Produto | SP Restaurants: curadoria de 10 restaurantes estrelados de São Paulo, com roteiro pessoal em PDF |
-| Versão do documento | 2.0 |
+| Produto | SP Restaurants: curadoria de 10 restaurantes estrelados de São Paulo, com filtros e roteiro pessoal em PDF |
+| Versão do documento | 2.1 |
 | Data | 2026-12-19 |
 | Responsável | Rômulo Guimarães |
-| Status | Aprovado para a Rodada D (19/12/2026) |
+| Status | Aprovado para a Rodada E (19/12/2026) |
 | Site publicado (v1.1) | <https://romuloguimaraesz.github.io/sp-restaurants/> |
 | Repositório | <https://github.com/RomuloGuimaraesz/sp-restaurants> |
-| Figma | [codex-sp-restaurants](https://www.figma.com/design/YYi7erNfKFEGI7jPCSJuXR/codex-sp-restaurants), páginas run-c e run-d, versão salva "run-d" (19/12/2026, [version-id 2434518392237385096](https://www.figma.com/design/YYi7erNfKFEGI7jPCSJuXR/codex-sp-restaurants?version-id=2434518392237385096&node-id=8828-2&p=f&t=AeTNxdASPiNuId9W-0)) |
-| Versão anterior | `prd-v1.1.md` (2026-12-18), entregue na Rodada C |
-| Leitores | Humanos do projeto, `lp-build` e `lp-review` (harness 0.3.0) |
+| Figma | [codex-sp-restaurants](https://www.figma.com/design/YYi7erNfKFEGI7jPCSJuXR/codex-sp-restaurants), páginas `run-c` e `run-d`, mais `run-e` e `design-system`, versão salva “run-e” (version-id 2434827943426595805) |
+| Versão anterior | `prd-v2.0.md` (2026-12-19), entregue na Rodada D |
+| Leitores | Humanos do projeto, `lp-build` e `lp-review` (harness 0.4.0) |
 
 Este PRD manda em conteúdo, dados e comportamento. O Figma manda em layout e aparência. O referencial de design vale onde nenhum dos dois define algo. O texto das telas do Figma é exemplo; o copy deck deste documento é o texto oficial.
 
@@ -20,6 +22,8 @@ Este PRD manda em conteúdo, dados e comportamento. O Figma manda em layout e ap
 SP Restaurants é uma curadoria pessoal dos 10 restaurantes estrelados de São Paulo escolhidos pelo autor, organizados por número de estrelas. “Top 10” é uma escolha pessoal, não um ranking nem a seleção completa do Guia MICHELIN. A identidade continua a de uma galeria high-end: fundo preto, fotografia como protagonista, vídeo de garoa no header, um único acento vermelho e informação revelada aos poucos.
 
 A v2.0 transforma a página em produto. O visitante monta um roteiro com os restaurantes que quer visitar, revisa a lista, escreve notas e baixa um PDF. Tudo continua estático, no GitHub Pages, sem backend e sem conta.
+
+A v2.1 acrescenta filtros por cozinha, preço e bairro, quatro mensagens de sistema (informação, sucesso, aviso e erro) e os tokens novos do design system. O roteiro e o PDF não mudam, exceto onde as mensagens entram.
 
 | ID | Objetivo |
 | --- | --- |
@@ -58,7 +62,7 @@ A v1.1 publicada mediu, no Lighthouse mobile: Performance 97, Accessibility 100,
 | ID | Prioridade | Requisito | Critério de aceite |
 | --- | --- | --- | --- |
 | RF-01 | Must | O H1 é a frase que diz o que a página é, não o logotipo. | Um único `h1` por idioma, com o texto do copy deck. O logotipo “Restaurants” não é o `h1`. |
-| RF-02 | Must | A expressão “Land of Drizzle” / “Terra da Garoa” recebe o traço de destaque vermelho. | Destaque só nessa expressão, como faixa na cor de acento, atrás da expressão inteira (metade da altura da expressão). |
+| RF-02 | Must | A expressão “Land of Drizzle” / “Terra da Garoa” recebe o traço de destaque vermelho. | Destaque só nessa expressão, como faixa na cor de acento, atrás da expressão inteira (na altura toda da expressão, decidido na Rodada D). |
 | RF-04 | Must | A navegação por nível (3, 2 e 1 estrela) fica fixa no topo ao rolar e indica o nível visível. | Continua visível ao rolar, com desfoque de fundo de 4px. O nível visível usa o estado selected do frame `states`. Clicar ou ativar pelo teclado leva à seção. **Muda na v2.0:** a navegação também mostra o contador do roteiro (RF-19). |
 | RF-05 | Must | O nível de 3 estrelas é um carrossel de cards na largura toda do conteúdo. | Um card por vez, com o seguinte aparecendo 48px na borda direita. Botão Próximo sobre o gradiente na borda direita. Funciona com 1 a 4 restaurantes sem mudar código. |
 | RF-06 | Must | O nível de 2 estrelas mostra o card na largura toda do conteúdo. | Com 1 restaurante, sem carrossel e sem seta. Com 2 ou mais, vira carrossel como o RF-05. |
@@ -84,13 +88,37 @@ O fluxo e as telas estão na página `run-d` do Figma: [round-d-flow](https://ww
 | RF-19 | Must | Um contador mostra quantos restaurantes estão no roteiro e leva à tela do roteiro. | Componente `itinerary-counter`, na navegação fixa, à direita. Mostra 0 a 10. É um link para a tela do roteiro. Cada adição ou remoção é anunciada por uma região `aria-live="polite"`, com o texto do copy deck. |
 | RF-20 | Must | O roteiro tem uma tela própria, “Seu roteiro”. | Rotas `/itinerary/` (en) e `/pt/itinerary/` (pt-BR), com o mesmo header, rodapé, idioma e tema da página de entrada. Um `h1` próprio. Link de volta para a seleção. |
 | RF-21 | Must | Na tela do roteiro, o visitante reordena, remove e anota cada restaurante. | Componente `itinerary-row`. Reordenar por arrastar e também por botões “mover para cima” e “mover para baixo” (teclado e leitor de tela). Remover com um botão por linha, com o nome no rótulo acessível. Nota opcional por restaurante, até 200 caracteres, com contador. O foco não se perde depois de mover ou remover. |
-| RF-22 | Must | O roteiro persiste no navegador. | Lista, ordem e notas ficam no `localStorage` (D4), na chave `sp-restaurants-itinerary`, junto com a versão do formato. Sobrevive a recarregar e a trocar de idioma. IDs que não existem mais em `restaurants.json` são descartados sem erro. Sem `localStorage` disponível, o roteiro funciona até fechar a aba, sem mensagem de erro. |
+| RF-22 | Must | O roteiro persiste no navegador. | Lista, ordem e notas ficam no `localStorage` (D4), na chave `sp-restaurants-itinerary`, junto com a versão do formato. Sobrevive a recarregar e a trocar de idioma. IDs que não existem mais em `restaurants.json` são descartados sem erro. Sem `localStorage` disponível, o roteiro funciona até fechar a aba, com o banner de aviso da RF-36. |
 | RF-23 | Must | Roteiro vazio tem um estado próprio. | Como em `d-03-itinerary-empty`: título e texto do copy deck, link de volta para a seleção, botão de gerar desativado com o motivo visível e associado ao botão (`aria-describedby`). |
 | RF-24 | Must | Um formulário curto personaliza o PDF. | Campos: título do roteiro (obrigatório, até 60 caracteres), seu nome (opcional, até 60), data da visita (obrigatória, hoje ou depois) e idioma do PDF (English ou Português, padrão = idioma da página). Validação ao enviar e ao sair de um campo já enviado uma vez. Com erro, um resumo no topo com links para cada campo, como em `d-04-form-errors`, e o foco vai para o resumo. Cada campo inválido tem `aria-invalid` e mensagem associada, na cor `danger`, com ícone. Os valores também persistem (RF-22). |
 | RF-25 | Must | Gerar o PDF tem três estados visíveis. | Como em `d-05-generate-states`. **Gerando:** botão desativado, indicador de progresso, `aria-busy`, texto anunciado. **Pronto:** link “Baixar PDF” com o nome de arquivo do copy deck, e o foco vai para ele. **Erro:** mensagem, botão “Tentar de novo” e a alternativa de imprimir pelo navegador (D3). Se o navegador bloquear o download, o link continua disponível. |
 | RF-26 | Must | O PDF é um documento A4 tipográfico, sem fotos. | Como em `d-06-pdf-a4` (D2). Contém: título, nome (se houver), data da visita, e cada restaurante na ordem escolhida, com nome, estrelas por extenso, cozinha, endereço, site e nota. Campos `null` são omitidos. Texto no idioma escolhido no formulário. Fontes Ubuntu e Figtree incorporadas. Rodapé em cada página com o aviso de não afiliação, a edição do Guia, a data de conferência dos dados e o número da página. Texto selecionável (não é imagem). |
 | RF-27 | Must | A geração não depende de terceiros nem pesa na página de entrada. | A biblioteca de PDF (licença compatível com MIT) e as fontes do PDF ficam hospedadas junto com o site e só são baixadas no primeiro clique em Gerar PDF (D3). Nada disso aparece na rede ao abrir a página de entrada. |
 | RF-28 | Should | O PDF tem metadados. | Título, autor (nome do formulário, ou “SP Restaurants”), idioma e data de criação preenchidos. |
+
+### Filtros (novo na v2.1)
+
+As telas `e-01` a `e-05` da página `run-e` do Figma são a referência. Os filtros só escondem cards: a ordem por estrelas, os carrosséis e o roteiro continuam como estão.
+
+| ID | Prioridade | Requisito | Critério de aceite |
+| --- | --- | --- | --- |
+| RF-29 | Must | O visitante filtra os restaurantes por cozinha, preço e bairro. | Três grupos de chips: cozinha (Modern, Creative, Italian, Japanese), preço (`$$$`, `$$$$`) e bairro (Jardins, Pinheiros, Jardim Paulistano, Paraíso). Dentro de um grupo vale OU; entre grupos vale E. Cada chip é um botão com `aria-pressed`. Sem chip marcado, o grupo não filtra. |
+| RF-30 | Must | Um botão abre e fecha os filtros e mostra quantos estão ativos. | Componente `filter-toggle`, com `aria-expanded` e contador de filtros ativos (oculto com 0). Nos estados open e focus, a faixa vermelha de acento como na aba selecionada (RD-01). Rótulo acessível do copy deck com o número de filtros. |
+| RF-31 | Must | No desktop, os filtros aplicam na hora; no mobile, abrem numa folha inferior. | De 1024px para cima: painel abaixo da navegação, cada chip aplica ao ser marcado. Abaixo de 1024px: folha inferior com o fundo `scrim`, foco preso dentro dela, Esc fecha, e o botão “Mostrar N restaurantes” aplica e fecha. Fechar sem aplicar descarta as mudanças. Ao fechar, o foco volta para o `filter-toggle`. |
+| RF-32 | Must | Limpar filtros é um link sublinhado. | Componente `clear-link`, igual em `e-02` e `e-03`: texto sublinhado, sem caixa de botão. Só aparece com ao menos um filtro ativo. Limpar mostra o toast de RF-35. |
+| RF-33 | Must | Os filtros ficam na URL. | Parâmetros `cuisine`, `price` e `area`, com vários valores separados por vírgula (`?cuisine=japanese,italian&price=3`). Abrir a URL aplica os filtros. Cada mudança usa `history.replaceState`, sem criar entrada no histórico. Valores desconhecidos são ignorados sem erro. Trocar de idioma mantém os filtros. |
+| RF-34 | Must | Níveis sem resultado e filtros sem nenhum resultado têm estados próprios. | Nível sem restaurante: o título do nível continua, com o componente `tier-empty` e o texto do copy deck; a navegação por nível continua com os três itens. Nenhum resultado em nenhum nível: estado vazio com título, texto e o `clear-link`. O total de resultados é anunciado por uma região `aria-live="polite"` a cada mudança. |
+
+### Mensagens de sistema (novo na v2.1)
+
+Todas usam o componente `status-message` do Figma (`components · feedback`, página `design-system`): tom info, success, warning ou danger; layout inline, banner ou toast. Cada mensagem tem ícone e texto; a cor nunca é o único sinal.
+
+| ID | Prioridade | Requisito | Critério de aceite |
+| --- | --- | --- | --- |
+| RF-35 | Must | Limpar filtros mostra um toast de informação com Desfazer. | Toast info “Filters cleared” com o botão Desfazer, como em `e-06-messages-desktop`. Some em 6 s sem ação; o tempo pausa com hover ou foco no toast. Desfazer devolve os filtros anteriores e fecha o toast. `role="status"`. O foco não vai para o toast. |
+| RF-36 | Must | Sem armazenamento, um banner de aviso explica que o roteiro não fica salvo. | **Muda a RF-22:** sem `localStorage`, o banner warning aparece na tela do roteiro e fica até ser fechado (botão fechar com rótulo do copy deck). Fechado, não volta na mesma aba. `role="status"`. O roteiro continua funcionando até fechar a aba. |
+| RF-37 | Must | O PDF pronto mostra uma mensagem de sucesso. | **Muda a RF-25:** no estado Pronto, `status-message` success inline com `generate.ready`, acima do link Baixar PDF, como em `e-07-messages-pdf-panel`. `role="status"`. O foco continua indo para o link. |
+| RF-38 | Must | O erro de geração usa a mensagem de erro do design system. | **Muda a RF-25:** no estado Erro, `status-message` danger inline com `generate.error` e as ações Tentar de novo e Imprimir pelo navegador. `role="alert"`, a única mensagem com esse papel. |
 
 ## Requisitos técnicos e de desempenho
 
@@ -184,6 +212,8 @@ Todas as telas atendem WCAG 2.2 AA, com zero violações críticas ou sérias em
 
 Não desenhados no Figma, e por isso definidos aqui ou no referencial: o tema claro no mobile e nas telas do roteiro (usam os tokens do desktop claro), as telas do roteiro no mobile (seguem RD-07, em uma coluna), o estado de arrastar na tela (o componente tem a variante `dragging`), o “Desfazer” da remoção e a versão em português (copy deck).
 
+Na v2.1, as telas `e-01` a `e-07` da página `run-e` e os componentes da página `design-system` somam-se a essas fontes.
+
 ## Requisitos de design
 
 ### RD-01 · Tokens de cor
@@ -197,11 +227,22 @@ Tokens nomeados por função. Nenhuma cor escrita direto em componentes.
 | `text-primary` | #EDEDED | #171717 | Nomes, H1, números, opção atual, valores dos campos |
 | `text-secondary` | #A1A1A1 | #4D4D4D | Cozinha, detalhes, rótulos, opções inativas, aviso, ajuda dos campos |
 | `border` | #FFFFFF a 7% | #000000 a 7% | Borda de 1px de cards, linhas e campos |
-| `accent` | #B02525 | #B02525 | Faixa de “Land of Drizzle” e da aba selecionada. Nada mais. |
+| `accent` | #B02525 | #B02525 | Faixa de “Land of Drizzle”, da aba selecionada e do botão de filtros aberto ou em foco. Nada mais. |
 | `danger` | #F26B6B | #B02525 | Só mensagens e contornos de erro (D1) |
 | `focus` | #6677CC | #6677CC | Contorno de foco mais brilho `box-shadow: 0 0 8px 4px` na mesma cor a 25% |
 
 Texto sobre foto usa #EDEDED e #A1A1A1 nos dois temas. Nenhum texto usa #FFFFFF puro. O brilho de foco é `box-shadow`, não `filter: drop-shadow()`: o `drop-shadow()` não aceita espalhamento, e o navegador descarta a regra inteira (encontrado na Rodada C).
+
+**Tokens novos na v2.1**, já criados na coleção `sp · color` do Figma, com o mesmo nome em CSS. Valem só para o `status-message` e o fundo da folha de filtros; não entram em cards, texto corrido nem gráficos.
+
+| Token | Escuro | Claro | Uso |
+| --- | --- | --- | --- |
+| `success` | #4CC38A | #1A7F4B | Ícone e borda da mensagem de sucesso |
+| `warning` | #F5B94C | #8A5A00 | Ícone e borda da mensagem de aviso |
+| `info` | #8A9BE6 | #3D4FA8 | Ícone e borda da mensagem de informação |
+| `scrim` | #000000 a 60% | #000000 a 60% | Fundo atrás da folha de filtros no mobile |
+
+O texto das mensagens usa `text-primary` e `text-secondary`, nunca a cor do tom; o erro continua com `danger` (D1).
 
 ### RD-02 · Tipografia
 
@@ -288,6 +329,15 @@ A página mostra 10 restaurantes da edição 2026 do Guia MICHELIN São Paulo, a
 
 A ordem dentro de cada nível é alfabética, como no Figma. O nome oficial do D.O.M. tem ponto final. O endereço aparece igual nos dois idiomas. Os links da coluna Fonte são os `sourceUrl`: usados como estão, nunca derivados de um padrão.
 
+**Bairro (novo na v2.1).** Cada restaurante ganha o campo `area` em `content/restaurants.json`, com um destes valores. O filtro de cozinha usa o campo de cozinha que já existe; o de preço, o campo de preço.
+
+| `area` | en · pt-BR | Restaurantes |
+| --- | --- | --- |
+| `jardins` | Jardins · Jardins | D.O.M., Fame Osteria, Kuro, Murakami, Picchi |
+| `pinheiros` | Pinheiros · Pinheiros | Evvai, Jun Sakamoto, Maní |
+| `jardim-paulistano` | Jardim Paulistano · Jardim Paulistano | Tuju |
+| `paraiso` | Paraíso · Paraíso | Kan Suke |
+
 ### Regras dos dados
 
 - Os restaurantes ficam em `content/restaurants.json`, e o changelog em `content/changelog.json`. Nenhum componente tem nome, estrela ou texto de restaurante escrito no código.
@@ -295,7 +345,8 @@ A ordem dentro de cada nível é alfabética, como no Figma. O nome oficial do D
 - Cada foto tem texto alternativo em inglês e português, descrevendo o prato.
 - Campos obrigatórios: `id`, `name`, `stars` e `order`. Os outros podem ser `null`, e a página, o roteiro e o PDF funcionam sem eles (RF-12).
 - O roteiro guarda só `id`, ordem e nota de cada restaurante; nome, estrelas e endereço vêm sempre do arquivo de dados.
-- A v2.0 acrescenta ao changelog: 2026-12-19 · en “v2.0: build your itinerary and download it as a PDF.” · pt-BR “v2.0: monte seu roteiro e baixe em PDF.” (data do lançamento).
+- A v2.0 acrescenta ao changelog: 2026-12-?? · en “v2.0: build your itinerary and download it as a PDF.” · pt-BR “v2.0: monte seu roteiro e baixe em PDF.” (data do lançamento).
+- A v2.1 acrescenta ao changelog: 2026-12-?? · en “v2.1: filter by cuisine, price and neighborhood.” · pt-BR “v2.1: filtre por cozinha, preço e bairro.” (data do lançamento).
 
 ### Assets de produção
 
@@ -394,6 +445,27 @@ Todo texto de interface e do PDF vem desta tabela. O português da v1.1 foi revi
 
 Datas no formato do idioma: “December 21, 2026” e “21 de dezembro de 2026”. No nome do arquivo, `AAAA-MM-DD`.
 
+### Filtros e mensagens (novo na v2.1)
+
+Os estados Pronto e Erro do PDF usam as chaves `generate.ready` e `generate.error`, que já existem. Desfazer usa `itinerary.undo`.
+
+| Chave | en | pt-BR |
+| --- | --- | --- |
+| `filters.toggle` | Filters | Filtros |
+| `filters.toggle.sr` | Filters, {n} active / Filters, 1 active | Filtros, {n} ativos / Filtros, 1 ativo |
+| `filters.cuisine` / `price` / `area` | Cuisine / Price / Neighborhood | Cozinha / Preço / Bairro |
+| `filters.clear` | Clear filters | Limpar filtros |
+| `filters.apply` | Show {n} restaurants / Show 1 restaurant | Mostrar {n} restaurantes / Mostrar 1 restaurante |
+| `filters.close.sr` | Close filters | Fechar filtros |
+| `filters.results.sr` | {n} restaurants match / 1 restaurant matches | {n} restaurantes encontrados / 1 restaurante encontrado |
+| `filters.tierEmpty` | No restaurants in this tier match your filters. | Nenhum restaurante deste nível corresponde aos filtros. |
+| `filters.none.title` | No restaurants match | Nenhum restaurante encontrado |
+| `filters.none.body` | Remove a filter or clear them all. | Remova um filtro ou limpe todos. |
+| `toast.filtersCleared` | Filters cleared | Filtros limpos |
+| `banner.storage.title` | Your itinerary won’t be saved | Seu roteiro não será salvo |
+| `banner.storage.body` | This browser blocks storage, so your itinerary lasts until you close this tab. | Este navegador bloqueia o armazenamento; o roteiro dura até você fechar esta aba. |
+| `message.close.sr` | Close message | Fechar mensagem |
+
 ## Decisões registradas
 
 ### Da v1.1, atualizadas
@@ -440,18 +512,34 @@ Datas no formato do idioma: “December 21, 2026” e “21 de dezembro de 2026�
 | D11 | Componentes do roteiro como Web Components, em Light DOM (RNF-09). | Decidido |
 | D12 | Navigation API entre a seleção e o roteiro, com History API onde ela não existe (RNF-10). | Decidido |
 
+### Da Rodada E
+
+| ID | Decisão | Status |
+| --- | --- | --- |
+| D13 | Filtros por cozinha, preço e bairro; OU dentro de um grupo, E entre grupos. | Decidido |
+| D14 | Bairro em quatro chips (Jardins, Pinheiros, Jardim Paulistano, Paraíso), com o campo `area` novo nos dados. | Decidido |
+| D15 | Desktop aplica na hora; mobile abre folha inferior com “Mostrar N restaurantes”. | Decidido |
+| D16 | Filtros na URL, com `history.replaceState`. | Decidido |
+| D17 | Quatro mensagens de sistema; `role="alert"` só no erro. | Decidido |
+| D18 | Tokens `success`, `warning`, `info` e `scrim`, só para mensagens e a folha de filtros. | Decidido |
+| D19 | Faixa da frase destacada na altura toda da expressão (conserto do portão 3 da Rodada D). | Decidido |
+| D20 | O Desfazer da remoção do roteiro (D8) continua sem desenho e fica fora da Rodada E. | Decidido |
+| D21 | O portão 3 revisa só o novo e o alterado, em até 4 lotes. | Decidido |
+
 ## Critérios de lançamento
 
-A v2.0 pode ser publicada quando todos estes itens estiverem verificados, com evidência:
+A v2.1 pode ser publicada quando todos estes itens estiverem verificados, com evidência:
 
-1. Todos os requisitos Must atendidos, e os da v1.1 continuam passando.
-2. As metas da seção Resumo atingidas.
-3. As quatro combinações de tema e idioma revisadas em 1440×900 e 390×844, na entrada e na tela do roteiro.
-4. Os estados dos frames `states` e `d-components` conferidos no navegador.
-5. O fluxo completo executado: adicionar 3, remover 1, reordenar, gerar o PDF e encontrar 2 restaurantes na ordem escolhida, com as notas, nos dois idiomas.
-6. Os estados vazio, erro de formulário, gerando, pronto e erro de geração conferidos contra o Figma.
-7. Todos os assets passando no `lp-assets.mjs check`, sem exceções aceitas.
-8. A versão “run-d” salva no Figma e citada no cabeçalho.
+1. Todos os requisitos Must atendidos, e os da v2.0 continuam passando.
+2. As metas da seção Resumo atingidas na página de entrada com os filtros.
+3. As quatro combinações de tema e idioma revisadas em 1440×900 e 390×844 nas telas `e-01` a `e-07`.
+4. Os estados dos frames `states`, `d-components` e `components · feedback` conferidos no navegador.
+5. O fluxo de filtros executado: Japanese + `$$$` mostra Kan Suke e Kuro; somar Pinheiros leva ao estado sem resultado; Limpar mostra o toast; Desfazer volta aos 2; recarregar a URL mantém os filtros. Nos dois idiomas.
+6. O fluxo do roteiro da v2.0 executado de novo, com a mensagem de sucesso no PDF pronto e a de erro forçando uma falha.
+7. Com o armazenamento bloqueado no navegador, o banner de aviso aparece, fecha e não volta na mesma aba.
+8. Todos os assets passando no `lp-assets.mjs check`, sem exceções aceitas.
+9. O portão 3 cobre só o novo e o alterado: telas `e-01` a `e-07`, RF-29 a RF-38, os tokens novos e as linhas mudadas (RF-02, RF-22, RF-25), em até 4 lotes do `lp-capture`.
+10. A versão “run-e” salva no Figma e citada no cabeçalho.
 
 ## Mudanças em relação à v1.1
 
@@ -472,11 +560,26 @@ A v2.0 pode ser publicada quando todos estes itens estiverem verificados, com ev
 | Metas | LCP 3 s, CLS 0,25, INP 300 ms | LCP 2,5 s, CLS 0,1, INP 200 ms, Lighthouse ≥ 95 (D9) |
 | Ordem de tabulação do card | Card, depois o link Site | Botão de adicionar, card, link Site |
 
-## Antes da Rodada D
+### Da v2.0 para a v2.1
 
-- [ ] D7 a D10 decididos na aprovação (19/12/2026).
-- [ ] Salvar a versão “run-d” no Figma, com as páginas `run-c` e `run-d`, e preencher o version-id no cabeçalho.
-- [ ] Conferir o texto das telas do Figma contra o copy deck; onde divergirem, o copy deck manda.
+| Item | v2.0 | v2.1 |
+| --- | --- | --- |
+| Produto | Curadoria com roteiro e PDF | Mais filtros (RF-29 a RF-34) e mensagens de sistema (RF-35 a RF-38) |
+| Fontes da verdade visual | Páginas `run-c` e `run-d` | Mais `run-e` e `design-system` |
+| Cores | Token `danger` | Mais `success`, `warning`, `info` e `scrim` |
+| Faixa de “Land of Drizzle” | Metade da altura | Altura toda (D19) |
+| Sem `localStorage` | Sem mensagem | Banner de aviso (RF-36) |
+| PDF pronto e erro | Texto solto | `status-message` success e danger (RF-37, RF-38) |
+| Dados | Sem bairro | Campo `area` |
+| Harness | 0.3.0 | 0.4.0 |
+| Portão 3 | Todos os itens visuais | Só o novo e o alterado (D21) |
+
+## Antes da Rodada E
+
+- [ ] Aprovar a v2.1 e trocar o status no cabeçalho.
+- [ ] Salvar a versão “run-e” no Figma e preencher o version-id no cabeçalho.
+- [ ] Exportar este PRD para `docs/prd.md`, guardando o atual como `docs/prd-v2.0.md`.
+- [ ] Conferir a tabela de `area` contra os endereços.
 - [ ] Revisar o português das chaves novas.
-- [ ] Conseguir as fotos originais nos tamanhos mínimos, e as fontes em TTF para o PDF.
-- [ ] Definir a data da entrada de changelog da v2.0.
+- [ ] Instalar o harness 0.4.0 no projeto e passar o `lp-preflight` com saída 0.
+- [ ] Definir a data da entrada de changelog da v2.1.
