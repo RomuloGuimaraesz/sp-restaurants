@@ -462,3 +462,18 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
 - decisions:
   - accept (human, verbatim): "Yes, run gate 3 (Recommended)" — in answer to "Run the gate 3 visual review of the rendered page (≈25 captures across themes, languages, viewports, states and the PDF)?" 47 items are PENDING_VISUAL; matrices total 188 item×combination slots (≈25 distinct captures incl. reduced-motion, no-JS, hover/focus and PDF raster).
 - files: .lp/memory.md
+
+### #023 · 2026-12-19T17:36:32Z · lp-review · gate3 · round 1
+- state: VISUAL_REQUESTED → VISUAL_REJECTED
+- task: Limited gate 3 round 1 of the v2.0 cycle — verify and record three pre-investigated defects (D1 light-theme itinerary highlight contrast, D2 itinerary header 768–1023.98px, D3 cached PDF load promises) from the source; all other visual items stay out of review by human decision
+- started: 2026-12-19T17:36:32Z · finished: 2026-12-19T17:52:56Z
+- prd: docs/prd.md · sha256 c3c67cea797aa7f2663ff3bb5e573de2c8d1bad9676ea4b48a9a05e34c4bcb4a
+- design: .lp/figma/design.md · sha256 3fb4ae7ba29c12575ff642f3ac48c513aa72ca6aef02d3c2937fc2d241615813
+- base commit: 68eb0cc878ba3587075203df8dd8f17a6aa93e2a
+- result: REJECTED — full review in .lp/reviews/gate3-round1.md. 9 items FAILED: D1 (styles.css:1381–1383 keeps #EDEDED on #FAFAFA, reviewer-computed 1.12:1 vs the ≥3:1 large-text need for 20px bold, PRD 123) on C12/C28/C46/C51/C64; D2 (no header rules between 767.98 and 1023.98 breakpoints — styles.css:2226–2232 touches .itinerary-body only; human observation at 800/900px, screenshots .lp/screenshots/precheck/d2-800.png, d2-900.png) on C27/C46/C51/C64; D3 (pdf-generator.js:9–10/23–37/39–52 never reset libsPromise/fontsPromise on rejection; components.js:663–664/914–915 retry re-awaits the same rejected promise) on C43/C56/C66. 38 other both/visual items NOT_VERIFIED (out of review, human decision); 19 code items carried VERIFIED from gate 2 round 1 — site/ byte-unchanged since 4cbc5ac (git diff 4cbc5ac..HEAD = .lp/memory.md, .lp/reviews/gate2-round1.md, opencode.jsonc). 0 false claims (handoff deferred all rendered results, memory #020).
+- decisions:
+  - accept (human, gate 3 scope limitation, verbatim): "Gate 3 round 1 covers only three defects, already investigated outside this session. Every other visual item stays out of this review and is listed as not verified (human decision)."
+  - reject: gate 3 round 1 — the three defects above; fix goes back through lp-build and a gate 2 re-check before gate 3 round 2 (protocol §8).
+  - note (method): no browser, server, scripts or new captures this round per the human limitation; defects verified by reviewer source reads, greps and own contrast math; the 1023.98px query, selector and media greps were run by the reviewer; the D2 screenshots are human-checked evidence the reviewer read, and the D2 finding is recorded as the human's observation: "at 800px the pt-BR title is one word per line and overflows the 89px header; at 900px it is a cramped 3-line column".
+  - note (reviewer): archived the stale plain .lp/reviews/gate3-round1.md — verified byte-identical to .lp/reviews/v1.1/gate3-round1.md (cmp) — with git rm before writing this round's review (archive pattern #017/#019/#021); css-check not repeated: gate 2 round 1 ran it with a browser, 0 dropped, and no stylesheet changed since.
+- files: .lp/reviews/gate3-round1.md, .lp/screenshots/precheck/d2-800.png, .lp/screenshots/precheck/d2-900.png, .lp/memory.md
