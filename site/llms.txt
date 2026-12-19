@@ -1,6 +1,6 @@
 # SP Restaurants
 
-> A personal selection of 10 São Paulo restaurants with MICHELIN stars in the 2026 Guide. This is a personal Top 10 selection, not a ranking and not the complete MICHELIN Guide.
+> A personal selection of 10 São Paulo restaurants with MICHELIN stars in the 2026 Guide. Build your itinerary and download it as a PDF. This is a personal Top 10 selection, not a ranking and not the complete MICHELIN Guide.
 
 Independent project with no affiliation to Michelin. MICHELIN is a trademark of its owners.
 
@@ -8,8 +8,14 @@ Independent project with no affiliation to Michelin. MICHELIN is a trademark of 
 
 - English page: https://romuloguimaraesz.github.io/sp-restaurants/
 - Página em português: https://romuloguimaraesz.github.io/sp-restaurants/pt/
+- English itinerary and PDF screen: https://romuloguimaraesz.github.io/sp-restaurants/itinerary/
+- Tela de roteiro e PDF em português: https://romuloguimaraesz.github.io/sp-restaurants/pt/itinerary/
 - Machine-readable data: https://romuloguimaraesz.github.io/sp-restaurants/restaurants.json (site path under base: /restaurants.json)
 - Open Graph image: https://romuloguimaraesz.github.io/sp-restaurants/assets/images/og.jpg
+
+## Itinerary and PDF
+
+Visitors add starred restaurants from the cards using the add-to-itinerary toggle. A counter links to the itinerary screen (/itinerary/ in English, /pt/itinerary/ in Portuguese), where the list can be reordered by drag or move buttons, annotated with optional notes up to 200 characters, and prepared for a typographic A4 PDF. The short form takes an itinerary title (required, up to 60 characters), an optional name (up to 60 characters), a visit date (today or later) and the PDF language (English or Português, defaulting to the page language). The PDF includes the title, name if present, visit date and each chosen restaurant in the visitor's order with stars, cuisine, address, website and note; it has no photos and is generated in the browser. Everything stays on the device in localStorage (key sp-restaurants-itinerary with a format version); there is no account, backend or server-side storage. The hosted PDF library and fonts load only on the first Generate PDF click.
 
 ## Edition and verification
 
@@ -37,7 +43,7 @@ Independent project with no affiliation to Michelin. MICHELIN is a trademark of 
 - Kuro — Japanese; $$$; website: https://kuroeshiro.com.br/; address: Rua Padre João Manuel 712, São Paulo, 01411-000, Brasil; photo: Nani Rodrigues; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/kuro
 - Maní — Creative; $$$; website: https://www.restaurantemani.com.br/; address: Rua Joaquim Antunes 210, São Paulo, 05415-000, Brasil; photo: Juliana Primon; source: https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/mani
 - Murakami — Japanese; $$$$; website: https://www.murakamimu.com/; address: Alameda Lorena 1186, São Paulo, 01424-004, Brasil; photo: Estúdio Mió; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/murakami
-- Picchi — Italian; $$$$; website: https://restaurantepicchi.com.br/; address: Rua Oscar Freire 533, São Paulo, 01426-001, Brasil; photo: Erica Mayumi; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/picchi
+- Picchi — Italian; $$$$; website: https://restaurantepicchi.com.br/; address: Rua Oscar Freire 533, São Paulo, 01426-001, Brasil; photo: Erika Mayumi; source: https://guide.michelin.com/us/en/sao-paulo-region/sao-paulo/restaurant/picchi
 
 ## Data model
 
@@ -47,6 +53,6 @@ restaurants.json contains edition, editionDate, verifiedAt and restaurants[]. Re
 
 - This is an independent project, with no affiliation to Michelin. MICHELIN is a trademark of its owners.
 - Stars are stored as the number of MICHELIN stars (1, 2 or 3); the page groups restaurants by stars and then by their order field.
-- Changing a restaurant's stars in content/restaurants.json and rebuilding moves it to that tier and updates this file, restaurants.json, the page and its JSON-LD.
+- Changing a restaurant's stars in content/restaurants.json and rebuilding moves it to that tier and updates this file, restaurants.json, the entry page, JSON-LD, the itinerary rows and the PDF.
 - Interface copy lives in content/en.json and content/pt-BR.json.
 - Photo credits and the non-affiliation notice are required.
