@@ -672,3 +672,30 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - `node .agents/skills/lp-build/scripts/lp-capture.mjs validate` — exit 0, 3 batches, 30 captures
   - `node .agents/skills/lp-build/scripts/lp-assets.mjs check` — exit 0, 31 files, all listed assets pass
 - files: content/restaurants.json, content/en.json, content/pt-BR.json, content/changelog.json, scripts/build.mjs, scripts/validate.mjs, site/assets/css/styles.css, site/assets/js/filters.js, site/assets/js/main.js, site/assets/js/itinerary-store.js, site/index.html, site/pt/index.html, site/itinerary/index.html, site/pt/itinerary/index.html, site/restaurants.json, site/llms.txt, .lp/handoff.md, .lp/memory.md
+
+### #033 · 2026-12-20T00:00:22Z · lp-review · gate2 · round 1
+- state: IMPLEMENTED → CODE_VERIFIED
+- task: Gate 2 round 1 code review of .lp/handoff.md against source at base b63eb65 (HEAD 8fef315); Round E v2.1 checklist C1–C19, run-e snapshot
+- started: 2026-12-20T00:00:22Z · finished: 2026-12-20T00:10:44Z
+- prd: docs/prd.md · sha256 fc844603a9b3edfebaf21d1d6e6e63e81b6c5374828e1e8bfcf8c0fa03b6c5fb
+- design: .lp/figma/design.md · sha256 612e5c07f44fe23fa0c96684c919d8f3dc006aa09d6b2f8fe843a006898bda44
+- base commit: b63eb65b9472bd4ca505fc22fb604212a66960be
+- result: gate 2 round 1 PASSED → CODE_VERIFIED. All 19 items checked against source: 4 `code` items (C2, C17, C18, C19) VERIFIED with reviewer-found file:line evidence; 13 `both` + 2 `manual` items (C12/C14) have their code-readable clauses VERIFIED and rendered/runtime clauses PENDING_VISUAL (manual precheck set per human #029 OQ5); 0 FAILED, 0 NOT_VERIFIED; 0 false claims. Full table in .lp/reviews/gate2-round1.md.
+- checks run by reviewer: `lp-state.mjs check` exit 0 (chain/hashes/harness OK, state IMPLEMENTED #032); `git status --porcelain` clean (the opencode.jsonc note in #032 is stale — last touched b6ae151, before the base); `git diff --name-status b63eb65..HEAD` = exactly the 18 declared files, no undeclared changes (components.js/router.js/i18n.js/pdf-generator.js/assets byte-identical — D20 holds); `npm test` 24/24 in my run (incl. rebuild byte-identical, HTTP 200 all pages + every CSS url(), single-alert, copy-deck/area assertions); own `lp-assets.mjs check` exit 0 31 files "all listed assets pass"; own `lp-capture.mjs validate` exit 0 (3 batches, 30 captures); own reads/greps: 10 PRD-table area values (restaurants.json:12,33,54,75,96,117,138,159,180,201), en/pt-BR copy keys vs PRD 454–467 incl. curly-apostrophe strings + 5 approved drafted keys, tokens #4CC38A/#F5B94C/#8A9BE6/#00000099 dark :70–73 & #1A7F4B/#8A5A00/#3D4FA8 light :145–148, accent `var(--color-accent)` exactly 4 uses (band/tab/toggle bars), uniform `box-shadow: 0 0 8px 4px var(--color-focus-glow)` at 8 focus rules and zero `filter: drop-shadow` in the Round E block, backdrop-filter only 4px nav + 8px video toggle, role="alert" once per itinerary page (summary is role=group), OR/AND + normalizeState + replaceState in filters.js, sheet trap/Esc/discard/focus-return/scroll-lock, language preserves query (main.js:73–102), banner itinerary-only + window.name dismissal, PDF ready/error JS (components.js:874–948), changelog last-newest logic + built footer v2.1 both locales, annotation/frame-sample grep clean, CSS url() targets resolve; browser css-check on the entry page (Chrome/152): styles.css 1235 declarations checked, 0 dropped, 3 unknown-prefixed fallbacks; 23 requests 0 failed; 0 console errors (itinerary `../assets` unloadable in the in-app preview — viewer restriction, not a site defect; covered by the project HTTP test and gate 3).
+- decisions:
+  - accept (evidence): all `code` items VERIFIED with file:line; all `both`/`manual` code sides VERIFIED; rendered clauses stay PENDING_VISUAL and are never passed on code alone (human #029 OQ5).
+  - accept (evidence): no undeclared changes vs the handoff file list; the builder's stale opencode.jsonc note does not affect the clean-tree requirement (informational, not a finding against the implementation).
+  - note (gate 3): pending — 15 PENDING_VISUAL items; 3 batches × 30 captures; human-checked manual precheck set (storage blocked on 4 pages, forced PDF error, chip keyboard focus, warning banner); watch: sheet clear-link commits immediately while open (matches C6 — confirm toast renders from the open sheet), toast close returns focus to the toggle, C44-style out-of-pipeline clauses from #005 remain out of the final status line if visual review declines.
+- files: .lp/reviews/gate2-round1.md, .lp/memory.md
+
+### #034 · 2026-12-20T00:00:22Z · lp-review · gate2 · round 1
+- state: CODE_VERIFIED → VISUAL_REQUESTED
+- task: Record the human's agreement to the gate 3 visual review after gate 2 round 1 passed (Round E, PRD v2.1)
+- started: 2026-12-20T00:00:22Z · finished: 2026-12-20T00:12:18Z
+- prd: docs/prd.md · sha256 fc844603a9b3edfebaf21d1d6e6e63e81b6c5374828e1e8bfcf8c0fa03b6c5fb
+- design: .lp/figma/design.md · sha256 612e5c07f44fe23fa0c96684c919d8f3dc006aa09d6b2f8fe843a006898bda44
+- base commit: b63eb65b9472bd4ca505fc22fb604212a66960be
+- result: human agreed to the visual review; gate 3 runs in a fresh session (protocol §8, one gate per run).
+- decisions:
+  - accept (human, visual review, verbatim): "Yes, run gate 3 (Recommended)" — 15 PENDING_VISUAL items (C1, C3–C11, C13–C16); 30 declared captures in 3 batches (b1 12 desktop filters/flow, b2 10 mobile/light/pt + highlight, b3 8 toast/PDF-ready/changelog, ≤4 per D21), plus the human-checked manual precheck set (localStorage blocked on all 4 pages, forced PDF error, chip keyboard focus, warning banner). C44-style out-of-pipeline clauses from #005 remain outside the round-E scope.
+- files: .lp/memory.md
