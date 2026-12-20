@@ -1,0 +1,507 @@
+{
+  "browser": "Chrome/151.0.7922.137",
+  "base": "http://localhost:4174/",
+  "batches": [
+    "b2"
+  ],
+  "captures": [
+    {
+      "batch": "b2",
+      "id": "c-filter-active-1440-light-pt",
+      "items": [
+        "C3",
+        "C4",
+        "C6",
+        "C9"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "light",
+      "lang": "pt-BR",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-active-1440-light-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-filter-closed-390-dark-en",
+      "items": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-closed-390-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-filter-sheet-390-dark-en",
+      "items": [
+        "C3",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": ".filter-toggle",
+        "wait": 400
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-sheet-390-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-filter-sheet-390-dark-pt",
+      "items": [
+        "C3",
+        "C4",
+        "C5",
+        "C9",
+        "C16"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": {
+        "action": "click",
+        "selector": ".filter-toggle",
+        "wait": 400
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-sheet-390-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-filter-sheet-390-light-pt",
+      "items": [
+        "C3",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "light",
+      "lang": "pt-BR",
+      "state": {
+        "action": "click",
+        "selector": ".filter-toggle",
+        "wait": 400
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-sheet-390-light-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-highlight-1440-dark-en",
+      "items": [
+        "C1"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-highlight-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-highlight-1440-light-en",
+      "items": [
+        "C1"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "light",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-highlight-1440-light-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-highlight-1440-dark-pt",
+      "items": [
+        "C1"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-highlight-1440-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-highlight-390-dark-pt",
+      "items": [
+        "C1"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-highlight-390-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b2",
+      "id": "c-filter-noresults-390-dark-pt",
+      "items": [
+        "C8"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-noresults-390-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Este é um projeto independente, sem afil",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    }
+  ],
+  "findings": 0
+}
