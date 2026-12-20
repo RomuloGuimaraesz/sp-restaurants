@@ -1,0 +1,74 @@
+{
+  "1-banner": {
+    "exists": false,
+    "hidden": true,
+    "text": ""
+  },
+  "2-banner": {
+    "exists": false,
+    "hidden": true,
+    "text": ""
+  },
+  "3-banner": {
+    "exists": true,
+    "hidden": false,
+    "text": "Your itinerary won’t be saved\n    This browser blocks storage, so your itinerary lasts until you close this tab."
+  },
+  "4-banner": {
+    "exists": true,
+    "hidden": false,
+    "text": "Seu roteiro não será salvo\n    Este navegador bloqueia o armazenamento; o roteiro dura até você fechar esta aba."
+  },
+  "5-theme": {
+    "theme": "light",
+    "banner": {
+      "exists": true,
+      "hidden": false,
+      "text": "Your itinerary won’t be saved\n    This browser blocks storage, so your itinerary lasts until you close this tab."
+    }
+  },
+  "6-banner": {
+    "exists": true,
+    "hidden": true,
+    "text": "Your itinerary won’t be saved\n    This browser blocks storage, so your itinerary lasts until you close this tab."
+  },
+  "7-banner": {
+    "exists": true,
+    "hidden": true,
+    "text": "Your itinerary won’t be saved\n    This browser blocks storage, so your itinerary lasts until you close this tab."
+  },
+  "pdf-en-err": {
+    "errVisible": true,
+    "hidden": false,
+    "text": "The PDF couldn’t be generated.\n    Nothing you entered was lost. Try again, or use your browser's Print and choose Save as PDF.\n  \n  \n  \n\n      Try again\n      Print instead",
+    "retryText": "Try again",
+    "printText": "Print instead",
+    "generatingBtn": true
+  },
+  "pdf-pt-err": {
+    "errVisible": true,
+    "hidden": false,
+    "text": "Não foi possível gerar o PDF.\n    Nada do que você digitou foi perdido. Tente de novo ou use Imprimir do navegador e escolha Salvar como PDF.\n  \n  \n  \n\n      Tentar de novo\n      Imprimir pelo navegador",
+    "retryText": "Tentar de novo",
+    "printText": "Imprimir pelo navegador",
+    "generatingBtn": true
+  },
+  "10-focus": {
+    "focused": {
+      "cls": "filter-chip",
+      "group": "cuisine",
+      "value": "modern",
+      "scope": "panel",
+      "tag": "BUTTON",
+      "text": "Modern"
+    },
+    "focusStyle": {
+      "cls": "filter-chip",
+      "outline": "rgb(102, 119, 204) solid 2px",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "boxShadow": "rgba(102, 119, 204, 0.25) 0px 0px 8px 4px",
+      "matchesFocusVisible": true
+    }
+  }
+}

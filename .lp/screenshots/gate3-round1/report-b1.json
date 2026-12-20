@@ -1,0 +1,613 @@
+{
+  "browser": "Chrome/151.0.7922.137",
+  "base": "http://localhost:4173/",
+  "batches": [
+    "b1"
+  ],
+  "captures": [
+    {
+      "batch": "b1",
+      "id": "c-filter-closed-1440-dark-en",
+      "items": [
+        "C3",
+        "C4"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-closed-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-open-1440-dark-en",
+      "items": [
+        "C3",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": ".filter-toggle",
+        "wait": 400
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-open-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-japanese-1440-dark-en",
+      "items": [
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-japanese-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-noresults-1440-dark-en",
+      "items": [
+        "C4",
+        "C8",
+        "C9"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-noresults-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "This is an independent project, with no ",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-flow-japanese-price3-1440-dark-en",
+      "items": [
+        "C3",
+        "C7",
+        "C16"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-flow-japanese-price3-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-flow-noresults-1440-dark-en",
+      "items": [
+        "C7",
+        "C8",
+        "C16"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-flow-noresults-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "This is an independent project, with no ",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-query-pt-1440-dark-pt",
+      "items": [
+        "C3",
+        "C7",
+        "C9"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-query-pt-1440-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Este é um projeto independente, sem afil",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-toggle-focus-1440-dark-en",
+      "items": [
+        "C4"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "focus",
+        "selector": ".filter-toggle"
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-toggle-focus-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": {
+        "focused": "button",
+        "outline": "4px solid rgb(102, 119, 204)",
+        "shadow": "rgba(102, 119, 204, 0.25) 0px 0px 8px 4px"
+      },
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-panel-1024-dark-en",
+      "items": [
+        "C4",
+        "C5"
+      ],
+      "viewport": "1024x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": ".filter-toggle",
+        "wait": 400
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-panel-1024-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-noresults-1440-light-en",
+      "items": [
+        "C8"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "light",
+      "lang": "en",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-noresults-1440-light-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "This is an independent project, with no ",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-chip-selected-1440-dark-en",
+      "items": [
+        "C3"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": ".filter-toggle",
+        "wait": 400
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-chip-selected-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b1",
+      "id": "c-filter-active-1440-dark-pt",
+      "items": [
+        "C3",
+        "C4",
+        "C6",
+        "C9"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": null,
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round1/c-filter-active-1440-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    }
+  ],
+  "findings": 0
+}

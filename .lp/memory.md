@@ -699,3 +699,11 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
 - decisions:
   - accept (human, visual review, verbatim): "Yes, run gate 3 (Recommended)" — 15 PENDING_VISUAL items (C1, C3–C11, C13–C16); 30 declared captures in 3 batches (b1 12 desktop filters/flow, b2 10 mobile/light/pt + highlight, b3 8 toast/PDF-ready/changelog, ≤4 per D21), plus the human-checked manual precheck set (localStorage blocked on all 4 pages, forced PDF error, chip keyboard focus, warning banner). C44-style out-of-pipeline clauses from #005 remain outside the round-E scope.
 - files: .lp/memory.md
+
+### Progress · 2026-12-20T00:41:17Z · lp-review · gate3 · round 1
+- started: 2026-12-20T00:28:55Z
+- batch: b1 (1 of 3)
+- items: C3 VERIFIED (b1 + chip-focus precheck), C4 VERIFIED (b1 clauses), C5 VERIFIED (desktop clauses), C6 VERIFIED (dark clauses), C7 VERIFIED, C8 NOT_VERIFIED for the light combination (capture rendered dark; dark clauses VERIFIED), C9 VERIFIED (b1 clauses), C16 VERIFIED (b1 flow clauses); C1/C10/C11/C12/C13/C14/C15 untouched pending b2/b3 + manual set
+- review: .lp/reviews/gate3-round1.md · captures: .lp/screenshots/gate3-round1/
+- finding: lp-capture run exit 0, 12/12 captures, 0 report findings; top issue — no light combination can render from the approved plan (site defaults to explicit dark per PRD RF-10, lp-capture only emulates prefers-color-scheme; plan seeds no sp-restaurants-theme storage key in any light capture; b2 ×3 and b3 ×2 light captures affected the same way); user offered three paths in the review Questions (manual light precheck / plan amendment via gate 1 / not-verified carve-out) — must be resolved before the round verdict
+- evidence: precheck set copied to .lp/screenshots/gate3-round1/precheck-e/ (11 files, sizes matched, cmp exit 0 on chip-focus-en.png + results.json; config allowance d7b105f)
