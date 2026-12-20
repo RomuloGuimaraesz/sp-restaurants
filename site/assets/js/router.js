@@ -69,6 +69,12 @@ export function createRouter({ onApply }) {
         return;
       }
       if (!isInternalUrl(url)) return;
+      /* history.replaceState (filter query updates) fires a navigate event with
+         navigationType "replace" and canIntercept. The page has already updated
+         its URL and state synchronously, so intercepting would refetch the
+         document and replace <body>, losing focus, the open panel/sheet and the
+         toast. Let the browser finish the same-document replace untouched. */
+      if (event.navigationType === "replace" && url.pathname === window.location.pathname) return;
       event.intercept({
         handler: async () => {
           try {

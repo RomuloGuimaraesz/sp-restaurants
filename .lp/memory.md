@@ -742,3 +742,23 @@ Outcome entry (lp-review, after its own entry, at DELIVERED or ESCALATED):
   - note (this run): the previous run's Stop entry (BUDGET_EXHAUSTED, 2026-12-20T01:31:07Z) left b3 captured-but-unjudged; this run completes that work. The same run hit its step budget before writing the review and was finished on the human's instruction "Finish only, no new investigation" — no captures, servers or browsers were started and no source was re-read for the toast cause.
 - files: .lp/reviews/gate3-round1.md, .lp/screenshots/gate3-round1/precheck-e/toast/ (11 files), .lp/memory.md
 
+
+### #036 · 2026-12-20T02:04:42Z · lp-build · implement · round 2
+- state: VISUAL_REJECTED → IMPLEMENTED
+- task: Fix round for gate 3 round 1 (VISUAL_REJECTED, #035) — stop router interception of same-path, query-only replace navigations so filter updates no longer refetch and replace the document body
+- started: 2026-12-20T02:04:42Z · finished: 2026-12-20T02:07:52Z
+- prd: docs/prd.md · sha256 fc844603a9b3edfebaf21d1d6e6e63e81b6c5374828e1e8bfcf8c0fa03b6c5fb
+- design: .lp/figma/design.md · sha256 612e5c07f44fe23fa0c96684c919d8f3dc006aa09d6b2f8fe843a006898bda44
+- base commit: b63eb65b9472bd4ca505fc22fb604212a66960be (implementation baseline; fix round started at HEAD be8490332e357dbcecb6ec49ee345416f4842b73)
+- result: 1 root-cause fix for all gate 3 round 1 failures — site/assets/js/router.js:72–77 now returns before event.intercept() when a Navigation API navigate event has navigationType === "replace" and the destination pathname equals window.location.pathname, so history.replaceState() from writeQuery() (filters.js:81) stays a same-document URL update; no body refetch/replaceChildren. Fixes C11 toast wiped at +115.5 ms, C6 toast clause, C16 toast+Undo flow clause, and the wider blast radius (chip focus, open panel/sheet preserved). C10 toast layout becomes observable (CSS/markup unchanged); C13 focus code unchanged at components.js:923–935 and its measurement remains for gate 3 round 2 (capture plan not modified — plan change requires gate 1). Added validate.mjs regression assertion for the same-path replace guard; build byte-identical, npm test 24/24, lp-capture validate exit 0 (3 batches, 30 captures), lp-assets check --supplier human exit 0 (28 human files).
+- decisions:
+  - accept (reviewer diagnosis #035, used as the issue to fix): replaceState → Navigation API navigate (navigationType "replace", canIntercept true) → router intercept → fetch/body.replaceChildren discarded the toast; fix in router.js, not a toast patch.
+  - scope: only site/assets/js/router.js and the supporting validate.mjs assertion changed; no styles, copy, markup, capture-plan or checklist changes; C1–C5, C7–C9, C12, C14, C15, C17–C19 untouched; non-blocking PDF meta line note ("1 restaurants") left for next PRD version.
+  - note: no browser or lp-capture run used (builder); rendered re-judgment of C6/C10/C11/C13/C16 remains for gate 3 round 2 after gate 2 re-check.
+- commands:
+  - `node .agents/skills/lp-build/scripts/lp-state.mjs check` — exit 0, state VISUAL_REJECTED (#035), hashes and harness unchanged
+  - `node .agents/skills/lp-build/scripts/lp-assets.mjs check --supplier human` — exit 0, 28 of 31 files (human rows), all listed assets pass
+  - `npm run build` — passed, byte-identical output
+  - `npm test` — passed 24/24 checks
+  - `node .agents/skills/lp-build/scripts/lp-capture.mjs validate` — exit 0, 3 batches, 30 captures, valid
+- files: site/assets/js/router.js, scripts/validate.mjs, .lp/handoff.md, .lp/memory.md

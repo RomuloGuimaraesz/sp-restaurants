@@ -495,6 +495,10 @@ check("JS architecture: Light DOM Web Components, single store, router and lazy 
   assert.ok(router.includes("history.pushState"), "History API fallback missing");
   assert.ok(router.includes('addEventListener("popstate"'), "History API popstate fallback missing");
   assert.ok(router.includes("startViewTransition"), "View Transitions support missing");
+  assert.ok(
+    router.includes('event.navigationType === "replace"') && router.includes("url.pathname === window.location.pathname"),
+    "router must not intercept same-path replace navigations (history.replaceState filter updates)",
+  );
   assert.ok(pdf.includes("../vendor/") && pdf.includes("../fonts/pdf/"), "PDF library/fonts must be local");
   assert.ok(!/https?:\/\//.test(pdf.replace(/https?:\/\/github\.com\/Hopding\/pdf-lib/g, "")), "unexpected external URL in pdf-generator.js");
   const htmlFiles = ["index.html", "pt/index.html", "itinerary/index.html", "pt/itinerary/index.html"];
