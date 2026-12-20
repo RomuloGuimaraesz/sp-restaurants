@@ -1,0 +1,240 @@
+{
+  "url": "http://localhost:4174/?cuisine=japanese",
+  "startedAt": "2026-12-20T01:33:21.462Z",
+  "marks": [
+    {
+      "requestedMs": 100,
+      "actualMs": 101,
+      "hiddenAttr": true,
+      "hiddenProperty": true,
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "position": "fixed",
+      "zIndex": "70",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullyInViewport": true,
+      "intersectsViewport": false,
+      "role": "status",
+      "className": "status-message status-message--toast status-message--info filter-toast",
+      "text": "Filters cleared Showing all 10 restaurants. Undo"
+    },
+    {
+      "requestedMs": 500,
+      "actualMs": 501,
+      "hiddenAttr": true,
+      "hiddenProperty": true,
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "position": "fixed",
+      "zIndex": "70",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullyInViewport": true,
+      "intersectsViewport": false,
+      "role": "status",
+      "className": "status-message status-message--toast status-message--info filter-toast",
+      "text": "Filters cleared Showing all 10 restaurants. Undo"
+    },
+    {
+      "requestedMs": 1000,
+      "actualMs": 1139,
+      "hiddenAttr": true,
+      "hiddenProperty": true,
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "position": "fixed",
+      "zIndex": "70",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullyInViewport": true,
+      "intersectsViewport": false,
+      "role": "status",
+      "className": "status-message status-message--toast status-message--info filter-toast",
+      "text": "Filters cleared Showing all 10 restaurants. Undo"
+    },
+    {
+      "requestedMs": 3000,
+      "actualMs": 3002,
+      "hiddenAttr": true,
+      "hiddenProperty": true,
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "position": "fixed",
+      "zIndex": "70",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullyInViewport": true,
+      "intersectsViewport": false,
+      "role": "status",
+      "className": "status-message status-message--toast status-message--info filter-toast",
+      "text": "Filters cleared Showing all 10 restaurants. Undo"
+    },
+    {
+      "requestedMs": 7000,
+      "actualMs": 7001,
+      "hiddenAttr": true,
+      "hiddenProperty": true,
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "position": "fixed",
+      "zIndex": "70",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullyInViewport": true,
+      "intersectsViewport": false,
+      "role": "status",
+      "className": "status-message status-message--toast status-message--info filter-toast",
+      "text": "Filters cleared Showing all 10 restaurants. Undo"
+    }
+  ],
+  "screenshot": {
+    "file": "toast-500ms.png",
+    "capturedAtMs": 1139
+  },
+  "browser": "Chrome/151.0.7922.137",
+  "preClick": {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "url": "http://localhost:4174/?cuisine=japanese",
+    "activeBarHidden": false,
+    "clearLinkCount": 4,
+    "firstClearLink": {
+      "text": "Clear filters",
+      "display": "flex",
+      "visibility": "visible",
+      "rect": {
+        "x": 335.0625,
+        "y": 375.5,
+        "width": 72.703125,
+        "height": 25
+      },
+      "inViewport": true
+    },
+    "toast": {
+      "hiddenAttr": true,
+      "hiddenProperty": true,
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "position": "fixed",
+      "zIndex": "70",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullyInViewport": true,
+      "intersectsViewport": false,
+      "role": "status",
+      "className": "status-message status-message--toast status-message--info filter-toast",
+      "text": "Filters cleared Showing all 10 restaurants. Undo"
+    },
+    "toastEvents": null
+  },
+  "clickInfo": {
+    "x": 371.4140625,
+    "y": 388,
+    "hitIsLink": true,
+    "hitTag": "BUTTON",
+    "hitClass": "clear-link"
+  },
+  "click": {
+    "method": "real mouse event",
+    "toastUnhidden": true
+  },
+  "after": {
+    "url": "http://localhost:4174/",
+    "activeBarHidden": true,
+    "toastEvents": [
+      {
+        "at": 0,
+        "event": "click",
+        "target": "clear-link"
+      },
+      {
+        "at": 20,
+        "event": "mutation",
+        "attribute": "hidden",
+        "hidden": false
+      }
+    ]
+  }
+}

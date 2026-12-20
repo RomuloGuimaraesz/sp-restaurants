@@ -1,0 +1,25 @@
+127.0.0.1 - - [19/Dec/2026 22:41:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/fonts/ubuntu-400.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/fonts/ubuntu-700.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/fonts/figtree-400.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/css/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/fonts/figtree-700.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/fonts/figtree-500.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/responsive/evvai-500.avif HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/js/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/video/drizzle-poster.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/svg/chevron.svg HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/js/itinerary-store.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/js/i18n.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/js/components.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/js/router.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/js/filters.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/pavement.png HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/responsive/dom-500.avif HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/responsive/tuju-1000.avif HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/responsive/jun-sakamoto-500.avif HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/responsive/fame-osteria-500.avif HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 22:42:09] "GET /assets/images/responsive/kan-suke-500.avif HTTP/1.1" 200 -
