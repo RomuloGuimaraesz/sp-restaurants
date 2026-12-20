@@ -1,0 +1,428 @@
+{
+  "browser": "Chrome/151.0.7922.137",
+  "base": "http://localhost:4175/",
+  "batches": [
+    "b3"
+  ],
+  "captures": [
+    {
+      "batch": "b3",
+      "id": "c-toast-clear-1440-dark-en",
+      "items": [
+        "C9",
+        "C10",
+        "C11",
+        "C16"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": ".clear-link",
+        "wait": 800
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-toast-clear-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-toast-clear-1440-light-pt",
+      "items": [
+        "C9",
+        "C10",
+        "C11",
+        "C16"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "light",
+      "lang": "pt-BR",
+      "state": {
+        "action": "click",
+        "selector": ".clear-link",
+        "wait": 800
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-toast-clear-1440-light-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-toast-clear-390-dark-pt",
+      "items": [
+        "C10",
+        "C11"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": {
+        "action": "click",
+        "selector": ".clear-link",
+        "wait": 800
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-toast-clear-390-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-pdf-ready-1440-dark-en",
+      "items": [
+        "C9",
+        "C10",
+        "C13",
+        "C16"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": "[data-generate-button]",
+        "wait": 3000
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-pdf-ready-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Your itinerary",
+          "font": "Ubuntu",
+          "size": "32px",
+          "lineHeight": "normal",
+          "weight": "700",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "This is an independent project, with no ",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-pdf-ready-390-dark-pt",
+      "items": [
+        "C10",
+        "C13"
+      ],
+      "viewport": "390x844",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": {
+        "action": "click",
+        "selector": "[data-generate-button]",
+        "wait": 3000
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-pdf-ready-390-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro",
+        "Claro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Seu roteiro",
+          "font": "Ubuntu",
+          "size": "32px",
+          "lineHeight": "normal",
+          "weight": "700",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Este é um projeto independente, sem afil",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-pdf-ready-1440-light-en",
+      "items": [
+        "C10",
+        "C13"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "light",
+      "lang": "en",
+      "state": {
+        "action": "click",
+        "selector": "[data-generate-button]",
+        "wait": 3000
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-pdf-ready-1440-light-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Your itinerary",
+          "font": "Ubuntu",
+          "size": "32px",
+          "lineHeight": "normal",
+          "weight": "700",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "This is an independent project, with no ",
+          "font": "Ubuntu",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-changelog-footer-1440-dark-en",
+      "items": [
+        "C15"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "en",
+      "state": {
+        "action": "scroll",
+        "selector": ".site-footer"
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-changelog-footer-1440-dark-en.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Land of Drizzle",
+        "English",
+        "Português",
+        "System",
+        "Dark"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "en",
+        "h1Count": 1,
+        "h1": {
+          "text": "Top 10 Michelin-starred restaurants in t",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    },
+    {
+      "batch": "b3",
+      "id": "c-changelog-footer-1440-dark-pt",
+      "items": [
+        "C15"
+      ],
+      "viewport": "1440x900",
+      "colorScheme": "dark",
+      "lang": "pt-BR",
+      "state": {
+        "action": "scroll",
+        "selector": ".site-footer"
+      },
+      "reducedMotion": false,
+      "screenshot": ".lp/screenshots/gate3-round2/c-changelog-footer-1440-dark-pt.png",
+      "findings": [],
+      "overImage": [
+        "Restaurants",
+        "Terra da Garoa",
+        "English",
+        "Português",
+        "Sistema",
+        "Escuro"
+      ],
+      "focus": null,
+      "measured": {
+        "lang": "pt-BR",
+        "h1Count": 1,
+        "h1": {
+          "text": "Os 10 restaurantes estrelados do Guia Mi",
+          "font": "Ubuntu",
+          "size": "20px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#ededed"
+        },
+        "body": {
+          "text": "Rua Manoel da Nóbrega 76 - Loja 12, São ",
+          "font": "Figtree",
+          "size": "16px",
+          "lineHeight": "normal",
+          "weight": "400",
+          "trackingEm": 0,
+          "color": "#a1a1a1"
+        },
+        "background": "#000000",
+        "capped": false
+      }
+    }
+  ],
+  "findings": 0
+}

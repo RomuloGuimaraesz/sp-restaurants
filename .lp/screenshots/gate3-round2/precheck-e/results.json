@@ -1,0 +1,1258 @@
+{
+  "startedAt": "2026-12-20T02:26:24.660Z",
+  "base": "http://localhost:4175",
+  "cases": {
+    "1a-clear-timeout": {
+      "expect": "initial 2 results; after click URL clears & 10 results; toast visible at 500ms and 3s, gone by 7s (6000ms timer)",
+      "initial": {
+        "url": "http://localhost:4175/?cuisine=japanese&price=3",
+        "pathname": "/",
+        "search": "?cuisine=japanese&price=3",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": true,
+        "visibleCards": [
+          "Kan Suke",
+          "Kuro"
+        ],
+        "visibleCount": 2,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "true",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1344
+          },
+          "matchesToggle": false
+        }
+      },
+      "clearClick": {
+        "x": 409.8,
+        "y": 375.5,
+        "w": 72.7,
+        "h": 25,
+        "cx": 446.1,
+        "cy": 388,
+        "hit": {
+          "ok": true,
+          "hit": "BUTTON.clear-link"
+        },
+        "method": "mouse"
+      },
+      "at500": {
+        "elapsedMs": 501,
+        "screenshotAtMs": 897,
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": false,
+          "visible": true,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 64,
+            "y": 812,
+            "w": 360,
+            "h": 72
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1736
+          },
+          "matchesToggle": false
+        }
+      },
+      "at3s": {
+        "elapsedMs": 3002,
+        "screenshotAtMs": 3364,
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": false,
+          "visible": true,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 64,
+            "y": 812,
+            "w": 360,
+            "h": 72
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1736
+          },
+          "matchesToggle": false
+        }
+      },
+      "at7s": {
+        "elapsedMs": 7001,
+        "screenshotAtMs": 7479,
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1736
+          },
+          "matchesToggle": false
+        }
+      }
+    },
+    "1b-clear-hover": {
+      "expect": "mouse over toast from 1s to 8s pauses dismissal; toast still visible at 8s",
+      "initial": {
+        "url": "http://localhost:4175/?cuisine=japanese&price=3",
+        "pathname": "/",
+        "search": "?cuisine=japanese&price=3",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": true,
+        "visibleCards": [
+          "Kan Suke",
+          "Kuro"
+        ],
+        "visibleCount": 2,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "true",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1344
+          },
+          "matchesToggle": false
+        }
+      },
+      "clearClick": {
+        "x": 409.8,
+        "y": 375.5,
+        "w": 72.7,
+        "h": 25,
+        "cx": 446.1,
+        "cy": 388,
+        "hit": {
+          "ok": true,
+          "hit": "BUTTON.clear-link"
+        },
+        "method": "mouse"
+      },
+      "hoverEnterAtMs": 1012,
+      "toastRect": {
+        "x": 64,
+        "y": 812,
+        "w": 360,
+        "h": 72,
+        "cx": 244,
+        "cy": 848
+      },
+      "hoverPointer": {
+        "x": 244,
+        "y": 848
+      },
+      "hoverCheck": {
+        "elapsedMs": 1263,
+        "hovered": true,
+        "visible": true
+      },
+      "at3s": {
+        "elapsedMs": 3066,
+        "screenshotAtMs": 3497,
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": false,
+          "visible": true,
+          "hovered": true,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 64,
+            "y": 812,
+            "w": 360,
+            "h": 72
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1736
+          },
+          "matchesToggle": false
+        }
+      },
+      "at8s": {
+        "elapsedMs": 8065,
+        "screenshotAtMs": 8442,
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": false,
+          "visible": true,
+          "hovered": true,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 64,
+            "y": 812,
+            "w": 360,
+            "h": 72
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BODY",
+          "id": null,
+          "cls": "",
+          "text": "Skip to content Restaurants Top 10 Michelin-starred restaurants in the Land of D",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "assets": "assets/",
+            "screen": "entry",
+            "locale": "en"
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1425,
+            "h": 1736
+          },
+          "matchesToggle": false
+        }
+      },
+      "afterLeave": {
+        "hiddenAfterLeaveMs": 5012,
+        "toastVisible": false,
+        "toastHidden": true,
+        "hovered": false
+      }
+    },
+    "2-undo": {
+      "expect": "after Clear then toast Undo: results Kan Suke & Kuro return, URL restores ?cuisine=japanese&price=3, toast hidden",
+      "initial": {
+        "url": "http://localhost:4175/?cuisine=japanese&price=3",
+        "cards": [
+          "Kan Suke",
+          "Kuro"
+        ]
+      },
+      "clearClick": {
+        "x": 409.8,
+        "y": 375.5,
+        "w": 72.7,
+        "h": 25,
+        "cx": 446.1,
+        "cy": 388,
+        "hit": {
+          "ok": true,
+          "hit": "BUTTON.clear-link"
+        },
+        "method": "mouse"
+      },
+      "afterClear": {
+        "url": "http://localhost:4175/",
+        "cards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "toastVisible": true,
+        "toastHidden": false
+      },
+      "undoClick": {
+        "x": 332.9,
+        "y": 829,
+        "w": 38.1,
+        "h": 24,
+        "cx": 352,
+        "cy": 841,
+        "hit": {
+          "ok": true,
+          "hit": "BUTTON.status-message__action"
+        },
+        "method": "mouse"
+      },
+      "afterUndo": {
+        "url": "http://localhost:4175/?cuisine=japanese&price=3",
+        "pathname": "/",
+        "search": "?cuisine=japanese&price=3",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": true,
+        "visibleCards": [
+          "Kan Suke",
+          "Kuro"
+        ],
+        "visibleCount": 2,
+        "toggleAriaExpanded": "false",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "true",
+        "applyLabel": "Show 2 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-toggle is-active",
+          "text": "Filters 2",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterToggle": ""
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 1189.8,
+            "y": 295,
+            "w": 178.7,
+            "h": 49
+          },
+          "matchesToggle": true
+        }
+      }
+    },
+    "3-panel-space": {
+      "expect": "desktop /: open filters panel, Tab to Japanese chip, press Space -> panel still open and focus still on the Japanese chip at 500ms",
+      "toggleClick": {
+        "x": 1205.9,
+        "y": 295,
+        "w": 162.6,
+        "h": 49,
+        "cx": 1287.2,
+        "cy": 319.5,
+        "hit": {
+          "ok": true,
+          "hit": "SPAN.filter-toggle__label"
+        },
+        "method": "mouse"
+      },
+      "afterOpen": {
+        "panelOpen": true,
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-toggle",
+          "text": "Filters 0",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterToggle": ""
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 1205.9,
+            "y": 295,
+            "w": 162.6,
+            "h": 49
+          },
+          "matchesToggle": true
+        }
+      },
+      "tabFound": true,
+      "tabTrace": [
+        {
+          "tag": "BUTTON",
+          "cls": "filter-chip",
+          "group": "cuisine",
+          "value": "modern",
+          "scope": "panel",
+          "text": "Modern"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-chip",
+          "group": "cuisine",
+          "value": "creative",
+          "scope": "panel",
+          "text": "Creative"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-chip",
+          "group": "cuisine",
+          "value": "italian",
+          "scope": "panel",
+          "text": "Italian"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-chip",
+          "group": "cuisine",
+          "value": "japanese",
+          "scope": "panel",
+          "text": "Japanese"
+        }
+      ],
+      "beforeSpace": {
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": true,
+        "panelHiddenAttr": false,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "true",
+        "sheetChipPressed": "false",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 10 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-chip",
+          "text": "Japanese",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterGroup": "cuisine",
+            "filterValue": "japanese",
+            "filterScope": "panel"
+          },
+          "ariaPressed": "false",
+          "focusVisible": true,
+          "rect": {
+            "x": 347.7,
+            "y": 422,
+            "w": 85.8,
+            "h": 32
+          },
+          "matchesToggle": false
+        }
+      },
+      "spaceKeyUpAtMsAfterStart": 52,
+      "at500": {
+        "elapsedMs": 501,
+        "url": "http://localhost:4175/?cuisine=japanese",
+        "pathname": "/",
+        "search": "?cuisine=japanese",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": true,
+        "panelHiddenAttr": false,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": true,
+        "visibleCards": [
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Murakami"
+        ],
+        "visibleCount": 4,
+        "toggleAriaExpanded": "true",
+        "sheetChipPressed": "false",
+        "panelChipPressed": "true",
+        "applyLabel": "Show 10 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-chip",
+          "text": "Japanese",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterGroup": "cuisine",
+            "filterValue": "japanese",
+            "filterScope": "panel"
+          },
+          "ariaPressed": "true",
+          "focusVisible": true,
+          "rect": {
+            "x": 347.7,
+            "y": 494,
+            "w": 107.8,
+            "h": 32
+          },
+          "matchesToggle": false
+        }
+      },
+      "at1s": {
+        "url": "http://localhost:4175/?cuisine=japanese",
+        "pathname": "/",
+        "search": "?cuisine=japanese",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": true,
+        "panelHiddenAttr": false,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": true,
+        "visibleCards": [
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Murakami"
+        ],
+        "visibleCount": 4,
+        "toggleAriaExpanded": "true",
+        "sheetChipPressed": "false",
+        "panelChipPressed": "true",
+        "applyLabel": "Show 10 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-chip",
+          "text": "Japanese",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterGroup": "cuisine",
+            "filterValue": "japanese",
+            "filterScope": "panel"
+          },
+          "ariaPressed": "true",
+          "focusVisible": true,
+          "rect": {
+            "x": 347.7,
+            "y": 494,
+            "w": 107.8,
+            "h": 32
+          },
+          "matchesToggle": false
+        }
+      },
+      "at2500": {
+        "url": "http://localhost:4175/?cuisine=japanese",
+        "pathname": "/",
+        "search": "?cuisine=japanese",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": true,
+        "panelHiddenAttr": false,
+        "sheetOpen": false,
+        "sheetHiddenAttr": true,
+        "htmlSheetOpenClass": false,
+        "activeBarVisible": true,
+        "visibleCards": [
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Murakami"
+        ],
+        "visibleCount": 4,
+        "toggleAriaExpanded": "true",
+        "sheetChipPressed": "false",
+        "panelChipPressed": "true",
+        "applyLabel": "Show 10 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-chip",
+          "text": "Japanese",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterGroup": "cuisine",
+            "filterValue": "japanese",
+            "filterScope": "panel"
+          },
+          "ariaPressed": "true",
+          "focusVisible": true,
+          "rect": {
+            "x": 347.7,
+            "y": 494,
+            "w": 107.8,
+            "h": 32
+          },
+          "matchesToggle": false
+        }
+      }
+    },
+    "4-sheet-tap": {
+      "expect": "390x844: open filters sheet, tap a chip -> sheet stays open (pending selection, Apply still shown)",
+      "before": {
+        "sheetOpen": false,
+        "toggleExpanded": "false"
+      },
+      "toggleTap": {
+        "x": 291.4,
+        "y": 295,
+        "w": 82.6,
+        "h": 49,
+        "cx": 332.7,
+        "cy": 319.5,
+        "method": "touch"
+      },
+      "sheetOpenState": {
+        "sheetOpen": true,
+        "htmlSheetOpenClass": true,
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-sheet__close",
+          "text": "",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterSheetClose": ""
+          },
+          "ariaPressed": null,
+          "focusVisible": false,
+          "rect": {
+            "x": 341,
+            "y": 424,
+            "w": 24,
+            "h": 24
+          },
+          "matchesToggle": false
+        },
+        "applyLabel": "Show 10 restaurants"
+      },
+      "chipTap": {
+        "x": 267.2,
+        "y": 501,
+        "w": 85.8,
+        "h": 32,
+        "cx": 310.2,
+        "cy": 517,
+        "method": "touch"
+      },
+      "at500": {
+        "elapsedMs": 500,
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": true,
+        "sheetHiddenAttr": false,
+        "htmlSheetOpenClass": true,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "true",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 4 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-chip",
+          "text": "Japanese",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterGroup": "cuisine",
+            "filterValue": "japanese",
+            "filterScope": "sheet"
+          },
+          "ariaPressed": "true",
+          "focusVisible": false,
+          "rect": {
+            "x": 25,
+            "y": 501,
+            "w": 107.8,
+            "h": 32
+          },
+          "matchesToggle": false
+        }
+      },
+      "at1500": {
+        "url": "http://localhost:4175/",
+        "pathname": "/",
+        "search": "",
+        "toast": {
+          "exists": true,
+          "hidden": true,
+          "visible": false,
+          "hovered": false,
+          "text": "Filters cleared Showing all 10 restaurants. Undo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "rectAtLoad": null
+        },
+        "panelOpen": false,
+        "panelHiddenAttr": true,
+        "sheetOpen": true,
+        "sheetHiddenAttr": false,
+        "htmlSheetOpenClass": true,
+        "activeBarVisible": false,
+        "visibleCards": [
+          "Evvai",
+          "Tuju",
+          "D.O.M.",
+          "Fame Osteria",
+          "Jun Sakamoto",
+          "Kan Suke",
+          "Kuro",
+          "Maní",
+          "Murakami",
+          "Picchi"
+        ],
+        "visibleCount": 10,
+        "toggleAriaExpanded": "true",
+        "sheetChipPressed": "true",
+        "panelChipPressed": "false",
+        "applyLabel": "Show 4 restaurants",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "filter-chip",
+          "text": "Japanese",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "filterGroup": "cuisine",
+            "filterValue": "japanese",
+            "filterScope": "sheet"
+          },
+          "ariaPressed": "true",
+          "focusVisible": false,
+          "rect": {
+            "x": 25,
+            "y": 501,
+            "w": 107.8,
+            "h": 32
+          },
+          "matchesToggle": false
+        }
+      }
+    },
+    "5-pdf-focus": {
+      "expect": "after PDF ready, focus moves to the Download PDF link (a[data-download-link])",
+      "addedRestaurant": {
+        "url": "http://localhost:4175/",
+        "pressed": "true",
+        "counter": "Itinerary1",
+        "stored": "{\"version\":1,\"items\":[{\"id\":\"evvai\",\"note\":\"\"}],\"form\":{\"title\":\"\",\"name\":\"\",\"date\":\"\",\"lang\":null}}"
+      },
+      "todayLocal": "19 Dec 2026",
+      "todayISO": "2026-12-19",
+      "titleValue": "Round 2 itinerary check",
+      "dateValue": "19 Dec 2026",
+      "beforeGenerate": {
+        "url": "http://localhost:4175/itinerary/",
+        "title": "Round 2 itinerary check",
+        "date": "19 Dec 2026",
+        "titleError": {
+          "hidden": true,
+          "text": ""
+        },
+        "dateError": {
+          "hidden": true,
+          "text": ""
+        },
+        "generate": {
+          "hidden": false,
+          "disabled": false,
+          "text": "Generate PDF"
+        },
+        "rows": [
+          "Drag to reorder Evvai 3 Stars Evvai Modern · $$$$Price: 4 of"
+        ],
+        "activeElement": {
+          "tag": "INPUT",
+          "id": "pdf-date",
+          "cls": "field__input",
+          "text": "",
+          "role": null,
+          "href": null,
+          "download": null,
+          "dataset": {
+            "fieldInput": "date"
+          },
+          "ariaPressed": null,
+          "focusVisible": true,
+          "rect": {
+            "x": 961,
+            "y": 428,
+            "w": 334,
+            "h": 44
+          },
+          "matchesToggle": false
+        }
+      },
+      "generateClick": {
+        "x": 961,
+        "y": 428,
+        "w": 334,
+        "h": 44,
+        "cx": 1128,
+        "cy": 450,
+        "hit": {
+          "ok": true,
+          "hit": "SPAN.button__label"
+        },
+        "method": "mouse"
+      },
+      "ready": {
+        "readyMs": 510,
+        "at150ms": {
+          "activeElement": {
+            "tag": "A",
+            "id": null,
+            "cls": "button button--primary button--full",
+            "text": "Download PDF",
+            "role": null,
+            "href": "blob:http://localhost:4175/d08f1907-fe30-4260-8d2b-58b5afda859f",
+            "download": "sp-restaurants-itinerary-2026-12-19.pdf",
+            "dataset": {
+              "downloadLink": ""
+            },
+            "ariaPressed": null,
+            "focusVisible": false,
+            "rect": {
+              "x": 961,
+              "y": 506,
+              "w": 334,
+              "h": 44
+            },
+            "matchesToggle": false
+          },
+          "readyVisible": true,
+          "download": {
+            "hidden": false,
+            "href": "blob:http://localhost:4175/d08f1907-fe30-4260-8d2b-58b5afda859f",
+            "download": "sp-restaurants-itinerary-2026-12-19.pdf",
+            "text": "Download PDF",
+            "rect": {
+              "x": 961,
+              "y": 506,
+              "w": 334,
+              "h": 44
+            },
+            "focused": true
+          },
+          "fileSummary": {
+            "name": "sp-restaurants-itinerary-2026-12-19.pdf",
+            "meta": "1 restaurants · A4 · English · 17 KB"
+          },
+          "live": "Your PDF is ready"
+        },
+        "at1150ms": {
+          "activeElement": {
+            "tag": "A",
+            "id": null,
+            "cls": "button button--primary button--full",
+            "text": "Download PDF",
+            "role": null,
+            "href": "blob:http://localhost:4175/d08f1907-fe30-4260-8d2b-58b5afda859f",
+            "download": "sp-restaurants-itinerary-2026-12-19.pdf",
+            "dataset": {
+              "downloadLink": ""
+            },
+            "ariaPressed": null,
+            "focusVisible": false,
+            "rect": {
+              "x": 961,
+              "y": 506,
+              "w": 334,
+              "h": 44
+            },
+            "matchesToggle": false
+          }
+        }
+      }
+    }
+  },
+  "finishedAt": "2026-12-20T02:27:09.272Z",
+  "exceptions": []
+}
